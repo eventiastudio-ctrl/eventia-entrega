@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eventia · Revisión de la especificación v2.1 y hoja de decisiones</title>
+<style>
+  @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; color: #1b1f24; line-height: 1.42; }
+  h1 { font-size: 19pt; margin: 0 0 4pt; color: #12304f; }
+  h2 { font-size: 13pt; color: #12304f; border-bottom: 1.5pt solid #12304f; padding-bottom: 2pt; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 0 0 4pt; color: #12304f; }
+  p { margin: 0 0 6pt; }
+  .meta { color: #555; font-size: 9pt; margin-bottom: 10pt; }
+  .box { border: 1pt solid #c9d2dc; border-radius: 4pt; padding: 8pt 10pt; margin: 0 0 9pt; break-inside: avoid; }
+  .info { background: #f1f5fa; border-color: #b9c8da; }
+  .dec { border-left: 4pt solid #12304f; }
+  .row { display: flex; gap: 10pt; }
+  .row > div { flex: 1; }
+  .lbl { font-size: 8pt; text-transform: uppercase; letter-spacing: .5pt; color: #5b6673; font-weight: bold; margin-bottom: 1pt; }
+  .rec { background: #eef7ef; border: 1pt solid #b6d8b9; border-radius: 3pt; padding: 4pt 6pt; margin: 6pt 0; }
+  .opts { margin: 6pt 0 0; padding: 0; list-style: none; }
+  .opts li { margin: 2pt 0; }
+  .cb { display: inline-block; width: 9pt; height: 9pt; border: 1pt solid #333; margin-right: 5pt; vertical-align: -1pt; }
+  .notes { border-bottom: .8pt dotted #888; height: 15pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9pt; }
+  th, td { border: .8pt solid #c9d2dc; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #e6edf5; }
+  tr { break-inside: avoid; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: #f2f4f7; padding: 0 2pt; border-radius: 2pt; }
+  .tag { font-size: 8pt; font-weight: bold; color: #fff; background: #12304f; border-radius: 3pt; padding: 1pt 5pt; margin-right: 4pt; }
+  .tag.alta { background: #a33a2c; } .tag.media { background: #b47a12; } .tag.baja { background: #4c6b3c; }
+  .small { font-size: 8.6pt; color: #444; }
+  .sign td { height: 26pt; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Eventia · Revisión de la especificación v2.1 y hoja de decisiones</h1>
+<div class="meta">Fecha: 21 de noviembre de 2026 · Revisado por: el equipo · Material revisado: commits <code>4e5a0f5</code> y <code>4a3c855</code> del repositorio <code>Eventia</code> (rama <code>main</code>)</div>
+
+<div class="box info">
+  <h3>Cómo usar este documento</h3>
+  <p>1. Para cada decisión (D15 a D34) marquen <b>una</b> opción y, si quieren, escriban notas. Si eligen «Otra», descríbanla en las notas.</p>
+  <p>2. Al final está la tabla de las decisiones abiertas anteriores (D1 a D14), que siguen sin resolver. Márquenlas también.</p>
+  <p>3. Devuelvan el PDF marcado. Con eso se actualizarán <code>docs/01</code>, <code>docs/07</code> y los demás documentos afectados, y se creará la <b>lista de pasos de construcción</b> del proyecto.</p>
+  <p class="small">Mientras una decisión no esté marcada, nada que dependa de ella se programa (regla de trabajo, ver <code>docs/10-guia-desarrollo.md</code>).</p>
+</div>
+
+<h2>1. Qué se revisó</h2>
+<table>
+  <tr><th>Archivo</th><th>Contenido</th><th>Resultado</th></tr>
+  <tr><td><code>Eventia_especificación_de_requisitos_del_sistema.pdf</code></td><td>Especificación de requisitos v2.1: RF01–RF33 y RNF01–RNF21</td><td>Contradice varias reglas de <code>docs/</code> (sección 2) y añade requisitos sin regla ni RPC (sección 3)</td></tr>
+  <tr><td><code>DIAGRAMA DE CLASES DEL LOGUIN.pdf</code></td><td>Diagramas de clases, secuencia y casos de uso del inicio de sesión</td><td>Coherente con RN-40 y RN-92; 6 correcciones (sección 4)</td></tr>
+  <tr><td><code>INFORMACION ACERCA DE DISEÑO DE EVENTIA.pdf</code></td><td>Colores, tipografía y medidas: pantalla «Cristal y aurora» y logos «Gafete con cordón» y «Visor»</td><td>Falta elegir propuesta y completar escritorio y estados de escaneo (sección 5)</td></tr>
+</table>
+<p>Además, la carpeta <code>docs/</code> del repositorio está atrasada respecto a la copia local (sección 6).</p>
+
+<h2>2. Decisiones: la especificación v2.1 contra <code>docs/</code></h2>
+<p class="small">«v2.1» = lo que dice la especificación nueva. «Actual» = lo que dicen hoy los documentos de <code>docs/</code>. La recomendación es la opinión del revisor; ustedes deciden.</p>
+
+<!-- D15 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D15 · Reenvío de una solicitud rechazada</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF26</div>La solicitud rechazada se corrige y se reenvía la <b>misma</b>, conservando el historial.</div>
+    <div><div class="lbl">Actual · RN-10, 04-estados</div>La resolución no se revierte. Para reintentar se crea una solicitud nueva.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> adoptar v2.1. Permitir <code>rechazada → pendiente</code> y guardar cada revisión (observaciones, quién y cuándo) en una tabla de historial, p. ej. <code>revisiones_solicitud</code>.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar v2.1 como se recomienda</li><li><span class="cb"></span>B. Mantener lo actual (crear una solicitud nueva) y ajustar RF26</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D16 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D16 · Reabrir un evento cerrado</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF04</div>Un evento cerrado puede reabrirse.</div>
+    <div><div class="lbl">Actual · RN-04, 04-estados</div><code>cerrado</code> es un estado final.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> permitir <code>cerrado → publicado</code> solo si el evento aún no termina (<code>termina_en</code> en el futuro), y auditarlo.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Permitir reabrir solo si no ha terminado</li><li><span class="cb"></span>B. Permitir reabrir siempre</li><li><span class="cb"></span>C. No permitir (ajustar RF04)</li><li><span class="cb"></span>D. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D17 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D17 · Qué muestra el catálogo</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF19 y §6.1</div>Publicados y cerrados (con etiqueta «Inscripciones cerradas» hasta su fecha de fin). Sin borradores. RF19 dice que los cancelados los ven sus inscritos; §6.1 dice que el catálogo no los muestra.</div>
+    <div><div class="lbl">Actual · RN-05</div>Solo eventos <code>publicado</code>.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> catálogo público = publicados + cerrados hasta <code>termina_en</code>. Los cancelados <b>no</b> salen en el catálogo; el inscrito los ve solo en «Mis inscripciones». Así RF19 y §6.1 dejan de contradecirse.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Como se recomienda</li><li><span class="cb"></span>B. Mantener solo publicados</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D18 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D18 · Evento autónomo y «actividad implícita»</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF05</div>Un evento autónomo usa una actividad implícita única, para que inscripción y escaneo funcionen igual.</div>
+    <div><div class="lbl">Actual · RN-01, modelo</div>El evento raíz que no es agrupador se inscribe y escanea directamente (misma tabla <code>eventos</code>).</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> opción A. El modelo actual ya logra que inscripción y escaneo «funcionen igual»; crear una fila hija oculta duplicaría datos y complicaría aforo y reportes. Se redacta RN-01 aclarando que la «actividad implícita» es el propio evento.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Conceptual: el propio evento autónomo actúa como su actividad (sin cambio de esquema)</li><li><span class="cb"></span>B. Real: al crear un evento autónomo se crea automáticamente una fila hija</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D19 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D19 · Asistencia mínima para constancia</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF27, RF13</div>Porcentaje configurable por evento, 80 % por defecto. En evento autónomo: asistió sí/no.</div>
+    <div><div class="lbl">Actual · RN-62, D10</div>Basta asistir a al menos 1 actividad.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> adoptar v2.1 con columna <code>eventos.porcentaje_minimo_constancia</code> (0–100, por defecto 80). El porcentaje = actividades asistidas / actividades inscritas confirmadas. Reemplaza D10.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar v2.1; % sobre actividades <b>inscritas</b></li><li><span class="cb"></span>B. Adoptar v2.1; % sobre <b>todas</b> las actividades del evento</li><li><span class="cb"></span>C. Mantener «al menos 1 actividad»</li><li><span class="cb"></span>D. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D20 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D20 · Revisión de conflictos de sincronización</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF30, RF11</div>Lo no aceptable al sincronizar (QR revocado, inscripción cancelada, registro previo desde otro dispositivo, excepcional sobre aforo) queda en revisión; el organizador acepta o rechaza y se audita. Con dos dispositivos se conserva la primera asistencia.</div>
+    <div><div class="lbl">Actual · 06-offline, D9</div>Solo la marca <code>sobrecupo</code>; los rechazados quedan en la cola del dispositivo y «el personal los descarta».</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> tabla nueva <code>conflictos_asistencia</code> (datos del escaneo, motivo, estado <code>pendiente/aceptado/rechazado</code>, quién resolvió) y RPC <code>resolver_conflicto_asistencia</code>. Si se acepta, se inserta en <code>asistencias</code>. «La primera» = la que llegó primero al servidor. Reemplaza D9.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Como se recomienda (tabla aparte)</li><li><span class="cb"></span>B. Columna de estado de revisión dentro de <code>asistencias</code></li><li><span class="cb"></span>C. Otra</li></ul>
+  <p class="small" style="margin-top:4pt">¿Qué asistencia es «la primera» con dos dispositivos? <span class="cb"></span>la que llegó primero al servidor &nbsp; <span class="cb"></span>la de hora de escaneo más temprana</p>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D21 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D21 · Registro manual de respaldo y datos en el dispositivo</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF29</div>Si falla la cámara, buscar por nombre o correo; queda marcada como manual con quién la registró.</div>
+    <div><div class="lbl">Choca con · RNF16, RN-90</div>En el dispositivo solo lo mínimo para validar. Sin conexión, buscar por nombre exige descargar nombres y correos.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A. La precarga incluye nombre y correo <b>solo</b> de los inscritos de la actividad elegida, y se borra según RNF16. Se añade la columna <code>asistencias.metodo_registro</code> (<code>qr</code> / <code>manual</code>), que también pide RF14.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Como se recomienda</li><li><span class="cb"></span>B. Registro manual solo con conexión</li><li><span class="cb"></span>C. Sin conexión, solo tecleando el código de la credencial</li><li><span class="cb"></span>D. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D22 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D22 · El administrador revoca credenciales QR</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF28</div>El participante regenera su QR; el administrador puede revocarlo. Se audita.</div>
+    <div><div class="lbl">Actual · RN-42</div>Solo el participante regenera.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> adoptar. RPC <code>revocar_credencial</code> solo para administrador, con motivo, auditada. El usuario la reactiva regenerándola.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar</li><li><span class="cb"></span>B. No adoptar</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D23 -->
+<div class="box dec">
+  <h3><span class="tag baja">Baja</span>D23 · Verificación de constancias</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF31</div>Por folio, <b>con sesión iniciada</b>; muestra nombre, evento y fecha.</div>
+    <div><div class="lbl">Actual · RN-65</div>Página <b>pública</b> <code>/verificar/:folio</code>.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> pública. Quien verifica una constancia (p. ej. una escuela o empresa) normalmente no tiene cuenta. Los datos mostrados ya son mínimos.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Pública (ajustar RF31)</li><li><span class="cb"></span>B. Con sesión (ajustar RN-65)</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D24 -->
+<div class="box dec">
+  <h3><span class="tag baja">Baja</span>D24 · Suspensión de organizaciones, eventos y usuarios</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF32</div>Suspender o reactivar con motivo obligatorio, sin borrar datos. El evento suspendido sale del catálogo y no admite inscripciones.</div>
+    <div><div class="lbl">Actual</div>No existe <code>suspendido</code> en ningún diagrama de estados.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> B. Columnas aparte (<code>suspendido_en</code>, <code>motivo_suspension</code>) en las tres tablas. Así no se mezcla con el ciclo de vida del evento y al reactivar vuelve a su estado previo.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Nuevo estado <code>suspendido</code> en la máquina de estados</li><li><span class="cb"></span>B. Columnas aparte, como se recomienda</li><li><span class="cb"></span>C. Otra</li></ul>
+  <p class="small" style="margin-top:4pt">Un usuario suspendido: <span class="cb"></span>no puede iniciar sesión &nbsp; <span class="cb"></span>inicia sesión pero no puede inscribirse ni gestionar</p>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D25 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D25 · Bitácora de auditoría</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF33, RNF14</div>Registrar quién y cuándo en 8 tipos de acción. El administrador ve todo; el organizador, solo sus eventos.</div>
+    <div><div class="lbl">Actual</div>No hay tabla ni reglas de auditoría. Es el hueco más grande.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> tabla <code>auditoria</code> (actor, acción, entidad, id de entidad, <code>evento_id</code>, detalle <code>jsonb</code>, fecha), escrita solo por las RPC dentro de la misma transacción. Sin UPDATE ni DELETE para nadie.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Como se recomienda</li><li><span class="cb"></span>B. Triggers genéricos sobre las tablas</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D26 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D26 · Zona horaria</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RNF05</div>Fechas en la zona horaria <b>del evento</b>.</div>
+    <div><div class="lbl">Actual · D13, CONTRIBUTING.md</div>Guardar en UTC y mostrar siempre <code>America/Merida</code>.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A para v1 (todos los eventos están en Yucatán). Ajustar RNF05 o dejar la columna para una versión futura.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Fija <code>America/Merida</code> en v1</li><li><span class="cb"></span>B. Columna <code>eventos.zona_horaria</code> desde ahora</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D27 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D27 · Límite de intentos (protección contra abuso)</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RNF15</div>Limitar intentos repetidos de inicio de sesión y de validación de QR.</div>
+    <div><div class="lbl">Actual</div>No está en <code>docs/</code>. Supabase Auth ya limita el inicio de sesión (por IP y proyecto, no por cuenta).</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> inicio de sesión con los límites de Supabase Auth. Validación de QR: límite por escáner dentro de <code>registrar_asistencia</code> (propuesta: 60 por minuto) y error <code>DEMASIADOS_INTENTOS</code>.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Como se recomienda</li><li><span class="cb"></span>B. Solo los límites de Supabase Auth</li><li><span class="cb"></span>C. Otra (indicar valores)</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D28 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D28 · Aforo de actividad no mayor que el del evento</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF04</div>El aforo de cada actividad nunca es mayor al del evento.</div>
+    <div><div class="lbl">Actual · RN-32, RN-33</div>No está.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> adoptar como regla nueva con trigger. Si el evento no tiene aforo, la actividad puede tener cualquiera. Bajar el aforo del evento por debajo de una actividad se rechaza.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar</li><li><span class="cb"></span>B. No adoptar</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D29 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D29 · Notificación «asistencias en revisión»</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF15</div>Incluye avisos de asistencias en revisión.</div>
+    <div><div class="lbl">Actual · RN-71</div>No existe ese tipo de notificación.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> agregar el tipo <code>asistencias_en_revision</code>, dirigido a los organizadores del evento.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar</li><li><span class="cb"></span>B. No adoptar</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D30 -->
+<div class="box dec">
+  <h3>D30 · Fuera de alcance</h3>
+  <p>v2.1 agrega «lista de espera» y «transmisión en línea» como fuera de alcance, y permite correo <b>solo</b> para recuperar contraseña y verificar cambio de correo (lo hace Supabase Auth). La regla 8 de <code>CONTRIBUTING.md</code> dice «sin correo».</p>
+  <div class="rec"><b>Recomendación:</b> actualizar la regla 8 con esa lista y la excepción de correo.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar</li><li><span class="cb"></span>B. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D31 -->
+<div class="box dec">
+  <h3>D31 · Fuente de verdad de los requisitos</h3>
+  <p>Hoy <code>docs/</code> toma los RF de la propuesta original (RF-01 a RF-15). La v2.1 llega a RF33 y RNF21 y usa el formato <code>RF01</code>.</p>
+  <div class="rec"><b>Recomendación:</b> la especificación v2.1 pasa a ser la fuente de los RF y RNF; <code>docs/</code> adopta el formato <code>RF01</code> (no es renumerar: los números no cambian) y <code>09-trazabilidad</code> se amplía hasta RF33 y RNF21. Guardar la v2.1 dentro de <code>docs/</code>.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar</li><li><span class="cb"></span>B. Mantener la propuesta original como fuente</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D32 -->
+<div class="box dec">
+  <h3>D32 · Fechas de la solicitud</h3>
+  <div class="row">
+    <div><div class="lbl">v2.1 · RF02</div>La fecha de fin no puede ser anterior a la de inicio (se permite el mismo día).</div>
+    <div><div class="lbl">Actual · RN-03</div>En eventos, <code>termina_en &gt; inicia_en</code> (estrictamente).</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> no hay conflicto real: en solicitudes se comparan fechas (fin ≥ inicio); en eventos se comparan fecha y hora (fin &gt; inicio). Solo se documenta.</div>
+  <ul class="opts"><li><span class="cb"></span>A. De acuerdo</li><li><span class="cb"></span>B. Otra</li></ul>
+</div>
+
+<!-- D33 -->
+<div class="box dec">
+  <h3>D33 · Identidad visual (amplía D11)</h3>
+  <p>El documento de diseño trae una pantalla de inicio de sesión («Cristal y aurora») y dos logos («Gafete con cordón» y «Visor») sin indicar cuál se eligió.</p>
+  <p class="small">Logo: <span class="cb"></span>Gafete con cordón &nbsp; <span class="cb"></span>Visor &nbsp; <span class="cb"></span>Otro</p>
+  <p class="small">Estilo de la app: <span class="cb"></span>«Cristal y aurora» (oscuro con degradados) &nbsp; <span class="cb"></span>Otro</p>
+  <p class="small">¿Se necesita también versión clara de la app? <span class="cb"></span>Sí &nbsp; <span class="cb"></span>No, solo oscura</p>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D34 -->
+<div class="box dec">
+  <h3>D34 · Sincronizar el repositorio</h3>
+  <p><code>Eventia/docs/</code> en GitHub está atrasada: falta <code>11-base-de-datos.md</code> y difieren <code>01</code>, <code>05</code>, <code>07</code>, <code>10</code> y <code>README</code>. <code>CONTRIBUTING.md</code> cita <code>Eventia_Propuesta_Completa_Corregida.docx</code>, pero en el repositorio está la versión sin «Corregida».</p>
+  <div class="rec"><b>Recomendación:</b> subir la copia local de <code>docs/</code> (y <code>CONTRIBUTING.md</code>) al repositorio en un PR <code>docs:</code> antes de empezar a programar, y dejar un solo nombre para la propuesta.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar</li><li><span class="cb"></span>B. Otra</li></ul>
+  <p class="small" style="margin-top:4pt">¿Cuál es el nombre correcto de la propuesta? <span class="cb"></span><code>Eventia_Propuesta_Completa.docx</code> &nbsp; <span class="cb"></span><code>…_Corregida.docx</code></p>
+</div>
+
+<h2 class="pb">3. Requisitos nuevos sin regla ni RPC (no requieren decisión)</h2>
+<p>Estos se documentarán y entrarán a la lista de construcción una vez aprobadas las decisiones.</p>
+<table>
+  <tr><th>Requisito</th><th>Qué falta en <code>docs/</code></th></tr>
+  <tr><td>RF17 Retirar colaborador</td><td>RPC <code>retirar_miembro</code>; regla de retiro de acceso al sincronizar; auditoría</td></tr>
+  <tr><td>RF21 Asignar responsable</td><td>RPC <code>asignar_responsable</code> (designación directa, sin código)</td></tr>
+  <tr><td>RF14 Reportes</td><td>Distinguir asistencias normales, excepcionales y manuales (depende de D21)</td></tr>
+  <tr><td>RF23 Precarga</td><td>Mostrar fecha de la última precarga; aviso si no hay datos ni conexión</td></tr>
+  <tr><td>RF24 Registrar organización</td><td>Campos tipo, contacto y sitio web en <code>organizaciones</code></td></tr>
+  <tr><td>RNF16 Datos locales mínimos</td><td>Borrar la precarga al cerrar sesión, al retirar el rol o al vencer el evento</td></tr>
+  <tr><td>RNF17, RNF20, RNF21</td><td>Persistencia de la cola, indicador de estado, registro de errores (ampliar <code>06</code> y <code>10</code>)</td></tr>
+  <tr><td>RNF10</td><td>Resultado del escaneo con ícono y texto además de color; vibración o sonido opcional</td></tr>
+  <tr><td>Trazabilidad</td><td>Ampliar <code>09</code> con RF16–RF33 y RNF10–RNF21</td></tr>
+</table>
+
+<h2>4. Diagramas de inicio de sesión: correcciones</h2>
+<p><b>Bien:</b> coherentes con RN-40 (perfil y credencial al registrarse) y RN-92 (correo controlado por Supabase Auth); incluyen retomar la acción pendiente (RF01).</p>
+<table>
+  <tr><th>#</th><th>Corrección</th><th>Hecho</th></tr>
+  <tr><td>1</td><td>Título «LOGUIN» → «inicio de sesión» o «login».</td><td><span class="cb"></span></td></tr>
+  <tr><td>2</td><td><code>ErrorAutenticacion</code> define <code>SIN_CONEXION</code>, pero la secuencia no tiene ese caso. Añadir <code>alt [sin conexión]</code>.</td><td><span class="cb"></span></td></tr>
+  <tr><td>3</td><td>La secuencia no contempla que <code>obtenerPerfil</code> falle (perfil inexistente).</td><td><span class="cb"></span></td></tr>
+  <tr><td>4</td><td>El diagrama de casos de uso cita RF20 pero solo incluye «Cerrar sesión». Faltan «Editar perfil» y «Cambiar correo con verificación».</td><td><span class="cb"></span></td></tr>
+  <tr><td>5</td><td>«Espera unos minutos» supone un límite por cuenta; Supabase limita por IP y proyecto (ver D27).</td><td><span class="cb"></span></td></tr>
+  <tr><td>6</td><td>Guardar el código fuente de los diagramas (PlantUML) en <code>docs/diagramas/</code>, no solo el PDF.</td><td><span class="cb"></span></td></tr>
+</table>
+
+<h2>5. Diseño visual: observaciones</h2>
+<table>
+  <tr><th>#</th><th>Observación</th><th>Hecho</th></tr>
+  <tr><td>1</td><td>Elegir propuesta (D33).</td><td><span class="cb"></span></td></tr>
+  <tr><td>2</td><td>Helvetica Neue y Trebuchet MS no son fuentes web. Fijar una fuente web o una lista de fuentes del sistema.</td><td><span class="cb"></span></td></tr>
+  <tr><td>3</td><td>Solo hay medidas para móvil (390 × 844). Falta escritorio (RNF05).</td><td><span class="cb"></span></td></tr>
+  <tr><td>4</td><td>Faltan colores de los resultados de escaneo (verde, rojo, amarillo) con ícono y texto (RNF10), y de errores y avisos en general.</td><td><span class="cb"></span></td></tr>
+  <tr><td>5</td><td>Título con peso 200 y etiquetas de 12 px sobre fondo cristal: comprobar contraste WCAG AA.</td><td><span class="cb"></span></td></tr>
+  <tr><td>6</td><td>Al aprobarse, convertir los colores y medidas en variables de diseño (CSS) dentro del código.</td><td><span class="cb"></span></td></tr>
+</table>
+
+<h2>6. Decisiones abiertas anteriores (D1 a D14)</h2>
+<p class="small">Siguen sin resolver en <code>docs/07-decisiones-abiertas.md</code>. D9 y D10 quedan reemplazadas si se aprueban D20 y D19.</p>
+<table>
+  <tr><th>#</th><th>Decisión</th><th>Recomendación</th><th style="width:15%">Aprobar</th><th style="width:15%">Rechazar / otra</th></tr>
+  <tr><td>D1</td><td>Aforo general del raíz</td><td>Cuenta participantes distintos</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D2</td><td>Eventos sin inscripción</td><td><code>inscrito</code> con <code>inscripcion_id</code> nulo; ajustar CHECK</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D3</td><td>Gafetes</td><td>Se generan al vuelo, sin tabla ni folio</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D4</td><td>Dónde se genera el PDF</td><td>Cliente para el gafete; Edge Function para emisión masiva</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D5</td><td>Ventana de acceso</td><td>2 h antes de inicio hasta el fin</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D6</td><td>Herencia de roles del raíz a actividades</td><td>Sí</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D7</td><td>Reinscripción tras cancelar</td><td>Reactivar el mismo registro</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D8</td><td>Cancelación en cascada y aviso a inscritos</td><td>Sí</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D9</td><td>Excepcional offline sobre aforo</td><td>Reemplazada por D20</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D10</td><td>Constancia del raíz</td><td>Reemplazada por D19</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D11</td><td>Identidad visual</td><td>Ver D33</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D12</td><td>Aviso de privacidad y retención</td><td>Aviso básico; borrar credencial y foto al eliminar cuenta</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D13</td><td>Zona horaria</td><td>Ver D26</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+  <tr><td>D14</td><td>Plan de Supabase</td><td>Plan gratuito; verificar límites</td><td><span class="cb"></span></td><td><span class="cb"></span></td></tr>
+</table>
+
+<h2>7. Firma del equipo</h2>
+<table class="sign">
+  <tr><th>Integrante</th><th>Firma o visto bueno</th><th>Fecha</th></tr>
+  <tr><td>Cynthia Alessandra Aguilar Uicab</td><td></td><td></td></tr>
+  <tr><td>Yesenia Michelle Chuc Kuyoc</td><td></td><td></td></tr>
+  <tr><td>Brayan Amir Maldonado Perera</td><td></td><td></td></tr>
+</table>
+
+</body>
+</html>

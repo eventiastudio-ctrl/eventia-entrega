@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eventia · Decisiones pendientes al cierre de la construcción</title>
+<style>
+  @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; color: #1b1f24; line-height: 1.42; }
+  h1 { font-size: 19pt; margin: 0 0 4pt; color: #12304f; }
+  h2 { font-size: 13pt; color: #12304f; border-bottom: 1.5pt solid #12304f; padding-bottom: 2pt; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 0 0 4pt; color: #12304f; }
+  p { margin: 0 0 6pt; }
+  .meta { color: #555; font-size: 9pt; margin-bottom: 10pt; }
+  .box { border: 1pt solid #c9d2dc; border-radius: 4pt; padding: 8pt 10pt; margin: 0 0 9pt; break-inside: avoid; }
+  .info { background: #f1f5fa; border-color: #b9c8da; }
+  .dec { border-left: 4pt solid #12304f; }
+  .row { display: flex; gap: 10pt; }
+  .row > div { flex: 1; }
+  .lbl { font-size: 8pt; text-transform: uppercase; letter-spacing: .5pt; color: #5b6673; font-weight: bold; margin-bottom: 1pt; }
+  .rec { background: #eef7ef; border: 1pt solid #b6d8b9; border-radius: 3pt; padding: 4pt 6pt; margin: 6pt 0; }
+  .opts { margin: 6pt 0 0; padding: 0; list-style: none; }
+  .opts li { margin: 2pt 0; }
+  .cb { display: inline-block; width: 9pt; height: 9pt; border: 1pt solid #333; margin-right: 5pt; vertical-align: -1pt; }
+  .notes { border-bottom: .8pt dotted #888; height: 15pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9pt; }
+  th, td { border: .8pt solid #c9d2dc; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #e6edf5; }
+  tr { break-inside: avoid; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: #f2f4f7; padding: 0 2pt; border-radius: 2pt; }
+  .tag { font-size: 8pt; font-weight: bold; color: #fff; background: #12304f; border-radius: 3pt; padding: 1pt 5pt; margin-right: 4pt; }
+  .tag.alta { background: #a33a2c; } .tag.media { background: #b47a12; } .tag.baja { background: #4c6b3c; }
+  .small { font-size: 8.6pt; color: #444; }
+  .sign td { height: 26pt; }
+  .pb { break-before: page; }
+  h2.caja { font-size: 10.5pt; border: 0; padding: 0; margin: 0 0 4pt; }
+  .linea { display: inline-block; border-bottom: .8pt solid #555; min-width: 180pt; height: 12pt; vertical-align: bottom; }
+</style>
+</head>
+<body>
+
+<h1>Eventia · Decisiones pendientes al cierre de la construcción</h1>
+<div class="meta">Fecha: 27 de noviembre de 2026 · Preparado por: Equipo Eventia · Rama <code>paso-13-calidad</code> (último commit <code>b95000e</code>)</div>
+
+<div class="box info">
+  <h2 class="caja">Cómo usar este documento</h2>
+  <p>1. Para cada decisión (D64 a D70) marquen <b>una</b> opción y, si quieren, escriban notas. Si eligen «Otra», descríbanla en las notas.</p>
+  <p>2. Revisen la lista de tareas de la sección 3: no piden decidir nada, pero las tiene que hacer el equipo (cuentas, GitHub, Windows).</p>
+  <p>3. Devuelvan el PDF marcado. Con eso se actualizan <code>docs/01</code>, <code>docs/02</code>, <code>docs/07</code>, <code>docs/13</code> y la bitácora, y se programa lo que haga falta.</p>
+  <p class="small">Mientras una decisión no esté marcada, nada que dependa de ella se programa (regla W-3 de <code>docs/10-guia-desarrollo.md</code>). La recomendación es la opinión del revisor; ustedes deciden.</p>
+</div>
+
+<h2>1. Estado del proyecto</h2>
+<table>
+  <tr><th>Pasos del plan (<code>docs/13</code>)</th><th>Estado</th></tr>
+  <tr><td>1 a 12: esquema, cuentas, RLS, solicitudes, eventos, equipo, inscripción, credencial y escáner, sin conexión, constancias, reportes y administración</td><td>✅ terminados</td></tr>
+  <tr><td>13: calidad, observabilidad y despliegue</td><td>🟡 todo hecho salvo despliegue y SMTP (D69, D70)</td></tr>
+  <tr><td>0: sincronizar el repositorio</td><td>🟡 quedan tareas del equipo (sección 3)</td></tr>
+</table>
+<table>
+  <tr><th>Pruebas</th><th>Resultado</th></tr>
+  <tr><td>Base de datos y RLS (pgTAP)</td><td>593 en verde</td></tr>
+  <tr><td>Unitarias del cliente (Vitest)</td><td>479 en verde</td></tr>
+  <tr><td>De punta a punta (Playwright, <code>npm run e2e</code>)</td><td>28 en verde: flujos §1 a §19 de <code>docs/03</code>, incluido sin conexión y cámara</td></tr>
+  <tr><td>Carga de RNF12 (<code>npm run carga</code>, en local)</td><td>10/10: 500 inscripciones por minuto con aforo exacto, 50 dispositivos sincronizando sin duplicados</td></tr>
+  <tr><td>Lighthouse móvil (RNF18, RNF10)</td><td>usable en 2,7 a 3,6 s en 4G; accesibilidad 100</td></tr>
+</table>
+
+<h2>2. Decisiones</h2>
+
+<!-- D64 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D64 · ¿Un miembro del equipo puede inscribirse en el evento que gestiona?</h3>
+  <div class="row">
+    <div><div class="lbl">Hoy · RN-38 [PROPUESTA]</div>Un ORG, RESP o STAFF puede inscribirse en su propio evento, ocupar un lugar, registrar su propia asistencia y recibir constancia. Gestionar un evento y participar en <b>otro</b> sí está permitido (RN-20).</div>
+    <div><div class="lbl">Qué cambia según la opción</div>A: nada. B: error nuevo <code>ES_MIEMBRO_DEL_EVENTO</code> en <code>inscribirse</code>. C: <code>registrar_asistencia</code> rechaza que alguien registre su propia entrada.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A. Es común que el personal de apoyo también participe en otras actividades del mismo evento, y el aforo lo sigue cuidando la base de datos. Si les preocupa el autorregistro, C es la variante más ligera.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Permitirlo tal cual (solo se documenta)</li><li><span class="cb"></span>B. Rechazar la inscripción si la persona tiene cualquier rol en ese evento</li><li><span class="cb"></span>C. Permitir la inscripción, pero que nadie registre su propia asistencia</li><li><span class="cb"></span>D. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D65 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D65 · Contacto del aviso de privacidad y eliminación de cuenta (RN-109)</h3>
+  <div class="row">
+    <div><div class="lbl">D12 (decidida)</div>Al eliminar una cuenta se borran perfil, credencial y foto; las referencias de gestión se conservan (BD-11).</div>
+    <div><div class="lbl">Hoy · RN-109 [PROPUESTA]</div>No hay RF ni pantalla para pedirlo. El aviso en <code>/privacidad</code> dice «escribe a la administración de Eventia», sin un correo, y el ADM tendría que borrarla en el panel de Supabase. La BD lo impide si la persona creó eventos u organizaciones, registró asistencias o emitió constancias.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A. Basta para un proyecto académico, no toca datos de eventos y solo falta escribir el correo en el aviso. B es el siguiente paso si quieren que el participante lo haga solo.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Sin pantalla: solo el correo de contacto en el aviso, y el ADM la borra a mano</li><li><span class="cb"></span>B. «Eliminar mi cuenta» en Perfil para quien nunca gestionó eventos ni registró asistencias; los demás lo piden al ADM</li><li><span class="cb"></span>C. Cualquiera puede eliminarla: se borran sus datos personales y sus registros quedan ligados a un perfil anónimo</li><li><span class="cb"></span>D. Otra</li></ul>
+  <p class="small" style="margin-top:5pt">Correo de contacto que va en el aviso: <span class="linea"></span></p>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D66 -->
+<div class="box dec">
+  <h3><span class="tag baja">Baja</span>D66 · ¿El administrador puede borrar eventos?</h3>
+  <div class="row">
+    <div><div class="lbl"><code>docs/02</code> · fila <code>eventos</code> DELETE</div>Dice que el ADM sí borra eventos («✅ paso 12»).</div>
+    <div><div class="lbl">RN-93, D47</div>Un evento raíz nunca se borra: el ORG lo cancela y el ADM lo suspende. Solo se borran actividades en borrador sin inscripciones. No se programó ningún borrado.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A. Inscripciones, asistencias, constancias y la bitácora (inmutable) apuntan al evento; borrarlo rompería ese historial. Solo hay que corregir la celda de <code>02</code>.</div>
+  <ul class="opts"><li><span class="cb"></span>A. No se borra: corregir <code>02</code> (el ADM suspende, el ORG cancela)</li><li><span class="cb"></span>B. El ADM sí borra (hay que definir qué pasa con inscripciones, asistencias, constancias y bitácora)</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D67 -->
+<div class="box dec">
+  <h3><span class="tag media">Media</span>D67 · ¿El responsable de una actividad puede editarla?</h3>
+  <div class="row">
+    <div><div class="lbl"><code>docs/02</code> · fila 15</div>El RESP edita «solo su actividad: horario y descripción».</div>
+    <div><div class="lbl">Hoy</div>No está construido. P22 «Mis actividades asignadas» es solo lectura y todos los cambios los hace el ORG.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A. La descripción no tiene efectos secundarios. Cambiar el horario avisa a todos los inscritos y debe caber dentro de las fechas del evento, así que conviene que lo siga haciendo el ORG. Se haría con una RPC nueva, su prueba pgTAP y un formulario en P22.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Solo la descripción</li><li><span class="cb"></span>B. Horario y descripción, como dice <code>02</code> (con las mismas validaciones y avisos que el ORG)</li><li><span class="cb"></span>C. No; quitarlo de <code>02</code> y P22 sigue de solo lectura</li><li><span class="cb"></span>D. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D68 -->
+<div class="box dec">
+  <h3><span class="tag baja">Baja</span>D68 · Reglas de trabajo en GitHub (<code>docs/10</code>, hoy [PROPUESTA])</h3>
+  <p>Rama por paso del plan (<code>paso-NN-descripcion</code>), nada directo a <code>main</code>; commits convencionales (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>test:</code>); cada PR indica el paso, los RF/RN, los documentos y la entrada de bitácora, con el checklist de terminado de <code>08</code>; y otra persona del equipo aprueba cada PR antes de fusionarlo.</p>
+  <div class="rec"><b>Recomendación:</b> A. Es lo que ya se usó en las ramas de los pasos 0 a 13.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Adoptar tal cual</li><li><span class="cb"></span>B. Adoptar sin la aprobación obligatoria de otra persona</li><li><span class="cb"></span>C. Otra</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D69 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D69 · Dónde se publica la app y de quién son las cuentas</h3>
+  <div class="row">
+    <div><div class="lbl">Ya decidido · D14</div>Supabase en plan gratuito durante el curso; verificar límites de Storage y conexiones antes de la demo.</div>
+    <div><div class="lbl">Falta</div>El hosting de la app (archivos estáticos de <code>npm run build</code>). Necesita HTTPS, porque la cámara del escáner no funciona sin él, y que toda ruta sirva <code>index.html</code>. También: quién crea el proyecto de Supabase en la nube y quién guarda las llaves.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A. Plan gratuito, HTTPS automático, publica cada push de <code>main</code> y una vista previa por PR. Las cuentas, a nombre de una cuenta del equipo (no personal) para que no se pierdan al terminar el curso.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Vercel</li><li><span class="cb"></span>B. Netlify</li><li><span class="cb"></span>C. Cloudflare Pages</li><li><span class="cb"></span>D. Servidor de la universidad (UADY)</li><li><span class="cb"></span>E. Otra</li></ul>
+  <p class="small" style="margin-top:5pt">Responsable de las cuentas (Supabase y hosting): <span class="linea"></span></p>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<!-- D70 -->
+<div class="box dec">
+  <h3><span class="tag alta">Alta</span>D70 · Proveedor de correo (SMTP) para los correos de Supabase Auth</h3>
+  <div class="row">
+    <div><div class="lbl">Para qué</div>Solo los correos de Auth que están en alcance: recuperar la contraseña y verificar el cambio de correo (regla 8 de <code>CONTRIBUTING.md</code>). Eventia no manda otros correos.</div>
+    <div><div class="lbl">Problema</div>El correo integrado de Supabase solo permite 2 por hora (RN-103): en la demo, el tercer «Olvidé mi contraseña» no llegaría.</div>
+  </div>
+  <div class="rec"><b>Recomendación:</b> A o B, con su plan gratuito, que alcanza de sobra para un curso. Ambos piden verificar un dominio; si el equipo no tiene uno, C es lo más rápido.</div>
+  <ul class="opts"><li><span class="cb"></span>A. Resend</li><li><span class="cb"></span>B. Brevo</li><li><span class="cb"></span>C. Gmail de una cuenta del equipo (contraseña de aplicación)</li><li><span class="cb"></span>D. Correo institucional de la UADY</li><li><span class="cb"></span>E. Ninguno: aceptar el límite de 2 por hora</li></ul>
+  <div class="lbl" style="margin-top:5pt">Notas</div><div class="notes"></div>
+</div>
+
+<h2 class="pb">3. Tareas del equipo (no requieren decisión)</h2>
+<table>
+  <tr><th style="width:4%">#</th><th>Tarea</th><th>Dónde</th><th style="width:11%">Hecha</th></tr>
+  <tr><td>1</td><td>Subir las ramas de los pasos y abrir los PR hacia <code>main</code> (empezando por <code>paso-00-sincronizar</code>). El equipo solo trabaja en local.</td><td><code>13</code> paso 0</td><td><span class="cb"></span></td></tr>
+  <tr><td>2</td><td>Guardar el código fuente (PlantUML) de los diagramas de inicio de sesión en <code>docs/diagramas/</code> con las 6 correcciones de la revisión del 21 de noviembre.</td><td><code>13</code> paso 0</td><td><span class="cb"></span></td></tr>
+  <tr><td>3</td><td>Llevar los ajustes D17, D18, D23 y D26 a la próxima versión del PDF de la especificación.</td><td><code>13</code> paso 0</td><td><span class="cb"></span></td></tr>
+  <tr><td>4</td><td>Probar <code>scripts/preparar-windows.ps1</code> en una PC con Windows y avisar si falla.</td><td><code>15</code></td><td><span class="cb"></span></td></tr>
+  <tr><td>5</td><td>Después de D69: crear el proyecto de Supabase en la nube, aplicar las migraciones, desplegar la Edge Function y agregar la URL de producción a <code>additional_redirect_urls</code>.</td><td><code>13</code> paso 13</td><td><span class="cb"></span></td></tr>
+  <tr><td>6</td><td>Después de D70: configurar el SMTP en Supabase Auth.</td><td><code>13</code> paso 13</td><td><span class="cb"></span></td></tr>
+  <tr><td>7</td><td>Ya en producción: repetir la prueba de carga y Lighthouse, y confirmar que Supabase pasa la dirección del cliente en <code>x-forwarded-for</code> (de ella depende el límite de 30 consultas por minuto de <code>/verificar</code>).</td><td><code>08</code> C1–C4, RN-65</td><td><span class="cb"></span></td></tr>
+</table>
+
+<h2>4. Firma del equipo</h2>
+<table class="sign">
+  <tr><th>Integrante</th><th>Firma o visto bueno</th><th>Fecha</th></tr>
+  <tr><td>Cynthia Alessandra Aguilar Uicab</td><td></td><td></td></tr>
+  <tr><td>Yesenia Michelle Chuc Kuyoc</td><td></td><td></td></tr>
+  <tr><td>Brayan Amir Maldonado Perera</td><td></td><td></td></tr>
+</table>
+
+</body>
+</html>

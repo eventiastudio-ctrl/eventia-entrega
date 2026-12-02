@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+# Material de trabajo local, fuera del repositorio
+/checar/
+/diseno/
+/eventia-despliegue/
+
+# Material del curso y herramientas locales
+/Rubrica*.pptx
+graphify-out/
+.impeccable/

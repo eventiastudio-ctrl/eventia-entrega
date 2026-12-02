@@ -1,0 +1,54 @@
+# Despliegue en Netlify (D69). Publica la PWA (archivos estáticos de `npm run build`).
+# Las variables VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (llave publicable, nunca la
+# secreta ni service_role) se configuran en Netlify: Site configuration → Environment variables.
+# Pasos completos: docs/13-plan-construccion.md, paso 13 («Despliegue»).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Igual que el requisito local (docs/15): Node ≥ 22.12.
+  NODE_VERSION = "22"
+
+# Toda ruta de la SPA sirve index.html (React Router). Netlify solo aplica esta regla si no
+# existe un archivo con esa ruta, así que /assets, /sw.js y los íconos se sirven tal cual.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# El Service Worker y el manifiesto se revalidan siempre: si quedaran en caché, el teléfono
+# seguiría con la versión vieja de la app (vite-plugin-pwa, registerType autoUpdate).
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Los archivos de /assets llevan huella en el nombre: se guardan un año.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# La cámara del escáner (P24) la usa la propia app; nada más pide permisos.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    # Auditoría A-06: nadie puede mostrar la app dentro de un iframe (clickjacking).
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    # CSP completa en modo «solo informar» (refactor, docs/19-despliegue.md §CSP): no bloquea nada, pero
+    # el navegador anota en la consola cada violación. Tras el primer despliegue, con la consola limpia en
+    # las pantallas principales (catálogo, login, escáner, constancias), cambia el nombre del encabezado a
+    # `Content-Security-Policy` y borra la línea anterior. Supabase: *.supabase.co (API, Auth, Storage, Functions).
+    # 'wasm-unsafe-eval': lector de QR (zxing, WebAssembly). 'unsafe-inline' solo en estilos (atributos style de React).
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"

@@ -1,0 +1,22 @@
+{
+  "name": "eventia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Eventia (monorepo): frontend/ = PWA (Netlify) y backend/ = Supabase. Atajos que delegan en cada carpeta.",
+  "scripts": {
+    "instalar": "npm --prefix frontend ci && npm --prefix backend ci",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "e2e": "npm --prefix frontend run e2e",
+    "db:start": "npm --prefix backend run db:start",
+    "db:stop": "npm --prefix backend run db:stop",
+    "db:reset": "npm --prefix backend run db:reset",
+    "db:test": "npm --prefix backend run db:test",
+    "db:types": "npm --prefix backend run db:types",
+    "db:docs": "npm --prefix backend run db:docs",
+    "compartido": "node scripts/sincronizar-compartido.mjs",
+    "publicar:frontend": "bash scripts/publicar-frontend.sh"
+  }
+}

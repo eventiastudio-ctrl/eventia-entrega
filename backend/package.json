@@ -1,0 +1,24 @@
+{
+  "name": "eventia-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Backend de Eventia: solo Supabase (migraciones, RLS, RPC, Edge Function, seed y pruebas de BD).",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:test:concurrencia": "bash supabase/tests/concurrencia/n1.sh && bash supabase/tests/concurrencia/k3.sh",
+    "functions:serve": "supabase functions serve",
+    "db:new": "supabase migration new",
+    "db:types": "supabase gen types typescript --local --schema public > ../frontend/src/lib/database.types.ts",
+    "db:docs": "node scripts/documentar-bd.mjs",
+    "carga": "node scripts/carga-rnf12.mjs",
+    "db:push": "supabase db push",
+    "functions:deploy": "supabase functions deploy generar_constancias"
+  },
+  "devDependencies": {
+    "supabase": "3.2.0"
+  }
+}

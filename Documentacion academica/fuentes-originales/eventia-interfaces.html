@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventia · Wireframes</title>
+<style>
+:root{--bg:#f4f4f1;--panel:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#d9d9d3;--soft:#ececE7;--acc:#4f46e5;--ok:#2f9e5b;--warn:#e0a526;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;overflow:auto;height:100vh;position:sticky;top:0}
+nav h1{font-size:17px;margin:2px 8px 12px}nav h1 span{color:var(--acc)}
+nav h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 8px 4px}
+nav a{display:flex;gap:8px;padding:5px 8px;border-radius:6px;color:inherit;text-decoration:none;font-size:13px}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--acc);color:#fff}
+nav a b{font-weight:600;opacity:.55;min-width:20px}
+main{padding:22px 28px;min-width:0}
+.head h2{margin:0 0 4px;font-size:20px}
+.head p{margin:2px 0;color:var(--mute);max-width:70ch}
+.head p strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:16px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+@media(max-width:800px){body{grid-template-columns:1fr}nav{position:static;height:auto;max-height:40vh}main{padding:16px}}
+.stage{background:repeating-linear-gradient(45deg,#ecece6,#ecece6 10px,#f1f1ec 10px,#f1f1ec 20px);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;justify-content:center}
+.dev{background:#fff;border:1.5px solid #8a8a84;overflow:hidden;width:100%}
+.dev.m{max-width:380px;border-radius:22px;border-width:6px;border-color:#2b2b29}
+.dev.d{max-width:860px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fafaf8;font-weight:600}
+.bar .sp{flex:1}.bar small{font-weight:400;color:var(--mute)}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.dev.d .body{padding:20px}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fafaf8}
+.tabs span{flex:1;text-align:center;padding:9px 2px;font-size:11px;color:var(--mute)}
+.tabs span.on{color:var(--acc);font-weight:700}
+label.f{display:block;font-size:12px;color:var(--mute)}
+.in{display:block;margin-top:3px;border:1px solid #b9b9b2;border-radius:6px;padding:8px 10px;color:#2b2b29;background:#fff;min-height:35px}
+.in.ph{color:#a0a09a}.in.ta{min-height:70px}
+.btn{display:inline-block;border:1.5px solid var(--ink);border-radius:6px;padding:8px 14px;font-weight:600;text-align:center;background:#fff;font-size:13px}
+.btn.p{background:var(--ink);color:#fff}.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.s{padding:4px 9px;font-size:12px}.btn.x{border-color:var(--bad);color:var(--bad)}.btn.w{display:block}
+.link{color:var(--acc);text-decoration:underline;font-size:13px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.card.row{flex-direction:row;align-items:center;gap:10px}
+.card .grow{flex:1;min-width:0}.card b{display:block}.card small{color:var(--mute)}
+.img{background:#dcdcd5;border-radius:6px;display:grid;place-items:center;color:#8a8a84;font-size:11px;min-height:80px}
+.img.av{width:84px;height:84px;border-radius:50%;margin:auto}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:#444}
+.tag.ok{background:#d9f0e2;color:#1d6b3d}.tag.warn{background:#faecc7;color:#7a5a08}.tag.bad{background:#f8d9d9;color:#8b2323}.tag.info{background:#e0defb;color:#3730a3}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc)}.dot.off{background:#c3c3bc}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.chk{display:flex;gap:8px;align-items:center}.chk i{width:15px;height:15px;border:1.5px solid #6b6b66;border-radius:3px;display:inline-block}.chk i.on{background:var(--acc);border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.qr{width:200px;height:200px;margin:auto;background:
+ conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/20px 20px;border:10px solid #fff;outline:2px solid #111}
+.full{display:grid;place-items:center;text-align:center;gap:10px;padding:40px 20px;min-height:360px;color:#fff}
+.full.g{background:var(--ok)}.full.r{background:var(--bad)}.full.y{background:var(--warn);color:#2b2300}
+.full big{font-size:26px;font-weight:800}
+.cam{background:#22221f;color:#bbb;min-height:330px;display:grid;place-items:center;position:relative;text-align:center}
+.cam::after{content:"";position:absolute;inset:25% 20%;border:3px dashed #fff8;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats .card{text-align:center}.stats b{font-size:22px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px}.bars i{flex:1;background:var(--acc);opacity:.75;border-radius:3px 3px 0 0}
+.cal{display:grid;grid-template-columns:48px 1fr;gap:4px 8px;font-size:12px}.cal .t{color:var(--mute);text-align:right}.cal .blk{background:#e0defb;border-left:3px solid var(--acc);border-radius:4px;padding:4px 8px}
+.side{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:14px}
+.side h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.side ul{margin:0 0 14px;padding-left:18px}.side li{margin:3px 0}
+.side .q li::marker{content:"? ";color:var(--acc);font-weight:700}
+.pn{display:flex;gap:8px;margin-top:14px}.pn button{flex:1;padding:8px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font:inherit}
+.pn button:hover{border-color:var(--acc)}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+// ---------- helpers de wireframe ----------
+const F=(l,v='',o={})=>`<label class="f">${l}<span class="in ${v?'':'ph'} ${o.ta?'ta':''}">${v||'&nbsp;'}</span></label>`;
+const B=(t,c='')=>`<span class="btn ${c}">${t}</span>`;
+const L=t=>`<span class="link">${t}</span>`;
+const T=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const IMG=(t='imagen',h=80)=>`<div class="img" style="min-height:${h}px">${t}</div>`;
+const CHK=(t,on)=>`<div class="chk"><i class="${on?'on':''}"></i>${t}</div>`;
+const bar=(t,r='')=>`<div class="bar">${t}<span class="sp"></span>${r}</div>`;
+const tabs=(a,items)=>`<div class="tabs">${items.map(i=>`<span class="${i==a?'on':''}">${i}</span>`).join('')}</div>`;
+const mob=(inner,tb)=>`<div class="dev m">${inner}${tb||''}</div>`;
+const desk=(inner)=>`<div class="dev d">${inner}</div>`;
+const body=h=>`<div class="body">${h}</div>`;
+const table=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const PT=['Eventos','Inscrip.','Calendario','Gafete','Perfil'];
+const OT=(a)=>desk(bar('Eventia · Organizador',`<small>Mis eventos · Solicitudes · Perfil</small>`)+body(a));
+
+// ---------- pantallas ----------
+const S=[
+// CUENTA
+{g:'Cuenta',t:'Inicio de sesión',d:'Que el usuario acceda a su cuenta.',l:'Logo, correo, contraseña, «Iniciar sesión», «Crear cuenta», «Olvidé mi contraseña».',
+ r:()=>mob(body(`<div class="img" style="width:70px;margin:20px auto 6px">LOGO</div><h3 style="text-align:center;margin:0">Eventia</h3>${F('Correo','correo@ejemplo.com')}${F('Contraseña','••••••••')}${B('Iniciar sesión','p w')}<div style="text-align:center">${L('Olvidé mi contraseña')}<br>${L('Crear cuenta')}</div>`)),
+ n:['La propuesta dice «Olvidé mi contraseña» pero no define el flujo (¿correo de recuperación por Supabase Auth?). El correo está fuera de alcance solo para notificaciones.'],q:['¿Tras entrar, a dónde se va? ¿Catálogo para todos, o panel según rol?']},
+{g:'Cuenta',t:'Registro',d:'Crear una cuenta nueva.',l:'Nombre, correo, teléfono (opcional), contraseña, confirmar, «Crear cuenta», volver a login.',
+ r:()=>mob(body(`${F('Nombre completo','Nombre Apellido')}${F('Correo')}${F('Teléfono (opcional)')}${F('Contraseña')}${F('Confirmar contraseña')}${B('Crear cuenta','p w')}<div style="text-align:center">${L('Ya tengo cuenta · Iniciar sesión')}</div>`)),
+ n:['Al registrarse se crean perfil y credencial QR (1:1).'],q:['¿Verificación de correo antes de usar la cuenta?']},
+{g:'Cuenta',t:'Mi perfil',d:'Consultar y editar datos personales.',l:'Foto, nombre, correo, teléfono, «Guardar cambios», «Cerrar sesión».',
+ r:()=>mob(bar('Mi perfil')+body(`<div class="img av">foto</div><div style="text-align:center">${L('Cambiar foto')}</div>${F('Nombre completo','Nombre Apellido')}${F('Correo','correo@ejemplo.com')}${F('Teléfono','999 000 0000')}${B('Guardar cambios','p w')}${B('Cerrar sesión','w')}`),tabs('Perfil',PT)),
+ n:['El correo es único; ¿editable o solo lectura?'],q:[]},
+{g:'Cuenta',t:'Notificaciones',d:'Mostrar los avisos del sistema.',l:'Lista (título, mensaje, fecha), leído/no leído, «Marcar como leída».',
+ r:()=>mob(bar('Notificaciones')+body([['Solicitud aprobada','Tu evento «Semana Cultural» fue aprobado.','Hoy',0],['Inscripción confirmada','Taller de React · 12 nov.','Ayer',1],['Constancia disponible','Ya puedes descargarla.','3 nov',1]].map(([a,b,c,r])=>`<div class="card row"><span class="dot ${r?'off':''}"></span><div class="grow"><b>${a}</b><small>${b} · ${c}</small></div>${r?'':B('Marcar leída','s')}`+`</div>`).join('')),tabs('Perfil',PT)),
+ n:['Solo dentro de la app (sin correo ni push).'],q:['¿Dónde se accede? ¿Campana en el encabezado con contador?','¿Hace falta «marcar todas como leídas»?']},
+// PARTICIPANTE
+{g:'Participante',t:'Catálogo de eventos',d:'Que cualquier persona vea los eventos publicados.',l:'Buscador, filtros por tipo y fecha, tarjetas (portada, nombre, fecha, sede, aforo disponible), «Ver detalle».',
+ r:()=>desk(bar('Eventia',`${B('Iniciar sesión','s')}`)+body(`${F('Buscar eventos','🔍 Buscar…')}<div class="chips">${T('Todos','info')}${T('Congreso')}${T('Feria')}${T('Taller')}${T('Concurso')}${T('Fecha ▾')}</div><div class="cards">${['Semana Cultural','Feria Tecnológica','Congreso de Ingeniería','Baile de Gala'].map((n,i)=>`<div class="card">${IMG('portada')}<b>${n}</b><small>${10+i} nov · Mérida, Yuc.</small><small>Aforo disponible: ${120-i*25}</small>${B('Ver detalle','s')}</div>`).join('')}</div>`)),
+ n:['Público: ¿se ve sin iniciar sesión? Se asume que sí.','Los eventos hijos (actividades) no deberían aparecer aquí como tarjetas sueltas, solo los eventos raíz.'],q:['¿Aforo disponible de un agrupador = aforo general o suma de actividades? (pendiente en la propuesta)','¿Mostrar eventos pasados?']},
+{g:'Participante',t:'Detalle del evento',d:'Toda la información de un evento.',l:'Portada, nombre, descripción, sede, fechas, aforo, lista de actividades, «Inscribirme».',
+ r:()=>mob(bar('← Semana Cultural')+body(`${IMG('portada',120)}<b style="font-size:17px">Semana Cultural UADY</b><small>📍 Campus de Ingenierías · 10–14 nov · Aforo 500</small><p style="margin:0">Descripción del evento…</p>${B('Inscribirme','a w')}<b>Actividades</b>${['Conferencia inaugural','Taller de danza','Concurso de fotografía'].map((a,i)=>`<div class="card row"><div class="grow"><b>${a}</b><small>${10+i} nov · 10:00 · 40 cupos</small></div>›</div>`).join('')}`)),
+ n:['En un agrupador, ¿«Inscribirme» inscribe al evento o solo se inscribe por actividad? El texto de la propuesta dice «por actividad».'],q:['¿«Inscribirme» aquí = inscribirse a todas las actividades, o se oculta en agrupadores?']},
+{g:'Participante',t:'Detalle de actividad',d:'Datos de una actividad específica.',l:'Nombre, horario, lugar, descripción, cupos restantes, estado de mi inscripción, «Inscribirme» / «Cancelar».',
+ r:()=>mob(bar('← Taller de danza')+body(`<b style="font-size:17px">Taller de danza</b><small>🕐 11 nov · 10:00–12:00<br>📍 Auditorio B</small><p style="margin:0">Descripción de la actividad…</p><div class="card">Cupos restantes <b>12 / 40</b></div><div>Mi inscripción: ${T('No inscrito')} <small>(o ${T('Confirmada','ok')})</small></div>${B('Inscribirme','a w')}${B('Cancelar inscripción','x w')}<small style="color:var(--mute)">Se muestra uno u otro según el estado.</small>`)),
+ n:['Cupo lleno: botón deshabilitado con «Sin cupo».','Conflicto de horario con otra inscripción: la propuesta no lo contempla.'],q:['¿Avisar o bloquear si se traslapa con otra actividad?']},
+{g:'Participante',t:'Mis inscripciones',d:'En qué actividades está inscrito.',l:'Lista (fecha, lugar, estado), «Cancelar inscripción», enlace al detalle.',
+ r:()=>mob(bar('Mis inscripciones')+body([['Taller de danza','11 nov · Auditorio B','Confirmada','ok'],['Conferencia inaugural','10 nov · Aula Magna','Confirmada','ok'],['Concurso foto','12 nov · Hall','Cancelada','bad']].map(([a,b,c,k])=>`<div class="card"><b>${a}</b><small>${b}</small><div>${T(c,k)}</div><div>${L('Ver detalle')} ${k=='ok'?B('Cancelar','s x'):''}</div></div>`).join('')),tabs('Inscrip.',PT)),
+ n:[],q:['¿Se pueden cancelar actividades que ya empezaron?']},
+{g:'Participante',t:'Mi calendario',d:'Actividades inscritas ordenadas por fecha.',l:'Vista día/semana, bloques con nombre, hora y lugar.',
+ r:()=>mob(bar('Mi calendario',T('Día')+' '+T('Semana','info'))+body(`<div class="cal"><span class="t">10:00</span><div class="blk"><b>Conferencia</b>Aula Magna</div><span class="t">12:00</span><div></div><span class="t">16:00</span><div class="blk"><b>Taller de danza</b>Auditorio B</div></div>`),tabs('Calendario',PT)),
+ n:[],q:['¿Exportar a Google Calendar / .ics? (no está en el alcance)']},
+{g:'Participante',t:'Mi gafete (QR)',d:'Presentar la credencial personal para el acceso.',l:'QR grande, nombre, «Descargar gafete en PDF», aviso de que funciona sin conexión.',
+ r:()=>mob(bar('Mi gafete')+body(`<div class="qr"></div><div style="text-align:center"><b style="font-size:17px">Nombre Apellido</b></div>${B('Descargar gafete en PDF','p w')}<div class="card">📶 Funciona sin conexión: el QR se guarda en tu dispositivo.</div>`),tabs('Gafete',PT)),
+ n:['El QR es único y reutilizable; identifica a la persona, no la inscripción.','El PDF del gafete usa plantillas, pero no hay tabla de gafetes emitidos (la propuesta lo marca como pendiente).'],q:['¿Descarga individual del PDF o el organizador lo emite (pantalla 20)? ¿Ambos?','¿Se muestra el QR aunque no tenga inscripciones?']},
+{g:'Participante',t:'Mis constancias',d:'Descargar los documentos emitidos.',l:'Evento/actividad, folio, fecha, «Descargar PDF».',
+ r:()=>mob(bar('Mis constancias')+body([['Taller de danza','CST-2026-0012','12 nov'],['Semana Cultural','CST-2026-0007','14 nov']].map(([a,b,c])=>`<div class="card row"><div class="grow"><b>${a}</b><small>Folio ${b} · ${c}</small></div>${B('PDF','s')}</div>`).join('')),tabs('Perfil',PT)),
+ n:['Los folios sirven para verificar.'],q:['¿Habrá página pública para verificar un folio?','En la barra inferior no cabe: ¿va dentro de Perfil?']},
+// ORGANIZADOR
+{g:'Organizador',t:'Solicitar evento',d:'Pedir autorización para administrar un evento.',l:'Organización, nombre, tipo, descripción y justificación, fechas estimadas, «Enviar solicitud».',
+ r:()=>mob(bar('Solicitar evento')+body(`${F('Organización','Seleccionar ▾')}${L('+ Registrar nueva organización')}${F('Nombre del evento')}${F('Tipo','Semana cultural ▾')}${F('Descripción y justificación','','')}<div class="row2">${F('Inicio estimado','dd/mm/aaaa')}${F('Término estimado','dd/mm/aaaa')}</div>${B('Enviar solicitud','a w')}`)),
+ n:['Falta definir cómo se registra una organización nueva (tabla organizaciones).','Descripción y justificación son un solo campo en el modelo.'],q:['¿Solicitar organización nueva dentro de este mismo formulario?']},
+{g:'Organizador',t:'Estado de mis solicitudes',d:'Consultar la respuesta del administrador.',l:'Lista con estado, observaciones y fecha de revisión.',
+ r:()=>mob(bar('Mis solicitudes')+body([['Semana Cultural','Aprobada','ok','Aprobada. ¡Éxito!','9 nov'],['Feria Tech','Pendiente','warn','—','—'],['Baile','Rechazada','bad','Falta documento de aval.','2 nov']].map(([a,b,k,o,f])=>`<div class="card"><div style="display:flex;justify-content:space-between"><b>${a}</b>${T(b,k)}</div><small>Observaciones: ${o}</small><small>Revisión: ${f}</small></div>`).join(''))),
+ n:['Al aprobarse se crea el evento (borrador) y se pasa a «Administrar».'],q:['¿Puede reenviar una solicitud rechazada con cambios?']},
+{g:'Organizador',t:'Mis eventos (panel)',d:'Ver y entrar a los eventos que se administran.',l:'Lista con estado, «Editar», «Administrar», «Solicitar nuevo evento».',
+ r:()=>desk(bar('Mis eventos',B('Solicitar nuevo evento','s a'))+body(table(['Evento','Tipo','Estado','Acciones'],[['Semana Cultural','Agrupador',T('Publicado','ok'),B('Editar','s')+' '+B('Administrar','s p')],['Feria Tech','Agrupador',T('Borrador'),B('Editar','s')+' '+B('Administrar','s p')],['Baile de Gala','Independiente',T('Cerrado','warn'),B('Editar','s')+' '+B('Administrar','s p')]]))),
+ n:['«Administrar» abre un submenú: Actividades, Colaboradores, Inscritos, Plantillas, Emisión, Reportes.'],q:['¿Un menú lateral por evento (desktop) o pestañas?']},
+{g:'Organizador',t:'Crear / editar evento',d:'Configurar los datos de un evento.',l:'Nombre, tipo, descripción, sede, fechas/horas, aforo, portada, 3 casillas, estado, «Guardar».',
+ r:()=>desk(bar('Editar evento')+body(`<div class="row2">${F('Nombre','Semana Cultural')}${F('Tipo','Semana cultural ▾')}</div>${F('Descripción','',{ta:1})}<div class="row2">${F('Sede')}${F('Aforo máximo (vacío = sin límite)')}</div><div class="row2">${F('Inicio','dd/mm/aaaa hh:mm')}${F('Término','dd/mm/aaaa hh:mm')}</div>${IMG('Subir portada',60)}${CHK('Es agrupador',1)}${CHK('Requiere inscripción',1)}${CHK('Permite entrada excepcional')}${F('Estado','Borrador ▾')}${B('Guardar','p')}`)),
+ n:['Los mismos campos sirven para crear actividades (pantalla 16) con evento_padre_id.','«Es agrupador» no debería cambiarse si ya tiene actividades.'],q:['¿Reglas de aforo hijos vs. padre? Pendiente en la propuesta.','¿Cambiar a «Publicado» exige campos mínimos?']},
+{g:'Organizador',t:'Gestión de actividades',d:'Administrar las actividades de un evento agrupador.',l:'Lista (horario, aforo), «Nueva actividad», «Editar», «Eliminar», asignación de responsable.',
+ r:()=>desk(bar('Actividades · Semana Cultural',B('Nueva actividad','s a'))+body(table(['Actividad','Horario','Aforo','Responsable','Acciones'],[['Conferencia','10 nov 10:00','100','Dra. Pérez ▾',B('Editar','s')+' '+B('Eliminar','s x')],['Taller danza','11 nov 16:00','40','Sin asignar ▾',B('Editar','s')+' '+B('Eliminar','s x')]]))),
+ n:['Asignar responsable = crear membresía con rol responsable_actividad.','Eliminar con inscripciones/asistencias: ¿bloquear o cancelar?'],q:['¿El responsable debe haber canjeado ya un código, o se busca por correo?']},
+{g:'Organizador',t:'Colaboradores e invitaciones',d:'Invitar personal y responsables con códigos.',l:'«Generar código», rol, límite de usos, vencimiento, lista de códigos y estado, «Revocar», colaboradores que canjearon.',
+ r:()=>desk(bar('Colaboradores')+body(`<div class="row2">${F('Rol','Personal de apoyo ▾')}${F('Usos máximos','10')}</div>${F('Vence el','dd/mm/aaaa')}<div>${B('Generar código','a')}</div><b>Códigos</b>${table(['Código','Rol','Usos','Estado',''],[['EVT-8K2P','Apoyo','3/10',T('Activa','ok'),B('Revocar','s x')],['EVT-1Z9Q','Responsable','1/1',T('Revocada','bad'),'']])}<b>Colaboradores</b>${table(['Nombre','Rol','Código'],[['Luis M.','Apoyo','EVT-8K2P']])}`)),
+ n:['Revocar un código no quita a quienes ya canjearon (según propuesta).','No se puede invitar organizador principal con código.'],q:['¿Cómo quita el organizador a un colaborador? No hay pantalla ni regla definida.','¿Responsable de actividad: el código dice a qué actividad?']},
+{g:'Organizador',t:'Lista de inscritos',d:'Ver quién está inscrito en un evento o actividad.',l:'Buscador, tabla (nombre, correo, fecha, estado), total y cupos libres.',
+ r:()=>desk(bar('Inscritos · Taller de danza',T('28 / 40 · 12 libres','info'))+body(`${F('Buscar','🔍 nombre o correo')}${table(['Nombre','Correo','Inscrito','Estado'],[['Ana R.','ana@mail.com','1 nov',T('Confirmada','ok')],['Beto C.','beto@mail.com','2 nov',T('Cancelada','bad')]])}`)),
+ n:[],q:['¿Exportar a CSV desde aquí o solo en Reportes?']},
+{g:'Organizador',t:'Plantillas',d:'Diseñar formatos de gafetes y constancias.',l:'Tipo, subida de imagen/PDF base, vista previa, posición de campos, «Activar plantilla».',
+ r:()=>desk(bar('Plantillas')+body(`<div class="row2">${F('Tipo','Constancia ▾')}${F('Nombre','Formato 2026')}</div>${IMG('Subir imagen / PDF base',40)}<div class="card">${IMG('Vista previa: arrastra Nombre · Evento · Folio · QR',200)}</div><div class="chips">${T('Nombre','info')}${T('Evento','info')}${T('Folio','info')}${T('QR','info')}</div>${B('Activar plantilla','p')}`)),
+ n:['Es la pantalla más compleja de construir (editor de posiciones).'],q:['¿Para la 1.ª versión basta con coordenadas numéricas o con arrastrar y soltar?','¿Plantilla por evento o reutilizable entre eventos?']},
+{g:'Organizador',t:'Emisión de gafetes y constancias',d:'Generar los documentos en PDF.',l:'Tipo y plantilla, destinatarios, vista previa, «Generar», lista de emitidos con folio.',
+ r:()=>desk(bar('Emisión')+body(`<div class="row2">${F('Tipo','Constancia ▾')}${F('Plantilla','Formato 2026 ▾')}</div>${CHK('Todos los inscritos')}${CHK('Solo quienes asistieron',1)}${IMG('Vista previa',90)}${B('Generar','a')}<b>Emitidos</b>${table(['Folio','Destinatario','Fecha'],[['CST-2026-0012','Ana R.','12 nov'],['CST-2026-0013','Luis M.','12 nov']])}`)),
+ n:['Constancia de «responsable» vs. «participante» (campo concepto).','No existe tabla de gafetes emitidos.'],q:['¿Emisión masiva (ZIP) o por persona?','¿Quién genera: el organizador o se genera al pedirlo el participante?']},
+{g:'Organizador',t:'Reportes',d:'Estadísticas del evento.',l:'Filtro evento/actividad, inscritos y asistentes, % asistencia, tabla de detalle, «Exportar».',
+ r:()=>desk(bar('Reportes',B('Exportar','s'))+body(`<div class="row2">${F('Evento','Semana Cultural ▾')}${F('Actividad','Todas ▾')}</div><div class="stats"><div class="card"><small>Inscritos</small><b>320</b></div><div class="card"><small>Asistentes</small><b>254</b></div><div class="card"><small>Asistencia</small><b>79%</b></div></div><div class="bars"><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:40%"></i></div>${table(['Actividad','Inscritos','Asistentes','%'],[['Conferencia','100','92','92%'],['Taller','40','31','78%']])}`)),
+ n:['Incluye asistencias excepcionales (sin inscripción) — conviene separarlas.'],q:['¿Formato de exportación: CSV, PDF o ambos?']},
+// RESPONSABLE
+{g:'Responsable',t:'Mis actividades asignadas',d:'Ver solo lo que le corresponde.',l:'Lista de actividades asignadas, acceso a inscritos y reporte.',
+ r:()=>mob(bar('Mis actividades asignadas')+body([['Conferencia','10 nov · 100 cupos'],['Taller danza','11 nov · 40 cupos']].map(([a,b])=>`<div class="card"><b>${a}</b><small>${b}</small><div>${B('Inscritos','s')} ${B('Reporte','s')}</div></div>`).join(''))),
+ n:['Solo lectura de inscritos/reporte, o también puede editar la actividad?'],q:['¿Puede el responsable editar su actividad?']},
+// CONTROL DE ACCESO
+{g:'Control de acceso',t:'Selección de evento y actividad',d:'Elegir dónde se registrará la asistencia.',l:'Selector de evento, de actividad, «Iniciar escaneo», indicador de conexión.',
+ r:()=>mob(bar('Control de acceso','<small>🟢 En línea</small>')+body(`${F('Evento','Semana Cultural ▾')}${F('Actividad','Taller de danza ▾')}${B('Iniciar escaneo','a w')}<small style="color:var(--mute)">Para uso sin internet, el listado se descarga antes del evento.</small>`)),
+ n:['Para escanear offline necesita tener cacheados inscripciones y credenciales.','Solo aparecen eventos donde el usuario es personal de apoyo.'],q:['¿Cuándo se precarga la lista offline?']},
+{g:'Control de acceso',t:'Escáner QR',d:'Leer el QR del participante.',l:'Cámara casi a pantalla completa, actividad activa, indicador de conexión, contador de asistentes.',
+ r:()=>mob(`<div class="cam"><div>📷 Cámara<br><small>Apunta al QR</small></div></div>`+body(`<div style="display:flex;justify-content:space-between"><b>Taller de danza</b><small>🟢 En línea</small></div><div class="card">Registrados: <b>18 / 40</b></div>${B('Cambiar actividad','w')}`)),
+ n:['Linterna y entrada manual del código como respaldo (no está en la propuesta).'],q:['¿Hace falta búsqueda manual por nombre si el QR no se lee?']},
+{g:'Control de acceso',t:'Resultado del escaneo',d:'Mostrar si el acceso es válido.',l:'Verde = registrado, rojo = inválido o ya registrado, amarillo = sin inscripción; «Siguiente escaneo»; en amarillo «Entrada excepcional».',
+ r:()=>`<div style="display:grid;gap:12px;width:100%;max-width:380px">${[['g','✔ Acceso registrado','Ana R.','Siguiente escaneo'],['y','⚠ Sin inscripción','Pedro L.','Siguiente escaneo'],['r','✖ QR inválido / ya registrado','—','Siguiente escaneo']].map(([c,a,n,b])=>`<div class="dev m"><div class="full ${c}"><big>${a}</big><div>${n}</div>${B(b,'')}${c=='y'?B('Entrada excepcional','p'):''}</div></div>`).join('')}</div>`,
+ n:['Se muestran los 3 estados juntos para comparar.','Rojo cubre dos casos distintos: QR inválido/revocado y asistencia duplicada. Conviene distinguirlos con texto.','Color solo no basta (accesibilidad): ícono + texto, y posible vibración/sonido.'],q:['¿Cierre automático a los 2 s o solo con botón?']},
+{g:'Control de acceso',t:'Entrada excepcional',d:'Autorizar el acceso de alguien no inscrito.',l:'Datos del participante, motivo (obligatorio), aviso de capacidad, «Autorizar», «Cancelar».',
+ r:()=>mob(bar('Entrada excepcional')+body(`<div class="card"><b>Pedro L.</b><small>pedro@mail.com</small></div><div class="card">Capacidad: <b>12 lugares libres</b></div>${F('Motivo (obligatorio)','',{ta:1})}${B('Autorizar','a w')}${B('Cancelar','w')}`)),
+ n:['Solo si el evento tiene «permite entrada excepcional» y hay capacidad.','No genera inscripción: asistencia con tipo «excepcional».'],q:['¿Las excepcionales consumen aforo? (la propuesta dice «hay capacidad»)']},
+{g:'Control de acceso',t:'Cola sin conexión',d:'Controlar las asistencias guardadas sin internet.',l:'Pendientes con hora y participante, estado, «Sincronizar ahora», mensaje de resultado.',
+ r:()=>mob(bar('Cola sin conexión','<small>🔴 Sin conexión</small>')+body(`${table(['Hora','Participante','Estado'],[['10:02','Ana R.',T('Pendiente','warn')],['10:05','Luis M.',T('Pendiente','warn')],['10:08','Eva T.',T('Sincronizada','ok')]])}${B('Sincronizar ahora','a w')}<div class="card">✔ 2 sincronizadas, 0 duplicadas.</div>`)),
+ n:['El id_cliente evita duplicados al sincronizar.','Una asistencia aceptada offline puede rechazarse al sincronizar (aforo, QR revocado).'],q:['¿Qué hace el sistema con las rechazadas en la sincronización?']},
+// ADMIN
+{g:'Administrador',t:'Bandeja de solicitudes',d:'Revisar las solicitudes de organizadores.',l:'Lista (solicitante, organización, evento, fecha), filtro por estado, «Ver detalle».',
+ r:()=>desk(bar('Solicitudes',`<small>Admin</small>`)+body(`<div class="chips">${T('Pendientes','info')}${T('Aprobadas')}${T('Rechazadas')}</div>${table(['Solicitante','Organización','Evento','Fecha',''],[['María G.','UADY','Semana Cultural','5 nov',B('Ver detalle','s')],['Juan P.','Independiente','Baile de Gala','6 nov',B('Ver detalle','s')]])}`)),
+ n:[],q:['¿Insignia con número de pendientes?']},
+{g:'Administrador',t:'Detalle de solicitud',d:'Resolver una solicitud.',l:'Datos completos, campo de observaciones, «Aprobar», «Rechazar».',
+ r:()=>desk(bar('Solicitud · Semana Cultural')+body(`<div class="row2"><div class="card"><small>Solicitante</small><b>María G.</b></div><div class="card"><small>Organización</small><b>UADY · Universidad</b></div></div><div class="card"><small>Descripción y justificación</small>Texto…</div><div class="card"><small>Fechas estimadas</small>10–14 nov 2026</div>${F('Observaciones','',{ta:1})}<div>${B('Aprobar','a')} ${B('Rechazar','x')}</div>`)),
+ n:['Aprobar crea el evento y da rol organizador_principal al solicitante.'],q:['¿Las observaciones son obligatorias al rechazar?']},
+{g:'Administrador',t:'Supervisión de la plataforma',d:'Panorama general del sistema.',l:'Listas de organizaciones, eventos y usuarios con buscador y estado.',
+ r:()=>desk(bar('Supervisión')+body(`<div class="chips">${T('Organizaciones','info')}${T('Eventos')}${T('Usuarios')}</div>${F('Buscar','🔍')}${table(['Nombre','Tipo','Estado'],[['UADY','Universidad',T('Activa','ok')],['Club Danza','Independiente',T('Activa','ok')]])}`)),
+ n:['¿Acciones? La propuesta solo dice «supervisión» (¿suspender eventos o usuarios?).'],q:['¿Alcance real: solo lectura o también bloquear/cancelar?']}
+];
+S.forEach((s,i)=>s.n_=i+1);
+
+// ---------- app ----------
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+function buildNav(){let h='<h1>Event<span>ia</span> · wireframes</h1>',g='';
+ S.forEach((s,i)=>{if(s.g!==g){g=s.g;h+=`<h2>${g}</h2>`}h+=`<a href="#${i+1}" data-i="${i}"><b>${i+1}</b>${s.t}</a>`});nav.innerHTML=h}
+function show(){const i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),S.length-1),s=S[i];
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+ main.innerHTML=`<div class="head"><small style="color:var(--mute)">${s.g} · pantalla ${i+1} de ${S.length}</small><h2>${s.t}</h2><p><strong>Trata de:</strong> ${s.d}</p><p><strong>Lleva:</strong> ${s.l}</p></div>
+ <div class="grid"><div class="stage">${s.r()}</div><aside class="side">
+ <h3>Notas</h3><ul>${s.n.length?s.n.map(x=>`<li>${x}</li>`).join(''):'<li>—</li>'}</ul>
+ <h3>Para discutir</h3><ul class="q">${s.q.length?s.q.map(x=>`<li>${x}</li>`).join(''):'<li>—</li>'}</ul>
+ <div class="pn"><button onclick="go(${i})">← Anterior</button><button onclick="go(${i+2})">Siguiente →</button></div></aside></div>`;
+ window.scrollTo(0,0)}
+function go(n){if(n>=1&&n<=S.length)location.hash=n}
+addEventListener('hashchange',show);addEventListener('keydown',e=>{if(e.key==='ArrowRight')go((parseInt(location.hash.slice(1))||1)+1);if(e.key==='ArrowLeft')go((parseInt(location.hash.slice(1))||1)-1)});
+buildNav();show();
+</script>
+</body>
+</html>

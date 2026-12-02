@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Eventia · Guía de exposición</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.5 "Helvetica Neue",Arial,sans-serif;color:#2b2140}
+h1{font-size:25pt;line-height:1.05;margin:0 0 4pt;color:#241246;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:15pt;margin:20pt 0 6pt;color:#5b2a9e;text-transform:uppercase;letter-spacing:.02em;break-after:avoid;border-bottom:2px solid #5b2a9e;padding-bottom:3pt}
+h3{font-size:11.5pt;margin:12pt 0 3pt;color:#241246;break-after:avoid}
+p{margin:0 0 6pt}
+ul,ol{margin:0 0 6pt;padding-left:16pt}li{margin:0 0 2.5pt}
+.sub{color:#584d6c;font-size:11.5pt;margin-bottom:10pt}
+table{border-collapse:collapse;width:100%;margin:4pt 0 8pt;font-size:9.6pt}
+th,td{border:1px solid #cfc4e6;padding:4pt 6pt;vertical-align:top;text-align:left}
+th{background:#ece6f6;color:#241246}
+tr{break-inside:avoid}
+table.junto{break-inside:avoid}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#f1ecfa;padding:0 3pt;border-radius:3pt}
+.cyn{color:#5b2a9e}.mic{color:#0d6e68}.bra{color:#7a5714}.fin{color:#b8155a}
+.cuadro{border:1.5px solid #5b2a9e;border-radius:6pt;padding:7pt 10pt;margin:6pt 0 10pt;background:#faf7ff;break-inside:avoid}
+.alerta{border-color:#a81e17;background:#fff5f4}
+.ok{border-color:#1d6b3a;background:#f3fbf5}
+.q{break-inside:avoid;margin:0 0 7pt}
+.q b{display:block;color:#241246}
+.t{display:inline-block;padding:0 6pt;border-radius:8pt;color:#fff;font-size:8.5pt;font-weight:700;letter-spacing:.04em}
+.t.c{background:#5b2a9e}.t.m{background:#0d6e68}.t.b{background:#7a5714}.t.f{background:#b8155a}
+.cab{display:flex;justify-content:space-between;color:#584d6c;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12pt}
+.salto{break-before:page}
+.chk li{list-style:none;margin-left:-14pt;padding-left:16pt;position:relative}
+.chk li::before{content:"☐";position:absolute;left:0}
+.peq{font-size:9pt;color:#584d6c}
+</style>
+</head>
+<body>
+
+<div class="cab"><span>Eventia · Construcción de Software · UADY</span><span>Guía de exposición · uso interno del equipo</span></div>
+<h1>Guía de exposición</h1>
+<p class="sub">Cómo usar la presentación, quién dice qué, qué estudiar y qué responder. Para <span class="cyn"><b>Cyntia</b></span>, <span class="mic"><b>Michelle</b></span> y <span class="bra"><b>Brayan</b></span>.</p>
+
+<div class="cuadro"><b>Lo esencial en 30 segundos.</b> La presentación es el archivo <code>Documentacion academica/Eventia-Presentacion.html</code>: un solo archivo, sin internet ni instalar nada. Tiene 35 láminas y seis paletas del sistema (una por parte) para que el público note el cambio de quien habla. Orden: <span class="cyn"><b>Cyntia</b></span> → <span class="mic"><b>Michelle</b></span> → <span class="bra"><b>Brayan</b></span> → bad smells y errores (repartido) → cierre corto. Duración sugerida: <b>23 minutos</b>.</div>
+
+<h2>1 · Controles de la presentación</h2>
+<table>
+<tr><th style="width:34%">Tecla / gesto</th><th>Qué hace</th></tr>
+<tr><td><code>→</code> · <code>Espacio</code> · clic a la derecha</td><td>Siguiente lámina</td></tr>
+<tr><td><code>←</code> · clic a la izquierda</td><td>Lámina anterior</td></tr>
+<tr><td><code>F</code></td><td>Pantalla completa (actívala antes de empezar)</td></tr>
+<tr><td><code>1</code> a <code>5</code></td><td>Salta al inicio de la parte de Cyntia (1), Michelle (2), Brayan (3), bad smells y errores (4) o el cierre (5)</td></tr>
+<tr><td><code>Inicio</code> · <code>Fin</code></td><td>Primera o última lámina</td></tr>
+<tr><td>Escribir <code>#14</code> al final de la dirección</td><td>Abre directo en la lámina 14 (útil para ensayar tu parte)</td></tr>
+<tr><td>Deslizar con el dedo</td><td>Avanza o retrocede en tablet o celular</td></tr>
+</table>
+<p class="peq">El cursor se oculta solo a los 2,5 s sin moverlo. Si hay un proyector 4:3 o ultra ancho, la lámina se ajusta sola con barras laterales.</p>
+
+<h2>2 · Estructura y tiempos</h2>
+<table>
+<tr><th>Parte</th><th>Láminas</th><th>Quién</th><th>Tiempo</th><th>Paleta</th></tr>
+<tr><td>Introducción: portada, qué es Eventia, cómo está armado</td><td>1–3</td><td><span class="t c">Cyntia</span> abre y presenta al equipo</td><td>2 min</td><td>Azul marino y arena</td></tr>
+<tr><td><b class="cyn">Parte 1 · Front</b></td><td>4–9</td><td><span class="t c">Cyntia</span></td><td>5 min</td><td>Jacaranda (morado)</td></tr>
+<tr><td><b class="mic">Parte 2 · Base de datos</b></td><td>10–15</td><td><span class="t m">Michelle</span></td><td>5 min</td><td>Mar Caribe (verde azulado)</td></tr>
+<tr><td><b class="bra">Parte 3 · Back y herramientas</b></td><td>16–22</td><td><span class="t b">Brayan</span></td><td>6 min</td><td>Oro antiguo (ámbar)</td></tr>
+<tr><td><b>Bad smells y errores</b> (lecciones)</td><td>23–30</td><td>Repartido (ver sección 3): <span class="t b">Brayan</span> estructura y despliegue · <span class="t c">Cyntia</span> calidad y error propio · <span class="t m">Michelle</span> seguridad y base · cualquiera cierra con lo aprendido</td><td>3 min</td><td>Negro y oro (oscura)</td></tr>
+<tr><td><b class="fin">Cierre · Para qué sirve</b></td><td>31–35</td><td>Repartido: <span class="t c">Cyntia</span> plan de uso (32) · <span class="t m">Michelle</span> por qué esta propuesta (33) · <span class="t b">Brayan</span> en qué ayuda (34) · todos: gracias y preguntas (35)</td><td>3 min</td><td>Rosa mexicano</td></tr>
+</table>
+<div class="cuadro"><b>Si les dan menos tiempo (15 min):</b> omitan las láminas <b>8</b> (diseño con sistema), <b>14</b> (auditoría y QR), <b>17</b> (el back es Supabase), <b>22</b> (calidad) y <b>26</b> (calidad del código). La lámina 3 ya deja claro el reparto, así que se entiende igual.</div>
+<div class="cuadro"><b>El cambio de paleta es parte del mensaje.</b> Al pasar de una parte a otra, la lámina divisoria (01 a 05) invierte los colores. Aprovechen ese momento para <b>decir el nombre de quien sigue</b>: «Ahora Michelle les explica dónde viven y cómo se protegen los datos». El público ve el color y oye el nombre al mismo tiempo.</div>
+
+<h2>3 · Guion por persona</h2>
+<p class="peq">Lenguaje medio: sin siglas sin explicar. No lean la lámina; úsenla de apoyo y cuenten con sus palabras. Cada «Di» es una idea, no un texto para memorizar.</p>
+
+<h3 class="cyn">Cyntia · Introducción y Front (láminas 1–9)</h3>
+<table>
+<tr><th style="width:9%">Lám.</th><th style="width:24%">Tema</th><th>Qué decir</th></tr>
+<tr><td>1</td><td>Portada</td><td>Saluda, di el nombre del proyecto y presenta al equipo. «Eventia: una app para organizar eventos de principio a fin.»</td></tr>
+<tr><td>2</td><td>Qué es Eventia</td><td>Las tres ideas que <b>no se mezclan</b>: inscripción (reservar lugar), credencial (el QR) y asistencia (el acceso al llegar). Insiste: son tres cosas distintas.</td></tr>
+<tr><td>3</td><td>Cómo está armado</td><td>«No tenemos servidor propio: la app habla directo con Supabase.» Señala los tres bloques y el orden: yo el navegador, Michelle la base de datos, Brayan lo que los conecta.</td></tr>
+<tr><td>4</td><td>Divisoria · Front</td><td>«Soy el front: lo que ves y tocas.»</td></tr>
+<tr><td>5</td><td>App que se instala</td><td>Es una PWA: se abre en el navegador y se instala como app. Hay una pantalla distinta según el rol. Todo en español y hora de Mérida.</td></tr>
+<tr><td>6</td><td>Del catálogo al QR</td><td>Recorre las cuatro capturas: buscar, ver detalle, inscribirse, mostrar el QR. «El catálogo se ve sin cuenta.»</td></tr>
+<tr><td>7</td><td>Sin internet</td><td>Los eventos reales tienen mala señal. Con conexión se precarga la lista; sin conexión cada escaneo se guarda con un identificador; al volver la red se sincroniza y <b>no se duplica</b>. El servidor decide los conflictos.</td></tr>
+<tr><td>8</td><td>Diseño con sistema</td><td>Estilo «Ticket», 11 paletas, todo color es un token. «Por eso esta presentación cambia de color en cada parte: son paletas reales de Eventia.»</td></tr>
+<tr><td>9</td><td>El front no toca la base</td><td>Una sola puerta, <code>rpc()</code>, y ESLint impide saltársela. Idea clave: <b>el front es solo comodidad; la seguridad está en la base</b>. Cierra con la transición a Michelle.</td></tr>
+</table>
+
+<h3 class="mic">Michelle · Base de datos (láminas 10–15)</h3>
+<table>
+<tr><th style="width:9%">Lám.</th><th style="width:24%">Tema</th><th>Qué decir</th></tr>
+<tr><td>10</td><td>Divisoria</td><td>«Yo me encargo de dónde viven los datos y cómo se protegen.»</td></tr>
+<tr><td>11</td><td>Tres conceptos, tres tablas</td><td>Inscripciones, credenciales y asistencias, cada una con su regla (por ejemplo, una inscripción única por persona y evento). Muestra la restricción <code>unique</code> en el código. 18 tablas en total.</td></tr>
+<tr><td>12</td><td>Seguridad en la base</td><td>RLS = cada rol ve solo lo suyo. Privilegios por columna. Escribir solo por funciones. <b>Frase para recordar:</b> la llave pública de la API no es secreta, por eso las reglas no pueden vivir en la pantalla.</td></tr>
+<tr><td>13</td><td>El aforo no se sobrevende</td><td>Ejemplo: queda un lugar y dos personas pulsan a la vez. La base <b>bloquea</b> el evento, cuenta y la segunda recibe «actividad llena». Señala las líneas resaltadas.</td></tr>
+<tr><td>14</td><td>No se altera ni se adivina</td><td>Auditoría que nadie puede editar (trigger), QR de 32 bytes aleatorios sin datos personales, y suspensión que se hereda de organización a evento a actividad.</td></tr>
+<tr><td>15</td><td>Migraciones</td><td>29 migraciones en orden, nada a mano, pruebas por rol. Cuenta el caso de esta semana: en la nube la función de PDF no podía guardar su archivo hasta darle un permiso mínimo. Transición a Brayan.</td></tr>
+</table>
+
+<h3 class="bra">Brayan · Back y herramientas (láminas 16–22)</h3>
+<table>
+<tr><th style="width:9%">Lám.</th><th style="width:24%">Tema</th><th>Qué decir</th></tr>
+<tr><td>16</td><td>Divisoria</td><td>«Yo explico lo que conecta todo y lo lleva a producción.»</td></tr>
+<tr><td>17</td><td>El back es Supabase</td><td>Seis piezas: base, RLS, funciones, Auth, Storage y una Edge Function. «Sin servidor propio: menos piezas que programar y asegurar.»</td></tr>
+<tr><td>18</td><td>Una RPC</td><td>El camino de «inscribirse»: valida, bloquea, guarda, responde. <b>Una sola transacción</b>: si algo falla no se guarda nada. Errores con código estable que el front traduce.</td></tr>
+<tr><td>19</td><td>Edge Function</td><td>Genera los PDF de constancias. Tres pasos: comprueba la sesión, pide los datos <b>con el permiso del organizador</b> (la base decide) y solo entonces usa la llave privilegiada para guardar.</td></tr>
+<tr><td>20</td><td>Tres canales de despliegue</td><td>Front por GitHub y Netlify; base por migraciones; función por el CLI. «Subir el front no arregla un problema que está en Supabase.»</td></tr>
+<tr><td>21</td><td>Un fallo real</td><td>Las constancias se quedaban «en preparación». Tres causas, una por área: la función (yo), los permisos (Michelle) y el mensaje (Cyntia). Lección: lo que pasa en local no garantiza la nube.</td></tr>
+<tr><td>22</td><td>Calidad</td><td>Pruebas por capa y escritas antes que la funcionalidad. Transición al cierre: «¿Y todo esto para qué sirve?»</td></tr>
+</table>
+
+<h3 style="color:#7a5714">Bad smells y errores (láminas 23–30) · comentarios resumidos, sin profundizar</h3>
+<p class="peq">Es la parte donde más se aprecia la madurez del equipo: reconocer qué se hizo mal y cómo se corrigió. Tono tranquilo y honesto; cada fila de las tablas se resume en una frase («esto estaba mal, esto lo arregló»). Reparto sugerido, ajustable:</p>
+<table>
+<tr><th style="width:9%">Lám.</th><th style="width:24%">Quién y tema</th><th>Qué decir</th></tr>
+<tr><td>23–24</td><td><span class="t b">Brayan</span> · Divisoria y qué es un bad smell</td><td>«Un bad smell es una señal de que el código funciona pero está mal hecho.» Mencionan que todo quedó documentado: 23 puntos de refactor y 16 hallazgos de auditoría, cada uno con su corrección.</td></tr>
+<tr><td>25</td><td><span class="t b">Brayan</span> · Estructura</td><td>Todo estaba mezclado en la raíz; ahora <code>frontend/</code> y <code>backend/</code> y un script que genera el repo de despliegue. Pruebas que solo pasaban en «mi máquina».</td></tr>
+<tr><td>26</td><td><span class="t c">Cyntia</span> · Calidad del código</td><td>Sin linter, pantallas gigantes, código copiado (17 formateadores de fecha) y consultas repetidas: ahora ESLint, componentes pequeños y una sola capa <code>lib/api</code>.</td></tr>
+<tr><td>27</td><td><span class="t m">Michelle</span> · Seguridad y base de datos</td><td>Privilegios de más (incluso <code>TRUNCATE</code>), llaves sin índice, caché al cerrar sesión, CSP en modo «solo informar». Se corrigió con la migración 023.</td></tr>
+<tr><td>28</td><td><span class="t c">Cyntia</span> · Error propio</td><td>Una función con el mismo nombre tapó a otra y «Cerrar sesión» no cerraba la sesión; la detectó una prueba E2E, no el compilador. Lección: un import «sin usar» tras mover código es una alarma.</td></tr>
+<tr><td>29</td><td><span class="t b">Brayan</span> · Despliegue</td><td>Función sin desplegar, 401 por <code>verify_jwt</code>, falta de permiso a <code>service_role</code> en la nube (migración 029) y mensajes que decían siempre «sin conexión». Lo que en local funcionaba no bastaba.</td></tr>
+<tr><td>30</td><td>Cualquiera</td><td>Las cuatro lecciones y lo pendiente a propósito. Transición al cierre: «¿y todo esto para qué sirve?».</td></tr>
+</table>
+<h3 class="fin">Cierre · Para qué sirve (láminas 31–35) · corto y simple</h3>
+<table class="junto">
+<tr><th style="width:9%">Lám.</th><th style="width:24%">Quién y tema</th><th>Qué decir</th></tr>
+<tr><td>31</td><td>Divisoria</td><td>Cualquiera la presenta: «Para terminar, en corto: para qué sirve Eventia.»</td></tr>
+<tr><td>32</td><td><span class="t c">Cyntia</span> · Plan de uso</td><td>Antes (se solicita, se aprueba, se publica, la gente se inscribe), durante (QR y escaneo, con o sin internet) y después (reportes y constancias verificables).</td></tr>
+<tr><td>33</td><td><span class="t m">Michelle</span> · Por qué esta propuesta</td><td>App instalable (un solo código), Supabase (equipo pequeño, plan gratuito, seguridad en la base), sin conexión (mala señal real) y constancias con folio que se verifican sin cuenta.</td></tr>
+<tr><td>34</td><td><span class="t b">Brayan</span> · En qué ayuda</td><td>Organizadores, participantes e institución. Cierra con las cifras: 33 requisitos, 6 roles, 29 migraciones, 528 pruebas. Menciona lo que queda fuera de la v1.</td></tr>
+<tr><td>35</td><td>Todos</td><td>Gracias y preguntas. Dejen la lámina fija mientras responden.</td></tr>
+</table>
+
+<h2>4 · Qué estudiar</h2>
+<p>Todo lo de la presentación sale del <b>mapa del proyecto</b> (<code>Documentacion academica/Eventia-Mapa-del-Proyecto.html</code>). Su sección 9 son <b>28 tarjetas de estudio</b>: filtren por su nombre y repásenlas hasta marcar todas como sabidas. Después lean lo siguiente.</p>
+<table>
+<tr><th style="width:15%">Quién</th><th>Documentos (en <code>docs/</code>) y qué buscar</th></tr>
+<tr><td class="cyn"><b>Cyntia</b></td><td><code>17-arquitectura</code> §4 y §5 (capas y módulos del cliente) · <code>18</code> ADR-02, 07, 13, 14, 17, 18 · <code>06-offline</code> (precarga, cola, sincronización) · <code>14-identidad-visual</code> (tokens y paletas) · <code>20-refactor</code> (capa <code>lib/api</code>) · <code>28-informe-rendimiento-accesibilidad</code>.</td></tr>
+<tr><td class="mic"><b>Michelle</b></td><td><code>11-base-de-datos</code> (diseño, privilegios, RLS) · <code>16-diccionario-de-datos</code> · <code>02-matriz-permisos</code> · <code>18</code> ADR-03, 04, 05, 06, 09, 10, 11, 15, 20 · <code>04-estados</code> · pruebas pgTAP en <code>backend/supabase/tests</code>.</td></tr>
+<tr><td class="bra"><b>Brayan</b></td><td><code>17-arquitectura</code> §2, §3 y §9 (anatomía de una RPC) · <code>05-contratos-rpc</code> · <code>18</code> ADR-01, 07, 08, 12, 16, 19, 21 · <code>19-despliegue</code> · <code>08-plan-pruebas</code> · bitácora del 2026-12-01 (el caso del PDF).</td></tr>
+<tr><td><b>Todos</b></td><td><code>00-requisitos</code> (qué prometimos) · <code>01-reglas-de-negocio</code> (reglas RN-xx) · <code>Documentacion academica/05-plan-de-cierre</code> (qué quedó pendiente) · <code>04-documento-de-aceptacion</code>.</td></tr>
+</table>
+<div class="cuadro"><b>Regla de oro para la defensa:</b> cada quien debe poder explicar <b>su parte</b> y <b>la frontera con las otras dos</b>. Si te preguntan algo de otro, responde en una frase y pasa la palabra: «Eso lo explica mejor Michelle». Eso cuenta como participación del equipo, no como no saber.</div>
+
+<h2>5 · Preguntas probables y cómo responder</h2>
+<h3 class="cyn">Para Cyntia</h3>
+<div class="q"><b>¿Por qué una PWA y no una app nativa?</b>Un solo código sirve para web y celular, se instala y funciona sin red con el Service Worker. La app nativa quedó fuera del alcance de la versión 1.</div>
+<div class="q"><b>¿Qué pasa si no hay internet al escanear?</b>Se valida contra la precarga guardada en el dispositivo y la lectura entra a una cola con un identificador único. Al volver la red se sincroniza; si se repite no se duplica, y los conflictos los decide el servidor. Requiere haber hecho la precarga con conexión.</div>
+<div class="q"><b>¿Cómo aseguran que los colores se vean bien?</b>Todo color es un token y una prueba automática comprueba contraste AA en las 11 paletas.</div>
+<div class="q"><b>¿Qué impide que una pantalla escriba directo en la base?</b>Dos cosas: la base solo permite escribir por funciones y ESLint prohíbe importar el cliente de Supabase en las pantallas.</div>
+
+<h3 class="mic">Para Michelle</h3>
+<div class="q"><b>Si el front ya valida, ¿para qué RLS?</b>Porque la llave de la API es pública: cualquiera puede llamar a la base sin usar la pantalla. Las reglas deben vivir donde no se pueden saltar.</div>
+<div class="q"><b>¿Cómo evitan vender más lugares de los que hay?</b>La función de inscripción bloquea el evento raíz y luego la actividad (siempre en ese orden), cuenta los confirmados y rechaza al excedente con «actividad llena».</div>
+<div class="q"><b>¿Por qué inscripción, credencial y asistencia son tablas separadas?</b>Tienen ciclos de vida distintos: la reserva consume aforo, el QR es de la persona para todos sus eventos y la asistencia es el acceso registrado.</div>
+<div class="q"><b>¿Cómo garantizan que la bitácora no se altere?</b>Un trigger rechaza modificar, borrar o vaciar la tabla, incluso al dueño; y se escribe en la misma transacción que la acción.</div>
+<div class="q"><b>El panel de Supabase marca advertencias de «SECURITY DEFINER view». ¿Es un problema?</b>No: es intencional. Las vistas filtran por rol en su definición y el usuario anónimo no puede leer las tablas base. Está documentado en <code>docs/11</code> (BD-13).</div>
+
+<h3 class="bra">Para Brayan</h3>
+<div class="q"><b>¿Por qué Supabase y no un servidor propio?</b>Equipo pequeño y plan gratuito: menos piezas que programar, asegurar y desplegar, y la seguridad queda en un solo lugar. El costo: la lógica está en PL/pgSQL, que compensamos con pruebas.</div>
+<div class="q"><b>¿Para qué existe la Edge Function y por qué usa una llave privilegiada?</b>Compone y guarda los PDF. Pide los datos con el permiso del organizador, así la base decide quién puede; la llave privilegiada solo escribe el resultado y nunca sale del servidor.</div>
+<div class="q"><b>¿Cómo se despliega?</b>Tres canales: el front por GitHub y Netlify, la base por migraciones y la función por el CLI de Supabase.</div>
+<div class="q"><b>¿Cómo prueban?</b>Por capa: pgTAP en la base, Vitest en la lógica del cliente, Playwright en los flujos completos, más ESLint y TypeScript. Cada prueba se escribe antes que la funcionalidad.</div>
+
+<h3 class="fin">Sobre bad smells y errores</h3>
+<div class="q"><b>¿Qué es un bad smell y cuál fue el más grave?</b>Una señal de código que funciona pero está mal hecho. El más serio fue de seguridad: los privilegios de más en la base (auditoría A-01), corregidos con la migración 023, y el «Cerrar sesión» que no cerraba la sesión.</div>
+<div class="q"><b>¿Por qué no lo detectó el compilador?</b>Porque la función local tenía la misma firma que la importada, así que compilaba. Lo encontró una prueba E2E; por eso las pruebas se escriben por capa y no solo se confía en el tipado.</div>
+<div class="q"><b>¿Qué quedó pendiente?</b>CSP obligatoria (hoy solo informa), pruebas unitarias de <code>lib/api</code> e integración continua. Se dejaron a propósito, documentadas en <code>docs/20</code>.</div>
+<h3 class="fin">Para cualquiera (las que casi siempre llegan)</h3>
+<div class="q"><b>¿Qué le falta al proyecto?</b>Sean honestos y concretos. Según el plan de cierre, los reportes adicionales y los controles del perfil son propuestas que no se construyeron, y fuera de la versión 1 quedan pagos, app nativa, lista de espera y notificaciones por correo o push. <b>Confirmen con el profesor</b> si los dos primeros siguen siendo exigidos.</div>
+<div class="q"><b>¿Qué fue lo más difícil?</b>Buen momento para el caso del PDF (lámina 21) o el «Cerrar sesión» que no cerraba (lámina 28): tres causas en tres áreas distintas y la lección de que local no garantiza la nube.</div>
+<div class="q"><b>¿Qué harían distinto?</b>Probar contra la nube desde el principio y poner integración continua para correr las pruebas automáticamente.</div>
+
+<h2>6 · Demostración en vivo (opcional)</h2>
+<p>La presentación ya trae capturas reales (láminas 5, 6 y 7), así que <b>la demo no es necesaria</b>. Si quieren hacerla, que sea corta y ensayada: <b>3 minutos máximo</b>, dentro de la parte de Cyntia.</p>
+<ol>
+<li>Abrir <code>eventia-va4y.netlify.app</code> y mostrar el catálogo sin iniciar sesión.</li>
+<li>Con una cuenta de participante: inscribirse y abrir «Mi gafete» (el QR).</li>
+<li>Con otra ventana de organizador: ver inscritos o el reporte.</li>
+</ol>
+<div class="cuadro alerta"><b>Antes de hacer la demo, verifiquen esto.</b> Las constancias en PDF se arreglaron en la nube (la función está desplegada y el permiso aplicado), pero <b>nadie ha confirmado todavía que se generen</b>. Entren como organizador de cada evento, pulsen «Generar PDF pendientes» y comprueben que en «Mis constancias» aparece «Descargar PDF». Si no aparece, el aviso dice el motivo. <b>No hagan esta demo en vivo si no la han visto funcionar el día anterior.</b></div>
+<div class="cuadro alerta"><b>No prometan el modo sin conexión en vivo.</b> Funciona en pruebas locales, pero en producción (Netlify) todavía no se ha probado en un celular real con cámara. Si lo quieren mostrar, ensáyenlo antes: primero con conexión y la precarga hecha, luego en modo avión. Si no hay tiempo de ensayarlo, expliquen el diseño con la lámina 7 y no hagan la demo.</div>
+
+<h2>7 · Qué sí y qué no afirmar</h2>
+<table class="junto">
+<tr><th style="width:50%">Pueden decirlo con seguridad</th><th>Díganlo con cuidado (o no lo digan)</th></tr>
+<tr><td>
+<ul>
+<li>La app está desplegada en Netlify con Supabase en la nube.</li>
+<li>El aforo se valida en la base con bloqueo transaccional.</li>
+<li>La función de PDF está desplegada y responde 401 sin sesión.</li>
+<li>29 migraciones, 18 tablas, 21 decisiones de arquitectura documentadas.</li>
+<li>528 pruebas del cliente pasan en esta rama; hay pruebas de base y de flujos.</li>
+</ul></td><td>
+<ul>
+<li>«Todas las constancias ya generan PDF»: <b>verifíquenlo primero</b>.</li>
+<li>«El offline funciona en producción»: <b>no se ha probado</b> allí.</li>
+<li>Cifras de pruebas de base y E2E: los números cambian; digan «más de 600 aserciones de base» y no un número exacto.</li>
+<li>«Cumplimos todo lo de la rúbrica»: faltan la firma del documento de aceptación y las funciones pendientes.</li>
+</ul></td></tr>
+</table>
+
+<h2>8 · Lo que evalúa la rúbrica de esta exposición</h2>
+<p>El criterio <b>Presentación vale 20%</b>. El nivel «Excelente» pide: presentación clara y bien estructurada, <b>todos los miembros participan activamente</b> y se responde con seguridad cualquier pregunta. Por eso el reparto es parejo y por eso conviene que cada quien sepa también la frontera con los demás. Los otros criterios que el profesor puede tocar en las preguntas:</p>
+<table class="junto">
+<tr><th style="width:30%">Criterio (peso)</th><th>Cómo lo respalda la presentación</th></tr>
+<tr><td>Estándares y prácticas de construcción (40%)</td><td>Capas, ESLint, pruebas por capa, migraciones versionadas, ADR y bitácora. Es el que más pesa: dediquen tiempo a explicar <b>por qué</b> tomaron cada decisión.</td></tr>
+<tr><td>Documentación (20%)</td><td>Mencionen que existen especificación, diseño, manual de usuario y manual técnico de puesta en producción (<code>docs/19</code>).</td></tr>
+<tr><td>Prueba de aceptación (10%)</td><td>Matriz de requisitos contra pruebas en <code>04-documento-de-aceptacion</code>. <b>Pendiente:</b> firma y marcar la aceptación manual.</td></tr>
+<tr><td>Entrega en tiempo y forma (10%)</td><td>Fechas de referencia: 1 de diciembre (funcionalidad completa en servidor remoto) y 8 de diciembre (entrega final); confirmen la vigencia con el profesor.</td></tr>
+</table>
+
+<h2>9 · Checklist del día anterior</h2>
+<ul class="chk">
+<li>Abrir <code>Eventia-Presentacion.html</code> en el navegador que usarán, pulsar <code>F</code> y recorrer las 35 láminas.</li>
+<li>Probar con el proyector o pantalla del salón (resolución y colores; la lámina 8 debe verse con sus seis paletas; la parte de errores es oscura, así que comprueben que se lee desde el fondo del salón).</li>
+<li>Copiar el archivo a una USB y a la nube: es un solo archivo y funciona sin internet.</li>
+<li><b>Revisar la ortografía de los nombres.</b> Si alguno está mal, se corrige en un solo lugar: la constante <code>EQUIPO</code> al inicio del script del archivo HTML.</li>
+<li>Ensayar completo con cronómetro, de pie y en voz alta: cada quien su parte y las transiciones.</li>
+<li>Ensayar las preguntas de la sección 5 en voz alta, intercambiando quién responde.</li>
+<li>Verificar los PDF de constancias en producción (sección 6) y, si se hará demo, tener cuentas listas y la sesión iniciada en dos ventanas.</li>
+<li>Cargar la laptop, desactivar notificaciones y cerrar pestañas que no se usen.</li>
+<li>Confirmar con el profesor los pendientes (reportes adicionales y controles del perfil) y las fechas.</li>
+<li>Tener a la mano el documento de aceptación para la firma del equipo.</li>
+</ul>
+
+<h2>10 · Recomendaciones de forma</h2>
+<ul>
+<li><b>No lean las láminas.</b> Miren al público y usen la lámina como apoyo. Si olvidan algo, la frase clave está en el título.</li>
+<li><b>Una idea por lámina.</b> Si se alargan, salten a la siguiente: las tarjetas de estudio sirven para ensayar eso.</li>
+<li><b>Mencionen el nombre de quien sigue</b> en cada cambio de parte. Es lo que hace visible la participación de todos.</li>
+<li><b>Sean honestos con lo pendiente.</b> Es mejor decir «esto queda para la siguiente versión» que defender algo que no está.</li>
+<li><b>Vistan y lleguen temprano:</b> 15 minutos antes para probar la pantalla.</li>
+</ul>
+
+</body>
+</html>

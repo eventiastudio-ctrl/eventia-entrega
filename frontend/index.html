@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ece6f6" />
+    <link rel="icon" type="image/svg+xml" href="/logo-visor.svg" />
+    <title>Eventia</title>
+    <script>
+      // D71: aplica la paleta guardada antes de pintar (sin parpadeo). Ver src/lib/estilo.ts.
+      // Valor: 1 = forma «código de barras», 0 = «talón». Jacaranda es la predeterminada.
+      try {
+        var formas = { jacaranda:0, caribe:0, rosa:0, marino:0, vino:0, oro:0, negro:1, champagne:1, rosaoliva:1, oceano:1, medianoche:1 };
+        var p = localStorage.getItem("eventia-paleta");
+        if (p && p !== "jacaranda" && formas.hasOwnProperty(p)) {
+          document.documentElement.dataset.paleta = p;
+          if (formas[p]) document.documentElement.dataset.forma = "barras";
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+/* =============================================================================
+   Estilo «Ticket» (D71; PDF del equipo «EJEMPLOS PARA EL CSS»). La taquilla: cada
+   evento es un boleto de cartulina con talón perforado. Dos formas:
+   · talón (predeterminada): el talón lleva el tipo de evento en vertical.
+   · barras (:root[data-forma="barras"]): el talón lleva un código de barras y el
+     número de serie, y el cuerpo un marco interior.
+   Sin colores sueltos: todo sale de los tokens de la paleta (styles.css y
+   paletas.css). Grupos de cartulina por tipo: ver paletas.css.
+   ============================================================================= */
+
+/* ----- Tipografía: Archivo condensada negra en títulos ----------------------- */
+h1, h2, h3,
+.selector-estilo__titulo,
+.marca__titulo,
+.barra-nav__marca span {
+  font-family: var(--fuente-base);
+  font-variation-settings: "wdth" var(--ancho-titulo);
+  font-weight: var(--peso-titulo);
+  letter-spacing: var(--espaciado-titulo);
+  line-height: 1.02;
+}
+h1, .marca__titulo { text-transform: uppercase; }
+h2, h3, .selector-estilo__titulo { font-weight: 800; }
+.selector-estilo__titulo { margin-bottom: 12px; color: var(--color-texto-fuerte); font-size: 18px; letter-spacing: var(--espaciado-titulo); }
+.pantalla-app__titulo { font-size: 34px; }
+@media (min-width: 768px) { .pantalla-app__titulo { font-size: 44px; } }
+.campo__etiqueta, .detalle__titulo, .solicitud__datos dt { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
+
+/* ----- Controles --------------------------------------------------------------- */
+.campo__entrada { border-width: 1.5px; }
+.boton {
+  font-size: var(--tam-boton);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.boton:hover:not(:disabled) { filter: none; background: var(--color-acento-2); }
+.boton--secundario { color: var(--color-texto-fuerte); background: transparent; border: 1.5px solid currentColor; }
+.boton--secundario:hover:not(:disabled) { color: var(--color-texto-boton); background: var(--color-acento-1); border-color: var(--color-acento-1); }
+.boton--peligro { background: transparent; border-width: 1.5px; }
+.boton--peligro:hover:not(:disabled) { color: var(--color-fondo); background: var(--estado-error); }
+
+/* Estados: recuadro punteado, como el sello de un boleto. Color + ícono + texto (RNF10). */
+.estado {
+  padding: 3px 8px;
+  border: 1.5px dashed currentColor;
+  border-radius: 3px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.aviso { border-style: dashed; border-width: 1.5px; }
+
+/* Fichas de filtro (P5, P28): rectángulos de esquina chica, la elegida rellena. */
+.filtro { border-radius: var(--radio-campo); border-width: 1.5px; font-weight: 600; }
+
+/* ----- Navegación: riel de cartulina tras la perforación -------------------- */
+.barra-nav__pestana { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.barra-nav__pestana.es-activa { color: var(--color-texto-boton); background: var(--color-acento-1); }
+.barra-nav__pestana.es-activa:hover { color: var(--color-texto-boton); }
+.barra-nav__contador { color: var(--color-fondo); background: var(--estado-error); }
+@media (max-width: 1023px) {
+  .barra-nav__lista { gap: 4px; padding: 6px 6px 0; }
+  /* Cinco pestañas en 390 px: sin mayúsculas ni espaciado, «Calendario» no cabe de otro modo. */
+  .barra-nav__pestana { border-radius: var(--radio-campo); letter-spacing: 0; text-transform: none; }
+}
+@media (min-width: 1024px) {
+  .barra-nav__lista { margin: 0; }
+  .barra-nav { display: grid; align-content: start; gap: 28px; border-right: 1.5px dashed var(--vidrio-tarjeta-borde); }
+  .barra-nav__marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    color: var(--color-texto-fuerte);
+    font-size: 26px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .barra-nav__pestana { font-size: 13px; }
+  .barra-nav__pestana.es-activa { background: var(--color-acento-1); }
+}
+
+/* ----- Catálogo (P5) --------------------------------------------------------- */
+.catalogo__encabezado { align-items: center; }
+.catalogo__marca .logo-visor { display: block; }
+@media (min-width: 1024px) { .con-barra .catalogo__marca .logo-visor { display: none; } }
+.catalogo__filtros { gap: 14px; }
+.catalogo__busqueda { display: grid; gap: 12px; }
+@media (min-width: 768px) { .catalogo__busqueda { grid-template-columns: minmax(0, 1fr) 220px; align-items: end; } }
+
+.fichas { min-width: 0; margin: 0; padding: 0; border: 0; }
+.fichas__lista { display: flex; gap: 8px; margin: 0; padding: 2px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.fichas__lista::-webkit-scrollbar { display: none; }
+.fichas__lista li { flex: none; scroll-snap-align: start; }
+@media (min-width: 768px) { .fichas__lista { flex-wrap: wrap; overflow: visible; } }
+
+/* Selector de paleta: cápsula «Paleta · nombre» con muestra (D71). */
+.selector-paleta { position: relative; display: inline-flex; align-items: center; min-width: 0; }
+.selector-paleta .selector-estilo__muestra { position: absolute; left: 12px; pointer-events: none; }
+.selector-paleta__prefijo { position: absolute; left: 38px; color: var(--color-etiqueta); font-size: var(--tam-enlace); pointer-events: none; }
+.selector-paleta .selector-estilo-compacto__lista { padding-left: 94px; color: var(--color-texto-fuerte); font-weight: 600; border-width: 1.5px; border-color: var(--vidrio-tarjeta-borde); background-color: var(--vidrio-tarjeta-opaca); }
+
+/* ----- El boleto ------------------------------------------------------------- */
+.catalogo__lista { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 16px; }
+@media (min-width: 900px) {
+  .catalogo__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .boleto--destacado { grid-column: 1 / -1; }
+}
+
+/* Cartulina por grupo de tipo: cuerpo, tinta, serie, talón y tinta del talón. */
+.boleto, .portada { --b: var(--boleto-1); --bt: var(--boleto-1-tinta); --bs: var(--boleto-1-serie); --t: var(--talon-1); --tt: var(--talon-1-tinta); }
+[data-grupo="2"] { --b: var(--boleto-2); --bt: var(--boleto-2-tinta); --bs: var(--boleto-2-serie); --t: var(--talon-2); --tt: var(--talon-2-tinta); }
+[data-grupo="3"] { --b: var(--boleto-3); --bt: var(--boleto-3-tinta); --bs: var(--boleto-3-serie); --t: var(--talon-3); --tt: var(--talon-3-tinta); }
+[data-grupo="4"] { --b: var(--boleto-4); --bt: var(--boleto-4-tinta); --bs: var(--boleto-4-serie); --t: var(--talon-4); --tt: var(--talon-4-tinta); }
+
+.boleto {
+  --ancho-talon: 64px;
+  --muesca: 9px;
+  --borde-boleto: var(--vidrio-tarjeta-borde);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ancho-talon);
+  grid-template-rows: none;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+:root[data-forma="barras"] .boleto { --ancho-talon: 72px; --borde-boleto: color-mix(in srgb, var(--bt) 30%, var(--b)); }
+@media (min-width: 600px) {
+  .boleto { --ancho-talon: 104px; }
+  :root[data-forma="barras"] .boleto { --ancho-talon: 96px; }
+}
+.boleto--con-foto { --ancho-talon: 96px; }
+@media (min-width: 600px) { .boleto--con-foto, :root[data-forma="barras"] .boleto--con-foto { --ancho-talon: 150px; } }
+
+/* Cuerpo y talón son dos piezas: las muescas son medias lunas en cada lado de la
+   perforación, así el talón puede separarse al señalar el boleto (la firma). */
+.boleto__cuerpo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 16px 18px;
+  color: var(--bt);
+  /* Anillos: la línea del boleto rodea cada muesca (la máscara corta, el anillo la dibuja). */
+  background: radial-gradient(circle at 100% 0, transparent var(--muesca), var(--borde-boleto) var(--muesca), var(--borde-boleto) calc(var(--muesca) + 1.5px), transparent calc(var(--muesca) + 1.5px)), radial-gradient(circle at 100% 100%, transparent var(--muesca), var(--borde-boleto) var(--muesca), var(--borde-boleto) calc(var(--muesca) + 1.5px), transparent calc(var(--muesca) + 1.5px)), var(--b);
+  border: 1.5px solid var(--borde-boleto);
+  border-right: 0;
+  border-radius: var(--radio-tarjeta) 0 0 var(--radio-tarjeta);
+  -webkit-mask: radial-gradient(circle var(--muesca) at 100% 0, transparent 98%, black), radial-gradient(circle var(--muesca) at 100% 100%, transparent 98%, black);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle var(--muesca) at 100% 0, transparent 98%, black), radial-gradient(circle var(--muesca) at 100% 100%, transparent 98%, black);
+  mask-composite: intersect;
+}
+.boleto__talon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 6px;
+  overflow: hidden;
+  color: var(--tt);
+  background: radial-gradient(circle at 0 0, transparent var(--muesca), var(--borde-boleto) var(--muesca), var(--borde-boleto) calc(var(--muesca) + 1.5px), transparent calc(var(--muesca) + 1.5px)), radial-gradient(circle at 0 100%, transparent var(--muesca), var(--borde-boleto) var(--muesca), var(--borde-boleto) calc(var(--muesca) + 1.5px), transparent calc(var(--muesca) + 1.5px)), var(--t);
+  border: 1.5px solid var(--borde-boleto);
+  border-left: 2px dashed var(--tt);
+  border-radius: 0 var(--radio-tarjeta) var(--radio-tarjeta) 0;
+  -webkit-mask: radial-gradient(circle var(--muesca) at 0 0, transparent 98%, black), radial-gradient(circle var(--muesca) at 0 100%, transparent 98%, black);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle var(--muesca) at 0 0, transparent 98%, black), radial-gradient(circle var(--muesca) at 0 100%, transparent 98%, black);
+  mask-composite: intersect;
+  transform-origin: 0 100%;
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+@media (hover: hover) {
+  .boleto:hover .boleto__talon { transform: translateX(3px) rotate(1.2deg); }
+}
+.boleto:focus-within .boleto__talon { transform: translateX(3px) rotate(1.2deg); }
+
+.boleto__serie { position: absolute; top: 16px; right: 16px; color: var(--bs); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.boleto__origen { font-weight: 600; }
+:root:not([data-forma="barras"]) .boleto__origen-tipo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root:not([data-forma="barras"]) .boleto__nombre { padding-right: 64px; }
+.boleto__nombre { margin: 0; color: inherit; font-size: 26px; text-transform: uppercase; overflow-wrap: break-word; hyphens: auto; }
+.boleto__dato { margin: 0; font-size: var(--tam-enlace); overflow-wrap: anywhere; }
+.boleto__descripcion { margin: 4px 0 0; max-width: 60ch; font-size: var(--tam-cuerpo); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.boleto:not(.boleto--destacado) .boleto__descripcion { display: none; }
+.boleto .estado { margin-top: 4px; color: inherit; }
+.boleto__accion { margin: auto 0 0; padding-top: 10px; }
+.boleto .boton { min-height: var(--objetivo-tactil); padding: 0 16px; color: var(--b); background: var(--bt); border: 0; }
+.boleto .boton:hover { color: var(--b); background: var(--bt); filter: brightness(1.15); }
+:root:not([data-paleta]) .boleto .boton,
+:root[data-paleta="caribe"] .boleto .boton { color: var(--bt); background: transparent; box-shadow: inset 0 0 0 1.5px var(--bt); }
+:root:not([data-paleta]) .boleto .boton:hover,
+:root[data-paleta="caribe"] .boleto .boton:hover { color: var(--b); background: var(--bt); filter: none; }
+.boleto .boton:focus-visible { outline: 2px solid var(--bt); outline-offset: 3px; }
+@media (min-width: 900px) {
+  .boleto--destacado .boleto__nombre { font-size: 40px; }
+  .boleto--destacado .boleto__cuerpo { padding: 22px 24px 24px; }
+}
+
+/* Contenido del talón: tipo en vertical (talón) o código de barras y número (barras). */
+.boleto__talon-tipo {
+  max-block-size: 100%;
+  font-variation-settings: "wdth" var(--ancho-titulo);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+@media (min-width: 600px) { .boleto__talon-tipo { font-size: 24px; } }
+.boleto__barras, .boleto__talon-serie { display: none; }
+.boleto__barras { width: 42px; height: 64px; }
+.boleto__talon-serie { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:root[data-forma="barras"] .boleto__talon-tipo { display: none; }
+:root[data-forma="barras"] .boleto__barras,
+:root[data-forma="barras"] .boleto__talon-serie { display: block; }
+:root[data-forma="barras"] .boleto__cuerpo > .boleto__serie { display: none; }
+:root[data-forma="barras"] .boleto__cuerpo { outline: 1px solid var(--borde-boleto); outline-offset: -7px; padding: 18px 18px 20px; }
+:root[data-forma="barras"] .boleto__talon { align-content: center; }
+
+/* Foto del organizador: llena el talón (la cartulina sigue en el cuerpo). */
+.boleto__talon--foto { padding: 0; }
+.boleto__talon--foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Portada sin foto (P6 y donde se use): cartulina del grupo con el tipo. */
+.portada { color: var(--tt); background: var(--t); }
+.portada__tipo { color: var(--tt); font-variation-settings: "wdth" var(--ancho-titulo); font-size: 32px; font-weight: 900; letter-spacing: 0.04em; }
+.portada--grande { border: 1.5px solid var(--vidrio-tarjeta-borde); }
+
+/* ----- Gafete (P10): el QR va en un boleto con su talón abajo ---------------- */
+.gafete__tarjeta { padding-bottom: 0; overflow: hidden; border: 1.5px solid var(--vidrio-tarjeta-borde); }
+.gafete__talon { justify-self: stretch; text-align: center; margin: 0 -20px; padding: 14px 20px; color: var(--talon-1-tinta); background: var(--talon-1); border-top: 2px dashed var(--talon-1-tinta); font-variation-settings: "wdth" var(--ancho-titulo); font-size: 22px; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) {
+  .boleto:hover .boleto__talon, .boleto:focus-within .boleto__talon { transform: none; }
+}

@@ -1,0 +1,458 @@
+/* =============================================================================
+   Paletas del estilo «Ticket» (D71; PDF del equipo «EJEMPLOS PARA EL CSS»).
+   Jacaranda es la predeterminada y vive en :root de src/styles.css. Cada paleta
+   redefine aquí todos sus colores; la forma (talón o código de barras) la pone
+   src/lib/estilo.ts en data-forma. src/styles.test.ts comprueba el contraste AA.
+   Grupos de cartulina por tipo de evento: 1 semana cultural y otro · 2 concurso y
+   taller · 3 congreso y conferencia · 4 feria y baile.
+   ============================================================================= */
+
+/* Mar Caribe · forma talón */
+:root[data-paleta="caribe"] {
+  color-scheme: light;
+  --color-fondo: #ddefeb;
+  --color-riel: #fdf8ef;
+  --color-texto: #173a39;
+  --color-texto-fuerte: #0e3b3a;
+  --color-etiqueta: #3f5d5b;
+  --color-enlace: #0d6b66;
+  --color-acento-1: #0d6e68;
+  --color-acento-2: #0e3b3a;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #fffaf2;
+  --vidrio-tarjeta-borde: #2c6e6a;
+  --vidrio-campo-relleno: #fffdf9;
+  --vidrio-campo-borde: #2c6e6a;
+  --logo-trazo: #0e3b3a;
+  --logo-barra: #0e3b3a;
+  --logo-fondo: #fffaf2;
+  --boleto-1: #fffaf2;
+  --boleto-1-tinta: #0e3b3a;
+  --boleto-1-serie: #a8440a;
+  --talon-1: #f6c0a0;
+  --talon-1-tinta: #0e3b3a;
+  --boleto-2: #fffaf2;
+  --boleto-2-tinta: #0e3b3a;
+  --boleto-2-serie: #a8440a;
+  --talon-2: #9fdccf;
+  --talon-2-tinta: #0e3b3a;
+  --boleto-3: #fffaf2;
+  --boleto-3-tinta: #0e3b3a;
+  --boleto-3-serie: #a8440a;
+  --talon-3: #f3d79b;
+  --talon-3-tinta: #0e3b3a;
+  --boleto-4: #fffaf2;
+  --boleto-4-tinta: #0e3b3a;
+  --boleto-4-serie: #a8440a;
+  --talon-4: #b9dcf2;
+  --talon-4-tinta: #0e3b3a;
+}
+
+/* Rosa mexicano · forma talón */
+:root[data-paleta="rosa"] {
+  color-scheme: light;
+  --color-fondo: #fde1ea;
+  --color-riel: #fff4f8;
+  --color-texto: #3a0a1e;
+  --color-texto-fuerte: #2e0717;
+  --color-etiqueta: #663046;
+  --color-enlace: #a8104a;
+  --color-acento-1: #b8155a;
+  --color-acento-2: #2e0717;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #fff7fa;
+  --vidrio-tarjeta-borde: #3a0a1e;
+  --vidrio-campo-relleno: #fffbfc;
+  --vidrio-campo-borde: #3a0a1e;
+  --logo-trazo: #2e0717;
+  --logo-barra: #2e0717;
+  --logo-fondo: #fff7fa;
+  --boleto-1: #ff92b4;
+  --boleto-1-tinta: #2e0717;
+  --boleto-1-serie: #2e0717;
+  --talon-1: #ffd23f;
+  --talon-1-tinta: #2e0717;
+  --boleto-2: #63d7c6;
+  --boleto-2-tinta: #2e0717;
+  --boleto-2-serie: #2e0717;
+  --talon-2: #b8155a;
+  --talon-2-tinta: #ffffff;
+  --boleto-3: #ffd23f;
+  --boleto-3-tinta: #2e0717;
+  --boleto-3-serie: #2e0717;
+  --talon-3: #ff92b4;
+  --talon-3-tinta: #2e0717;
+  --boleto-4: #c8b4f0;
+  --boleto-4-tinta: #2e0717;
+  --boleto-4-serie: #2e0717;
+  --talon-4: #63d7c6;
+  --talon-4-tinta: #2e0717;
+}
+
+/* Azul marino y arena · forma talón */
+:root[data-paleta="marino"] {
+  color-scheme: light;
+  --color-fondo: #e8e6e1;
+  --color-riel: #f7f4ec;
+  --color-texto: #1c2c44;
+  --color-texto-fuerte: #1a2e4f;
+  --color-etiqueta: #4a5769;
+  --color-enlace: #1f3a5f;
+  --color-acento-1: #1f3a5f;
+  --color-acento-2: #1a2e4f;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #faf7f0;
+  --vidrio-tarjeta-borde: #6f84a0;
+  --vidrio-campo-relleno: #fdfbf7;
+  --vidrio-campo-borde: #6f84a0;
+  --logo-trazo: #1a2e4f;
+  --logo-barra: #1a2e4f;
+  --logo-fondo: #faf7f0;
+  --boleto-1: #c9d5e3;
+  --boleto-1-tinta: #1a2e4f;
+  --boleto-1-serie: #1a2e4f;
+  --talon-1: #c8ad85;
+  --talon-1-tinta: #1a2e4f;
+  --boleto-2: #e8dcc0;
+  --boleto-2-tinta: #1a2e4f;
+  --boleto-2-serie: #1a2e4f;
+  --talon-2: #4a6890;
+  --talon-2-tinta: #ffffff;
+  --boleto-3: #d5dee8;
+  --boleto-3-tinta: #1a2e4f;
+  --boleto-3-serie: #1a2e4f;
+  --talon-3: #c8ad85;
+  --talon-3-tinta: #1a2e4f;
+  --boleto-4: #efe3c8;
+  --boleto-4-tinta: #1a2e4f;
+  --boleto-4-serie: #1a2e4f;
+  --talon-4: #8aa0bb;
+  --talon-4-tinta: #1a2e4f;
+}
+
+/* Vino y champagne · forma talón */
+:root[data-paleta="vino"] {
+  color-scheme: light;
+  --color-fondo: #f2e7e4;
+  --color-riel: #fbf6f2;
+  --color-texto: #3d1520;
+  --color-texto-fuerte: #4a1222;
+  --color-etiqueta: #6a4750;
+  --color-enlace: #7a1f35;
+  --color-acento-1: #7a1f35;
+  --color-acento-2: #4a1222;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #fdf8f5;
+  --vidrio-tarjeta-borde: #a87880;
+  --vidrio-campo-relleno: #fffcfa;
+  --vidrio-campo-borde: #a87880;
+  --logo-trazo: #4a1222;
+  --logo-barra: #4a1222;
+  --logo-fondo: #fdf8f5;
+  --boleto-1: #ebd0d3;
+  --boleto-1-tinta: #4a1222;
+  --boleto-1-serie: #4a1222;
+  --talon-1: #c9a46a;
+  --talon-1-tinta: #4a1222;
+  --boleto-2: #f2e2c8;
+  --boleto-2-tinta: #4a1222;
+  --boleto-2-serie: #4a1222;
+  --talon-2: #7a1f35;
+  --talon-2-tinta: #ffffff;
+  --boleto-3: #e0c0c5;
+  --boleto-3-tinta: #4a1222;
+  --boleto-3-serie: #4a1222;
+  --talon-3: #e6d2a6;
+  --talon-3-tinta: #4a1222;
+  --boleto-4: #f1e6e2;
+  --boleto-4-tinta: #4a1222;
+  --boleto-4-serie: #4a1222;
+  --talon-4: #b98a91;
+  --talon-4-tinta: #4a1222;
+}
+
+/* Oro antiguo · forma talón */
+:root[data-paleta="oro"] {
+  color-scheme: light;
+  --color-fondo: #f2ebda;
+  --color-riel: #fbf6ea;
+  --color-texto: #2e2410;
+  --color-texto-fuerte: #2a1f0a;
+  --color-etiqueta: #5a4a2a;
+  --color-enlace: #734f0f;
+  --color-acento-1: #7a5714;
+  --color-acento-2: #2a1f0a;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #fdf9ee;
+  --vidrio-tarjeta-borde: #937838;
+  --vidrio-campo-relleno: #fffcf4;
+  --vidrio-campo-borde: #937838;
+  --logo-trazo: #2a1f0a;
+  --logo-barra: #2a1f0a;
+  --logo-fondo: #fdf9ee;
+  --boleto-1: #ecd9a4;
+  --boleto-1-tinta: #2a1f0a;
+  --boleto-1-serie: #2a1f0a;
+  --talon-1: #b89040;
+  --talon-1-tinta: #2a1f0a;
+  --boleto-2: #f6ebcd;
+  --boleto-2-tinta: #2a1f0a;
+  --boleto-2-serie: #2a1f0a;
+  --talon-2: #5c4519;
+  --talon-2-tinta: #fdf9ee;
+  --boleto-3: #e3cf9c;
+  --boleto-3-tinta: #2a1f0a;
+  --boleto-3-serie: #2a1f0a;
+  --talon-3: #efe3c0;
+  --talon-3-tinta: #2a1f0a;
+  --boleto-4: #f6ecd2;
+  --boleto-4-tinta: #2a1f0a;
+  --boleto-4-serie: #2a1f0a;
+  --talon-4: #c8a458;
+  --talon-4-tinta: #2a1f0a;
+}
+
+/* Negro y oro · forma código de barras */
+:root[data-paleta="negro"] {
+  color-scheme: dark;
+  --color-fondo: #15130e;
+  --color-riel: #1d1a13;
+  --color-texto: #efe4c6;
+  --color-texto-fuerte: #f0c96b;
+  --color-etiqueta: #c7b994;
+  --color-enlace: #f0c96b;
+  --color-acento-1: #e3bd63;
+  --color-acento-2: #f5e3b0;
+  --color-texto-boton: #1a160d;
+  --estado-exito: #6fd8a2;
+  --estado-aviso: #f2c14e;
+  --estado-error: #ff9a8f;
+  --estado-neutro: #bdb8aa;
+  --vidrio-tarjeta-opaca: #201d15;
+  --vidrio-tarjeta-borde: #c9a24a;
+  --vidrio-campo-relleno: #29251b;
+  --vidrio-campo-borde: #c9a24a;
+  --logo-trazo: #f0c96b;
+  --logo-barra: #f5e3b0;
+  --logo-fondo: #201d15;
+  --boleto-1: #0e0c08;
+  --boleto-1-tinta: #f0c96b;
+  --boleto-1-serie: #e3bd63;
+  --talon-1: #0e0c08;
+  --talon-1-tinta: #e3bd63;
+  --boleto-2: #d9b45e;
+  --boleto-2-tinta: #1a160d;
+  --boleto-2-serie: #1a160d;
+  --talon-2: #d9b45e;
+  --talon-2-tinta: #1a160d;
+  --boleto-3: #0e0c08;
+  --boleto-3-tinta: #f0c96b;
+  --boleto-3-serie: #e3bd63;
+  --talon-3: #0e0c08;
+  --talon-3-tinta: #e3bd63;
+  --boleto-4: #d9b45e;
+  --boleto-4-tinta: #1a160d;
+  --boleto-4-serie: #1a160d;
+  --talon-4: #d9b45e;
+  --talon-4-tinta: #1a160d;
+}
+
+/* Champagne suave · forma código de barras */
+:root[data-paleta="champagne"] {
+  color-scheme: light;
+  --color-fondo: #efe8dc;
+  --color-riel: #f8f3ea;
+  --color-texto: #3a2e1e;
+  --color-texto-fuerte: #3b2d1c;
+  --color-etiqueta: #63543c;
+  --color-enlace: #5a4630;
+  --color-acento-1: #5a4630;
+  --color-acento-2: #3b2d1c;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #faf6ee;
+  --vidrio-tarjeta-borde: #8f7a55;
+  --vidrio-campo-relleno: #fdfaf4;
+  --vidrio-campo-borde: #8f7a55;
+  --logo-trazo: #3b2d1c;
+  --logo-barra: #f3e6c8;
+  --logo-fondo: #faf6ee;
+  --boleto-1: #59462f;
+  --boleto-1-tinta: #f3e6c8;
+  --boleto-1-serie: #f3e6c8;
+  --talon-1: #59462f;
+  --talon-1-tinta: #f3e6c8;
+  --boleto-2: #e6d8b8;
+  --boleto-2-tinta: #3b2d1c;
+  --boleto-2-serie: #3b2d1c;
+  --talon-2: #e6d8b8;
+  --talon-2-tinta: #3b2d1c;
+  --boleto-3: #e6d8b8;
+  --boleto-3-tinta: #3b2d1c;
+  --boleto-3-serie: #3b2d1c;
+  --talon-3: #e6d8b8;
+  --talon-3-tinta: #3b2d1c;
+  --boleto-4: #59462f;
+  --boleto-4-tinta: #f3e6c8;
+  --boleto-4-serie: #f3e6c8;
+  --talon-4: #59462f;
+  --talon-4-tinta: #f3e6c8;
+}
+
+/* Rosa antiguo y oliva · forma código de barras */
+:root[data-paleta="rosaoliva"] {
+  color-scheme: light;
+  --color-fondo: #f6ece9;
+  --color-riel: #fcf6f4;
+  --color-texto: #3c2228;
+  --color-texto-fuerte: #3a1f26;
+  --color-etiqueta: #674b51;
+  --color-enlace: #7d4652;
+  --color-acento-1: #7d4652;
+  --color-acento-2: #3a1f26;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #fdf8f6;
+  --vidrio-tarjeta-borde: #9b6f78;
+  --vidrio-campo-relleno: #fffcfb;
+  --vidrio-campo-borde: #9b6f78;
+  --logo-trazo: #3a1f26;
+  --logo-barra: #fbeceb;
+  --logo-fondo: #fdf8f6;
+  --boleto-1: #7d4652;
+  --boleto-1-tinta: #fbeceb;
+  --boleto-1-serie: #fbeceb;
+  --talon-1: #7d4652;
+  --talon-1-tinta: #fbeceb;
+  --boleto-2: #dbe0c1;
+  --boleto-2-tinta: #2f3418;
+  --boleto-2-serie: #2f3418;
+  --talon-2: #dbe0c1;
+  --talon-2-tinta: #2f3418;
+  --boleto-3: #dbe0c1;
+  --boleto-3-tinta: #2f3418;
+  --boleto-3-serie: #2f3418;
+  --talon-3: #dbe0c1;
+  --talon-3-tinta: #2f3418;
+  --boleto-4: #7d4652;
+  --boleto-4-tinta: #fbeceb;
+  --boleto-4-serie: #fbeceb;
+  --talon-4: #7d4652;
+  --talon-4-tinta: #fbeceb;
+}
+
+/* Océano y menta · forma código de barras */
+:root[data-paleta="oceano"] {
+  color-scheme: light;
+  --color-fondo: #e6efee;
+  --color-riel: #f4f9f8;
+  --color-texto: #183236;
+  --color-texto-fuerte: #123438;
+  --color-etiqueta: #415c5c;
+  --color-enlace: #2f5d63;
+  --color-acento-1: #2f5d63;
+  --color-acento-2: #123438;
+  --color-texto-boton: #ffffff;
+  --estado-exito: #1d6b3a;
+  --estado-aviso: #7d4b00;
+  --estado-error: #a81e17;
+  --estado-neutro: #4f4c45;
+  --vidrio-tarjeta-opaca: #f7fbfa;
+  --vidrio-tarjeta-borde: #5e8f86;
+  --vidrio-campo-relleno: #fbfdfd;
+  --vidrio-campo-borde: #5e8f86;
+  --logo-trazo: #123438;
+  --logo-barra: #eaf6f2;
+  --logo-fondo: #f7fbfa;
+  --boleto-1: #2f5d63;
+  --boleto-1-tinta: #eaf6f2;
+  --boleto-1-serie: #eaf6f2;
+  --talon-1: #2f5d63;
+  --talon-1-tinta: #eaf6f2;
+  --boleto-2: #cfe6df;
+  --boleto-2-tinta: #123438;
+  --boleto-2-serie: #123438;
+  --talon-2: #cfe6df;
+  --talon-2-tinta: #123438;
+  --boleto-3: #cfe6df;
+  --boleto-3-tinta: #123438;
+  --boleto-3-serie: #123438;
+  --talon-3: #cfe6df;
+  --talon-3-tinta: #123438;
+  --boleto-4: #2f5d63;
+  --boleto-4-tinta: #eaf6f2;
+  --boleto-4-serie: #eaf6f2;
+  --talon-4: #2f5d63;
+  --talon-4-tinta: #eaf6f2;
+}
+
+/* Medianoche y oro rosa · forma código de barras */
+:root[data-paleta="medianoche"] {
+  color-scheme: dark;
+  --color-fondo: #121a31;
+  --color-riel: #18213d;
+  --color-texto: #ebe4d4;
+  --color-texto-fuerte: #e9c77e;
+  --color-etiqueta: #bcb8c8;
+  --color-enlace: #e9c77e;
+  --color-acento-1: #d9b46a;
+  --color-acento-2: #f0e2c4;
+  --color-texto-boton: #121a31;
+  --estado-exito: #6fd8a2;
+  --estado-aviso: #f2c14e;
+  --estado-error: #ff9a8f;
+  --estado-neutro: #bdb8aa;
+  --vidrio-tarjeta-opaca: #1c2645;
+  --vidrio-tarjeta-borde: #d6b36e;
+  --vidrio-campo-relleno: #232e54;
+  --vidrio-campo-borde: #d6b36e;
+  --logo-trazo: #e9c77e;
+  --logo-barra: #f0e2c4;
+  --logo-fondo: #1c2645;
+  --boleto-1: #f0e3c4;
+  --boleto-1-tinta: #18213d;
+  --boleto-1-serie: #18213d;
+  --talon-1: #d9a48c;
+  --talon-1-tinta: #18213d;
+  --boleto-2: #253261;
+  --boleto-2-tinta: #f0e3c4;
+  --boleto-2-serie: #e9c77e;
+  --talon-2: #d9b46a;
+  --talon-2-tinta: #18213d;
+  --boleto-3: #f0e3c4;
+  --boleto-3-tinta: #18213d;
+  --boleto-3-serie: #18213d;
+  --talon-3: #d9a48c;
+  --talon-3-tinta: #18213d;
+  --boleto-4: #253261;
+  --boleto-4-tinta: #f0e3c4;
+  --boleto-4-serie: #e9c77e;
+  --talon-4: #d9b46a;
+  --talon-4-tinta: #18213d;
+}

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventia · Mapa del proyecto (para estudiar)</title>
+<style>
+:root{
+  --fondo:#f5f1fb; --papel:#fffdf8; --tinta:#241a3d; --suave:#5d5273; --linea:#d9cfee; --chip:#efe6fb; --lado:#fbf8ff;
+  --acento:#5b2a9e;
+  --cyn:#6d3fc0; --cyn-f:#efe6fb;   /* Cyntia · front */
+  --mic:#0f766e; --mic-f:#dcf3ef;   /* Michelle · base de datos */
+  --nan:#b45309; --nan-f:#fdebd0;   /* Brayan · back y herramientas */
+  --ok:#1d6b3a; --mal:#9b1c1c;
+  --radio:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#16121f;--papel:#201a2e;--tinta:#f1ecfb;--suave:#bdb2d4;--linea:#3a3052;--chip:#2c2342;--lado:#1b1527;--acento:#b79cf0;
+    --cyn:#b79cf0;--cyn-f:#2c2342;--mic:#5fd0c4;--mic-f:#123a37;--nan:#f3b45c;--nan-f:#3b2a12;--ok:#7bd89b;--mal:#ff9a9a}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acento)}
+code{background:var(--chip);padding:.1em .4em;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav.lado{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:var(--lado);border-right:1px solid var(--linea);padding:22px 16px}
+nav.lado h1{font-size:1.05rem;margin:0 0 4px}
+nav.lado p{margin:0 0 16px;color:var(--suave);font-size:.85rem}
+nav.lado a{display:block;padding:7px 10px;border-radius:9px;color:var(--tinta);text-decoration:none;font-size:.93rem}
+nav.lado a:hover,nav.lado a:focus-visible{background:var(--chip)}
+main{min-width:0;padding:34px clamp(18px,4vw,56px) 80px;max-width:1080px}
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.1rem;margin:26px 0 8px}
+.sub{color:var(--suave);margin:0 0 20px}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:18px 20px}
+.rejilla{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.etq{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:99px;margin:0 6px 6px 0}
+.etq.cyn{background:var(--cyn-f);color:var(--cyn)} .etq.mic{background:var(--mic-f);color:var(--mic)} .etq.nan{background:var(--nan-f);color:var(--nan)}
+.persona{border:1.5px solid var(--c)} .persona.cyn{--c:var(--cyn)} .persona.mic{--c:var(--mic)} .persona.nan{--c:var(--nan)}
+.persona h3{margin-top:4px} .persona ul{margin:6px 0 0;padding-left:20px}
+.persona li{margin:3px 0}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filtros button,.btn{font:inherit;cursor:pointer;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);border-radius:99px;padding:6px 14px}
+.filtros button[aria-pressed=true]{background:var(--acento);color:#fff;border-color:var(--acento)}
+@media (prefers-color-scheme:dark){.filtros button[aria-pressed=true]{color:#16121f}}
+.filtros button:focus-visible,.btn:focus-visible,.carta:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+.tabla{overflow-x:auto}
+.cinta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 8px}
+.dato{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:12px 14px}
+.dato b{display:block;font-size:1.6rem;color:var(--acento);line-height:1.1}
+.dato span{font-size:.85rem;color:var(--suave)}
+figure{margin:0}
+svg text{font-family:inherit}
+.paso{display:grid;grid-template-columns:34px 1fr;gap:12px;margin:12px 0}
+.paso i{font-style:normal;font-weight:700;width:34px;height:34px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.paso i{color:#16121f}}
+.caso{border:1.5px solid var(--mal)}
+.caso .fila{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0}
+.caso .fila b{white-space:nowrap}
+.cartas{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.carta{text-align:left;font:inherit;color:inherit;background:var(--papel);border:1.5px solid var(--c);border-radius:var(--radio);padding:14px 16px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:8px;width:100%}
+.carta.cyn{--c:var(--cyn)} .carta.mic{--c:var(--mic)} .carta.nan{--c:var(--nan)}
+.carta .q{font-weight:650}
+.carta .a{display:none;color:var(--tinta);border-top:1px dashed var(--linea);padding-top:8px;font-size:.94rem}
+.carta[aria-expanded=true] .a{display:block}
+.carta .pista{font-size:.78rem;color:var(--suave)}
+.carta.sabida{background:var(--chip)}
+.carta .marca{display:none;gap:8px;margin-top:4px}
+.carta[aria-expanded=true] .marca{display:flex}
+.marca span{border:1px solid var(--linea);border-radius:99px;padding:3px 12px;font-size:.82rem;background:var(--papel)}
+.progreso{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.barra{flex:1;min-width:160px;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.barra>div{height:100%;width:0;background:var(--ok);transition:width .25s}
+@media (prefers-reduced-motion:reduce){.barra>div{transition:none}html{scroll-behavior:auto}}
+.aviso{background:var(--nan-f);border:1px solid var(--nan);border-radius:var(--radio);padding:12px 16px;margin:14px 0}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:var(--suave);margin-top:10px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .caso .fila{grid-template-columns:1fr}
+  nav.lado{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px;padding:12px;border-right:0;border-bottom:1px solid var(--linea)}
+  nav.lado h1,nav.lado p{width:100%}
+}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="lado" aria-label="Secciones">
+  <h1>Eventia · Mapa</h1>
+  <p>Para estudiar en equipo</p>
+  <a href="#que-es">1 · Qué es Eventia</a>
+  <a href="#reparto">2 · Quién defiende qué</a>
+  <a href="#arquitectura">3 · Arquitectura</a>
+  <a href="#supabase">4 · Qué es el «back»</a>
+  <a href="#cyntia">5 · Front · Cyntia</a>
+  <a href="#michelle">6 · Base de datos · Michelle</a>
+  <a href="#nano">7 · Back y herramientas · Brayan</a>
+  <a href="#caso">8 · Un fallo que cruzó las tres</a>
+  <a href="#estudio">9 · Tarjetas de estudio</a>
+  <a href="#glosario">10 · Glosario</a>
+</nav>
+
+<main>
+<header style="margin-bottom:34px">
+  <h2 style="font-size:2rem">Eventia: el proyecto en un mapa</h2>
+  <p class="sub">PWA para gestionar eventos, inscripciones, credencial QR, asistencia (con modo sin conexión), constancias y reportes. Proyecto académico UADY · Construcción de Software. Todo lo de esta página sale de <code>docs/</code> (ADR, reglas, contratos) y del código real; las referencias entre paréntesis te dicen dónde profundizar.</p>
+  <div class="cinta">
+    <div class="dato"><b>33</b><span>requisitos funcionales (RF01–RF33)</span></div>
+    <div class="dato"><b>21</b><span>decisiones de arquitectura (ADR)</span></div>
+    <div class="dato"><b>D1–D79</b><span>decisiones de producto tomadas</span></div>
+    <div class="dato"><b>29</b><span>migraciones SQL</span></div>
+    <div class="dato"><b>18</b><span>tablas con RLS</span></div>
+    <div class="dato"><b>1</b><span>Edge Function (Deno)</span></div>
+  </div>
+</header>
+
+<section id="que-es">
+  <h2>1 · Qué es Eventia</h2>
+  <p class="sub">Una persona descubre un evento, se inscribe, recibe un QR y, al llegar, su acceso queda registrado. Al terminar, recibe una constancia verificable.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h3 style="margin-top:0">Tres cosas que nunca se mezclan</h3>
+      <p><b>Inscripción</b> = la reserva (consume aforo).<br><b>Credencial</b> = el QR (una por persona).<br><b>Asistencia</b> = el acceso registrado (única por persona y evento).</p>
+      <p style="margin-bottom:0;color:var(--suave)">Regla innegociable 1 · ADR-05 · cada una tiene su tabla y su ciclo de vida.</p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Seis roles</h3>
+      <p><b>ANON</b> visitante · <b>PART</b> participante · <b>STAFF</b> personal de apoyo · <b>RESP</b> responsable de actividad · <b>ORG</b> organizador principal · <b>ADM</b> administrador de plataforma.</p>
+      <p style="margin-bottom:0;color:var(--suave)">STAFF, RESP y ORG no son cuentas: se dan <i>por evento</i> (aprobación, designación o código). Un ORG o STAFF del evento raíz vale para sus actividades (RN-24).</p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Reglas del juego</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>Escribir solo por RPC, nunca <code>INSERT</code> directo.</li>
+        <li>Aforo validado en la base, con bloqueo.</li>
+        <li>El QR lleva solo un código aleatorio.</li>
+        <li>Sin conexión: cola idempotente, el servidor decide.</li>
+        <li>Fechas en UTC, se muestran en <code>America/Merida</code>.</li>
+      </ul></div>
+  </div>
+  <div class="tarjeta" style="margin-top:16px"><b>Fuera de alcance de la v1:</b> pagos, app nativa, registro de salidas, lista de espera, transmisión en línea, jerarquías de más de un nivel y correo/push (salvo los correos de Supabase Auth para recuperar contraseña y verificar cambio de correo).</div>
+</section>
+
+<section id="reparto">
+  <h2>2 · Quién defiende qué</h2>
+  <p class="sub">La partición acordada. Las zonas grises tienen dueño explícito para que nadie se pise.</p>
+  <div class="rejilla">
+    <article class="tarjeta persona cyn"><span class="etq cyn">FRONT</span><h3>Cyntia</h3>
+      <p>Todo lo que corre en el navegador.</p>
+      <ul><li>React, rutas y pantallas</li><li>PWA y modo sin conexión</li><li>Estilo «Ticket», tokens y accesibilidad</li><li>Capa <code>lib/api/</code> y manejo de errores en pantalla</li></ul></article>
+    <article class="tarjeta persona mic"><span class="etq mic">BASE DE DATOS</span><h3>Michelle</h3>
+      <p>La estructura y la seguridad de los datos.</p>
+      <ul><li>Esquema, restricciones, índices, triggers</li><li>Migraciones</li><li><b>RLS y privilegios</b> (qué puede ver cada rol)</li><li>Diccionario de datos y pruebas pgTAP</li></ul></article>
+    <article class="tarjeta persona nan"><span class="etq nan">BACK Y HERRAMIENTAS</span><h3>Brayan</h3>
+      <p>Lo que conecta y entrega todo.</p>
+      <ul><li><b>Las RPC</b> (qué operaciones existen)</li><li>Auth, Storage y la Edge Function</li><li>Despliegue: Netlify, Supabase CLI</li><li>Pruebas E2E, CI, documentación y bitácora</li></ul></article>
+  </div>
+  <h3>Zonas grises, resueltas</h3>
+  <div class="tabla"><table>
+    <tr><th>Tema</th><th>Quién decide</th><th>Cómo se reparte</th></tr>
+    <tr><td>RLS vs RPC</td><td><span class="etq mic">Michelle</span> <span class="etq nan">Brayan</span></td><td>Michelle define <i>qué puede ver y tocar</i> cada rol (RLS, privilegios). Brayan define <i>qué operaciones existen</i> (RPC). Ambas viven en migraciones: se coordinan por <code>docs/02</code> y <code>docs/05</code>.</td></tr>
+    <tr><td>Pruebas</td><td>cada quien + <span class="etq nan">Brayan</span></td><td>pgTAP con quien escribe cada cosa (RLS: Michelle; RPC: Brayan). Vitest de <code>lib/</code> con Cyntia. E2E y CI con Brayan (ADR-19).</td></tr>
+    <tr><td>Errores</td><td><span class="etq nan">Brayan</span> <span class="etq cyn">Cyntia</span></td><td>Brayan emite códigos estables (<code>'ACTIVIDAD_LLENA'</code>); Cyntia los traduce a español (ADR-12).</td></tr>
+    <tr><td>PDF</td><td><span class="etq cyn">Cyntia</span> <span class="etq nan">Brayan</span></td><td>Gafete en el navegador (Cyntia). Constancias en la Edge Function (Brayan). Comparten <code>composicion.ts</code> (ADR-08).</td></tr>
+  </table></div>
+</section>
+
+<section id="arquitectura">
+  <h2>3 · Arquitectura</h2>
+  <p class="sub">No hay servidor propio. El navegador habla directo con Supabase, y la seguridad vive en la base (ADR-01, ADR-03).</p>
+  <figure class="tarjeta">
+  <svg viewBox="0 0 980 540" role="img" aria-label="Diagrama: navegador con PWA React, Netlify que sirve los archivos, y Supabase en la nube con Auth, API, RPC, Edge Function, RLS, PostgreSQL y Storage." style="width:100%;height:auto">
+    <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g style="color:var(--suave)" stroke="currentColor" fill="none" stroke-width="1.8">
+      <path d="M120 84V132" marker-end="url(#fl)" stroke-dasharray="5 4"/>
+      <path d="M290 252H345V180H398" marker-end="url(#fl)"/>
+      <path d="M290 266H398" marker-end="url(#fl)"/>
+      <path d="M560 266H575V190H588" marker-end="url(#fl)"/>
+      <path d="M680 220V276" marker-end="url(#fl)"/>
+      <path d="M680 336V366" marker-end="url(#fl)"/>
+      <path d="M850 220V366" marker-end="url(#fl)"/>
+    </g>
+    <!-- Netlify -->
+    <rect x="20" y="24" width="200" height="60" rx="12" fill="var(--nan-f)" stroke="var(--nan)" stroke-width="2"/>
+    <text x="120" y="50" text-anchor="middle" font-weight="700" fill="var(--nan)">Netlify</text>
+    <text x="120" y="70" text-anchor="middle" font-size="12" fill="var(--tinta)">sirve los archivos de la PWA</text>
+    <!-- Navegador -->
+    <rect x="20" y="132" width="270" height="330" rx="14" fill="var(--cyn-f)" stroke="var(--cyn)" stroke-width="2"/>
+    <text x="155" y="158" text-anchor="middle" font-weight="700" fill="var(--cyn)">Navegador · PWA React</text>
+    <rect x="40" y="176" width="230" height="52" rx="9" fill="var(--papel)" stroke="var(--cyn)"/>
+    <text x="155" y="199" text-anchor="middle" font-size="13" fill="var(--tinta)">Pantallas (routes/)</text>
+    <text x="155" y="216" text-anchor="middle" font-size="11" fill="var(--suave)">TanStack Query · caché 30 s</text>
+    <rect x="40" y="240" width="230" height="52" rx="9" fill="var(--papel)" stroke="var(--cyn)"/>
+    <text x="155" y="263" text-anchor="middle" font-size="13" fill="var(--tinta)">lib/api/ · única puerta</text>
+    <text x="155" y="280" text-anchor="middle" font-size="11" fill="var(--suave)">rpc() · consultas · errores</text>
+    <rect x="40" y="304" width="230" height="52" rx="9" fill="var(--papel)" stroke="var(--cyn)"/>
+    <text x="155" y="327" text-anchor="middle" font-size="13" fill="var(--tinta)">Service Worker</text>
+    <text x="155" y="344" text-anchor="middle" font-size="11" fill="var(--suave)">la app abre sin red</text>
+    <rect x="40" y="368" width="230" height="52" rx="9" fill="var(--papel)" stroke="var(--cyn)"/>
+    <text x="155" y="391" text-anchor="middle" font-size="13" fill="var(--tinta)">IndexedDB</text>
+    <text x="155" y="408" text-anchor="middle" font-size="11" fill="var(--suave)">precarga y cola de asistencias</text>
+    <text x="155" y="446" text-anchor="middle" font-size="11" fill="var(--suave)">+ PDF del gafete (pdf-lib)</text>
+    <!-- Supabase -->
+    <rect x="380" y="24" width="580" height="500" rx="16" fill="none" stroke="var(--linea)" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="400" y="52" font-weight="700" fill="var(--tinta)">Supabase (nube)</text>
+    <rect x="400" y="150" width="160" height="60" rx="10" fill="var(--nan-f)" stroke="var(--nan)" stroke-width="2"/>
+    <text x="480" y="176" text-anchor="middle" font-weight="700" fill="var(--nan)">Auth</text>
+    <text x="480" y="195" text-anchor="middle" font-size="11" fill="var(--tinta)">cuentas y JWT</text>
+    <rect x="400" y="236" width="160" height="60" rx="10" fill="var(--nan-f)" stroke="var(--nan)" stroke-width="2"/>
+    <text x="480" y="262" text-anchor="middle" font-weight="700" fill="var(--nan)">API (PostgREST)</text>
+    <text x="480" y="281" text-anchor="middle" font-size="11" fill="var(--tinta)">tablas y /rpc/…</text>
+    <rect x="590" y="150" width="180" height="70" rx="10" fill="var(--nan-f)" stroke="var(--nan)" stroke-width="2"/>
+    <text x="680" y="173" text-anchor="middle" font-weight="700" fill="var(--nan)">RPC · la lógica</text>
+    <text x="680" y="191" text-anchor="middle" font-size="11" fill="var(--tinta)">SECURITY DEFINER</text>
+    <text x="680" y="208" text-anchor="middle" font-size="11" fill="var(--tinta)">inscribirse, asistencia…</text>
+    <rect x="800" y="150" width="140" height="70" rx="10" fill="var(--nan-f)" stroke="var(--nan)" stroke-width="2"/>
+    <text x="870" y="176" text-anchor="middle" font-weight="700" fill="var(--nan)">Edge Function</text>
+    <text x="870" y="196" text-anchor="middle" font-size="11" fill="var(--tinta)">generar_constancias</text>
+    <text x="870" y="210" text-anchor="middle" font-size="11" fill="var(--tinta)">(Deno · PDF)</text>
+    <rect x="590" y="278" width="180" height="58" rx="10" fill="var(--mic-f)" stroke="var(--mic)" stroke-width="2"/>
+    <text x="680" y="304" text-anchor="middle" font-weight="700" fill="var(--mic)">RLS + privilegios</text>
+    <text x="680" y="322" text-anchor="middle" font-size="11" fill="var(--tinta)">denegar por omisión</text>
+    <rect x="590" y="368" width="180" height="80" rx="10" fill="var(--mic-f)" stroke="var(--mic)" stroke-width="2"/>
+    <text x="680" y="396" text-anchor="middle" font-weight="700" fill="var(--mic)">PostgreSQL</text>
+    <text x="680" y="415" text-anchor="middle" font-size="11" fill="var(--tinta)">18 tablas · vistas · triggers</text>
+    <text x="680" y="432" text-anchor="middle" font-size="11" fill="var(--tinta)">auditoría inmutable</text>
+    <rect x="800" y="368" width="140" height="80" rx="10" fill="var(--nan-f)" stroke="var(--nan)" stroke-width="2"/>
+    <text x="870" y="396" text-anchor="middle" font-weight="700" fill="var(--nan)">Storage</text>
+    <text x="870" y="415" text-anchor="middle" font-size="11" fill="var(--tinta)">avatares · portadas</text>
+    <text x="870" y="432" text-anchor="middle" font-size="11" fill="var(--tinta)">plantillas · constancias</text>
+  </svg>
+  <div class="leyenda"><span><i style="background:var(--cyn)"></i>Cyntia</span><span><i style="background:var(--mic)"></i>Michelle</span><span><i style="background:var(--nan)"></i>Brayan</span><span>Línea punteada: el hosting solo entrega archivos, no procesa datos.</span></div>
+  </figure>
+  <h3>Una escritura, paso a paso (inscribirse)</h3>
+  <div class="paso"><i>1</i><div><b>Pantalla → lib/api.</b> <span class="etq cyn">Cyntia</span> Llama a <code>rpc('inscribirse', {evento_id})</code> con el JWT de la sesión.</div></div>
+  <div class="paso"><i>2</i><div><b>API → RPC.</b> <span class="etq nan">Brayan</span> PostgREST entra como <code>authenticated</code> a la función <code>SECURITY DEFINER</code>.</div></div>
+  <div class="paso"><i>3</i><div><b>Se valida todo en la base.</b> <span class="etq nan">Brayan</span> <code>exigir_usuario_activo()</code>, rol, estado y ventana de inscripción, traslapes de horario.</div></div>
+  <div class="paso"><i>4</i><div><b>Aforo con bloqueo.</b> <span class="etq mic">Michelle</span> <code>SELECT … FOR UPDATE</code> primero el evento raíz y luego la actividad, siempre en ese orden (ADR-04, D53).</div></div>
+  <div class="paso"><i>5</i><div><b>Misma transacción:</b> inscripción, notificación y auditoría. Si algo falla, nada se guarda.</div></div>
+  <div class="paso"><i>6</i><div><b>Si falla una regla:</b> la RPC lanza un código estable (<code>ACTIVIDAD_LLENA</code>) y el front lo traduce a español. <span class="etq cyn">Cyntia</span></div></div>
+</section>
+
+<section id="supabase">
+  <h2>4 · Qué es el «back» aquí</h2>
+  <p class="sub">El back es Supabase, pero Supabase no es solo la base de datos. Estas son sus seis piezas en Eventia y quién responde por cada una.</p>
+  <div class="tabla"><table>
+    <tr><th>Pieza</th><th>Qué hace</th><th>Dónde está</th><th>Responde</th></tr>
+    <tr><td><b>PostgreSQL</b></td><td>Tablas, vistas, restricciones, índices, triggers.</td><td><code>backend/supabase/migrations/</code></td><td><span class="etq mic">Michelle</span></td></tr>
+    <tr><td><b>RLS y privilegios</b></td><td>Reglas por rol dentro de la base. Aplican aunque alguien llame a la API sin usar la interfaz.</td><td>Migraciones · <code>docs/02</code></td><td><span class="etq mic">Michelle</span></td></tr>
+    <tr><td><b>Funciones RPC</b></td><td>La lógica de negocio. Toda escritura sensible pasa por una.</td><td>Migraciones · <code>docs/05</code></td><td><span class="etq nan">Brayan</span></td></tr>
+    <tr><td><b>Auth</b></td><td>Registro, login, sesiones (JWT), correos de recuperación.</td><td>Panel y <code>config.toml</code></td><td><span class="etq nan">Brayan</span></td></tr>
+    <tr><td><b>Storage</b></td><td>Buckets <code>avatares</code>, <code>portadas</code>, <code>plantillas</code>, <code>constancias</code>.</td><td>Migraciones (buckets y políticas)</td><td><span class="etq nan">Brayan</span> <span class="etq mic">Michelle</span> (políticas)</td></tr>
+    <tr><td><b>Edge Function</b></td><td>Compone y sube los PDF de constancias. Es lo único que corre fuera de la base.</td><td><code>backend/supabase/functions/</code></td><td><span class="etq nan">Brayan</span></td></tr>
+  </table></div>
+  <div class="aviso"><b>Por qué la lógica está en la base y no en un servidor propio (ADR-01, ADR-03).</b> La llave anónima es pública por diseño: cualquiera puede llamar a la API sin pasar por la interfaz. Si las reglas vivieran en el front, no protegerían nada. Por eso RLS está activa en todas las tablas, y las escrituras críticas solo existen como RPC. El costo: la lógica queda en PL/pgSQL, menos conocido que TypeScript; lo compensan las pruebas pgTAP.</div>
+</section>
+
+<section id="cyntia">
+  <h2>5 · Front · <span style="color:var(--cyn)">Cyntia</span></h2>
+  <p class="sub">PWA en React. Lo que corre en el navegador y la experiencia de quien la usa.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h3 style="margin-top:0">Stack</h3>
+      <p>React 19 · TypeScript · Vite 8 · React Router 8 · TanStack Query 5 · <code>vite-plugin-pwa</code> (Workbox) · <code>idb</code> (IndexedDB) · <code>pdf-lib</code> y <code>qrcode</code>.</p>
+      <p style="margin-bottom:0;color:var(--suave)">ADR-02. Cliente de datos: <code>@supabase/supabase-js</code>.</p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Capas</h3>
+      <p><b>routes/</b> pantallas · <b>components/</b> piezas visuales · <b>lib/api/</b> única puerta a Supabase · <b>lib/</b> lógica pura (con Vitest) · <b>estilos/</b> tokens.</p>
+      <p style="margin-bottom:0;color:var(--suave)">ESLint <b>prohíbe</b> importar el cliente de Supabase en <code>routes/</code> y <code>components/</code>.</p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Sin conexión</h3>
+      <p>El Service Worker precachea toda la app. El escáner guarda cada lectura en una cola de IndexedDB con un <code>id_cliente</code> y sincroniza en lotes de 50.</p>
+      <p style="margin-bottom:0;color:var(--suave)">ADR-07, ADR-17 · <code>docs/06</code>. Exige una <b>precarga</b> hecha con conexión.</p></div>
+  </div>
+  <h3>Decisiones que defiende Cyntia</h3>
+  <div class="tabla"><table>
+    <tr><th>ADR</th><th>Decisión</th><th>Por qué</th></tr>
+    <tr><td>02</td><td>SPA React instalable como PWA</td><td>Un solo código para web y celular, sin app nativa (fuera de alcance).</td></tr>
+    <tr><td>13</td><td>La interfaz siempre muestra <code>America/Merida</code></td><td>La base guarda UTC; mostrar siempre una zona fija evita fechas distintas por dispositivo.</td></tr>
+    <tr><td>14</td><td>Sin Realtime: datos frescos por consulta</td><td><code>staleTime</code> de 30 s, se vuelve a pedir al enfocar la app; el contador de avisos cada minuto.</td></tr>
+    <tr><td>17</td><td>Pantallas perezosas y precache</td><td>Paquete inicial pequeño; el resto con <code>React.lazy</code>; el WASM del escáner aparte.</td></tr>
+    <tr><td>18</td><td>Interfaz por tokens, contraste probado</td><td>Todo color es un token CSS; 11 paletas cumplen AA (prueba <code>styles.test.ts</code>).</td></tr>
+    <tr><td>08</td><td>Gafete en el cliente</td><td>Es personal y debe poder abrirse sin red.</td></tr>
+  </table></div>
+  <div class="tarjeta" style="margin-top:16px"><b>Lo que la defensa te va a preguntar:</b> ¿por qué no hay <code>INSERT</code> directo? ¿qué pasa si no hay red al escanear? ¿cómo sabes que los colores cumplen contraste? ¿por qué las fechas no salen distintas según el celular?</div>
+</section>
+
+<section id="michelle">
+  <h2>6 · Base de datos · <span style="color:var(--mic)">Michelle</span></h2>
+  <p class="sub">PostgreSQL 17 con RLS. Aquí viven las reglas que no se pueden saltar.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h3 style="margin-top:0">Las 18 tablas</h3>
+      <p style="margin-bottom:0"><code>perfiles</code> · <code>organizaciones</code> · <code>eventos</code> · <code>sesiones</code> · <code>solicitudes_evento</code> · <code>revisiones_solicitud</code> · <code>invitaciones</code> · <code>membresias_evento</code> · <code>credenciales</code> · <code>inscripciones</code> · <code>asistencias</code> · <code>conflictos_asistencia</code> · <code>plantillas</code> · <code>constancias</code> · <code>notificaciones</code> · <code>auditoria</code> · <code>errores_cliente</code> · <code>limites_intentos</code> / <code>limites_validacion</code></p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Convenciones</h3>
+      <ul style="margin:0;padding-left:20px"><li>Español, <code>snake_case</code>, sin acentos.</li><li><code>varchar</code> + <code>CHECK</code> en vez de <code>ENUM</code>.</li><li>Restricciones con nombre explícito.</li><li>Cambios de esquema solo como migración.</li><li>Diccionario de datos <b>generado</b> (<code>npm run db:docs</code>), no a mano.</li></ul></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Seguridad por capas</h3>
+      <p style="margin-bottom:0">RLS activa en todas las tablas, privilegios por columna (se puede cambiar <code>eventos.nombre</code>, no <code>eventos.estado</code>), escrituras críticas solo por RPC, y la prueba <code>020_privilegios</code> que vigila todo el esquema.</p></div>
+  </div>
+  <h3>Decisiones que defiende Michelle</h3>
+  <div class="tabla"><table>
+    <tr><th>ADR</th><th>Decisión</th><th>Por qué</th></tr>
+    <tr><td>03</td><td>Las reglas de negocio viven en la base</td><td>La llave anónima es pública; la interfaz no protege nada.</td></tr>
+    <tr><td>04</td><td>Aforo con bloqueo transaccional</td><td><code>FOR UPDATE</code> en orden raíz → actividad evita sobreventa e interbloqueos.</td></tr>
+    <tr><td>05</td><td>Inscripción, credencial y asistencia separadas</td><td>Tres ciclos de vida distintos; una credencial por persona para todos sus eventos.</td></tr>
+    <tr><td>06</td><td>El QR lleva solo un código aleatorio revocable</td><td>32 bytes en base64url; sin nombre, correo ni id. Regenerar lo reemplaza.</td></tr>
+    <tr><td>09</td><td>Auditoría inmutable, en la misma transacción</td><td>Un trigger rechaza <code>UPDATE</code>, <code>DELETE</code> y <code>TRUNCATE</code>, incluso a <code>service_role</code>.</td></tr>
+    <tr><td>10</td><td>Suspensión como columnas heredadas</td><td>Organización → evento → actividades. El suspendido lee pero no escribe.</td></tr>
+    <tr><td>11</td><td>Jerarquía de un nivel, roles heredados por función</td><td>Se calcula con <code>es_miembro</code>; no se copian filas de membresía.</td></tr>
+    <tr><td>15</td><td>Privilegios mínimos, también por omisión</td><td>Lo nuevo nace cerrado; cada migración concede lo suyo.</td></tr>
+    <tr><td>20</td><td>Documentación de la base generada</td><td>El diccionario sale del catálogo de Postgres: no se desactualiza.</td></tr>
+  </table></div>
+  <div class="aviso"><b>Detalle que cae en la defensa:</b> las vistas <code>eventos_publicos</code>, <code>bitacora</code> y otras ocho corren con privilegios del dueño (<code>security_invoker = false</code>) a propósito. El linter de Supabase las marca como «SECURITY DEFINER view»; es intencional: <code>anon</code> no puede leer las tablas base, y cada vista filtra por rol en su definición (BD-13).</div>
+</section>
+
+<section id="nano">
+  <h2>7 · Back y herramientas · <span style="color:var(--nan)">Brayan</span></h2>
+  <p class="sub">Las operaciones, las piezas de Supabase que no son tablas y todo lo que lleva el código a producción.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h3 style="margin-top:0">Las RPC</h3>
+      <p>Cada una es «algo que una persona puede hacer»: <code>inscribirse</code>, <code>cancelar_inscripcion</code>, <code>registrar_asistencia</code>, <code>sincronizar_asistencias</code>, <code>emitir_constancias</code>, <code>resolver_solicitud</code>, <code>canjear_invitacion</code>, <code>suspender</code>…</p>
+      <p style="margin-bottom:0;color:var(--suave)">Todas empiezan con <code>exigir_usuario_activo()</code>, validan rol y estado, y fijan <code>search_path = ''</code>. Catálogo: <code>docs/05</code> y <code>docs/21</code> §3.</p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">La Edge Function</h3>
+      <p><code>generar_constancias</code> (Deno). Comprueba la sesión, pide los datos a <code>datos_constancias</code> <b>con el JWT del organizador</b> (así RLS aplica), compone el PDF, lo sube y fija <code>archivo_url</code> con la <code>service_role</code>.</p>
+      <p style="margin-bottom:0;color:var(--suave)">La <code>service_role</code> solo vive aquí (regla 7). ADR-08.</p></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Herramientas</h3>
+      <ul style="margin:0;padding-left:20px"><li>Supabase CLI: <code>link</code>, <code>db push</code>, <code>functions deploy</code>, <code>secrets set</code></li><li>Vitest · pgTAP · Playwright (E2E)</li><li>ESLint con reglas propias · TypeScript</li><li><code>npm run publicar:frontend</code></li><li>Bitácora y plan de construcción</li></ul></div>
+  </div>
+  <h3>Cómo llega cada cosa a producción</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué cambió</th><th>Cómo se despliega</th><th>¿Pasa por GitHub/Netlify?</th></tr>
+    <tr><td>Pantallas, estilos, <code>lib/</code></td><td><code>npm run publicar:frontend</code> → push al repo de despliegue → Netlify construye</td><td><b>Sí</b></td></tr>
+    <tr><td>Tablas, RLS, RPC</td><td>Migración: <code>npm run db:push</code> (o pegarla en el SQL Editor)</td><td><b>No</b></td></tr>
+    <tr><td>Edge Function</td><td><code>npm run functions:deploy</code></td><td><b>No</b></td></tr>
+    <tr><td>Secretos (<code>SITIO_URL</code>)</td><td><code>npx supabase secrets set …</code></td><td><b>No</b></td></tr>
+  </table></div>
+  <p style="color:var(--suave)">Por eso la gente se confunde: subir el front a GitHub <i>no</i> arregla un problema que está en Supabase. Son tres canales de despliegue distintos (ADR-16, ADR-21).</p>
+  <h3>Decisiones que defiende Brayan</h3>
+  <div class="tabla"><table>
+    <tr><th>ADR</th><th>Decisión</th><th>Por qué</th></tr>
+    <tr><td>01</td><td>Supabase como backend, sin servidor propio</td><td>Equipo pequeño, plan gratuito; menos piezas que programar, asegurar y desplegar.</td></tr>
+    <tr><td>07</td><td>Offline: cola idempotente; el servidor decide</td><td><code>sincronizar_asistencias</code> no duplica por <code>id_cliente</code>; los conflictos van al organizador.</td></tr>
+    <tr><td>08</td><td>Constancias en una Edge Function</td><td>Se emiten en lote y se guardan; la función no decide permisos, los decide la base.</td></tr>
+    <tr><td>12</td><td>Errores como códigos estables</td><td><code>RAISE EXCEPTION … 'CODIGO'</code>; el front los traduce.</td></tr>
+    <tr><td>16</td><td>Netlify + GitHub + Supabase</td><td>Despliegue con vistas previas por PR; migraciones por <code>db push</code>, sin seed.</td></tr>
+    <tr><td>19</td><td>Pruebas en la capa donde vive la regla</td><td>pgTAP para la base, Vitest para el dominio, Playwright para los flujos.</td></tr>
+    <tr><td>21</td><td>Monorepo y repo de despliegue generado</td><td>Netlify solo recibe <code>frontend/</code>; el repo de despliegue no se edita a mano.</td></tr>
+  </table></div>
+</section>
+
+<section id="caso">
+  <h2>8 · Un fallo real que cruzó las tres áreas</h2>
+  <p class="sub">Caso de estudio del despliegue (2026-12-01): las constancias se quedaban en «PDF en preparación». Sirve para entender por qué la partición necesita coordinación.</p>
+  <article class="tarjeta caso">
+    <div class="fila"><b>Síntoma</b><span>El organizador pulsaba «Generar PDF» y veía «Inténtalo más tarde». El participante veía «PDF en preparación» sin fin.</span></div>
+    <div class="fila"><b>Causa 0 <span class="etq nan">Brayan</span></b><span>La Edge Function <b>no estaba desplegada</b> en la nube: no aparecía en el panel. Se desplegó con el CLI.</span></div>
+    <div class="fila"><b>Causa 1 <span class="etq nan">Brayan</span></b><span><code>verify_jwt = true</code>: el gateway verifica con el esquema HS256 antiguo, pero el proyecto usa llaves asimétricas (<code>SUPABASE_JWKS</code>). Respuesta: 401 sin campo <code>error</code>. Arreglo: <code>verify_jwt = false</code> y comprobar la sesión dentro con <code>auth.getUser()</code> (D79). La seguridad no baja: el permiso real lo decide <code>datos_constancias</code>.</span></div>
+    <div class="fila"><b>Causa 2 <span class="etq mic">Michelle</span></b><span>La <code>service_role</code> <b>saltaba RLS pero no los GRANT</b>, y en la nube no tenía ningún privilegio de tabla (en local sí). Subía el PDF y fallaba al anotar <code>archivo_url</code>: «error interno». Arreglo: migración <code>029</code>, <code>grant select, update on constancias to service_role</code>.</span></div>
+    <div class="fila"><b>Agravante <span class="etq cyn">Cyntia</span></b><span>El front convertía cualquier 401/404 en «sin conexión», así que nadie veía la causa. Ahora <code>codigoDeFuncion</code> distingue sesión rechazada, función no desplegada y <code>HTTP_n</code>, y la pantalla muestra el motivo.</span></div>
+  </article>
+  <h3>Lecciones</h3>
+  <ul>
+    <li><b>Las pruebas locales no ven los privilegios de la nube.</b> Hay que comprobar contra producción con <code>has_table_privilege(…)</code>.</li>
+    <li><b>Un mensaje de error genérico alarga el diagnóstico.</b> Mostrar el código real ahorra horas.</li>
+    <li><b>Tres canales de despliegue.</b> Un arreglo en Supabase no llega con un <code>git push</code>.</li>
+  </ul>
+</section>
+
+<section id="estudio">
+  <h2>9 · Tarjetas de estudio</h2>
+  <p class="sub">Toca una tarjeta para ver la respuesta; márcala como sabida o para repasar. Tu avance se guarda en este navegador.</p>
+  <div class="filtros" role="group" aria-label="Filtrar por área" id="filtros">
+    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-f="cyn" aria-pressed="false">Front · Cyntia</button>
+    <button type="button" data-f="mic" aria-pressed="false">Base de datos · Michelle</button>
+    <button type="button" data-f="nan" aria-pressed="false">Back y herramientas · Brayan</button>
+    <button type="button" data-f="pendientes" aria-pressed="false">Solo por repasar</button>
+  </div>
+  <div class="progreso"><span id="txt-prog">0 de 0 sabidas</span><div class="barra" aria-hidden="true"><div id="barra"></div></div><button class="btn" id="reiniciar" type="button">Reiniciar avance</button></div>
+  <div class="cartas" id="cartas"></div>
+</section>
+
+<section id="glosario">
+  <h2>10 · Glosario</h2>
+  <div class="tabla"><table>
+    <tr><th>Término</th><th>Significa</th></tr>
+    <tr><td><b>RLS</b></td><td>Row Level Security: reglas dentro de la base que filtran qué filas ve o escribe cada rol.</td></tr>
+    <tr><td><b>RPC</b></td><td>Función de la base que el cliente llama (<code>/rpc/nombre</code>). Aquí, la forma de escribir.</td></tr>
+    <tr><td><b>SECURITY DEFINER</b></td><td>La función corre con los privilegios de su dueño, no de quien llama. Por eso valida todo ella misma.</td></tr>
+    <tr><td><b>JWT</b></td><td>Token firmado que prueba quién eres. Supabase lo emite al iniciar sesión.</td></tr>
+    <tr><td><b>anon / authenticated / service_role</b></td><td>Los roles de Postgres en Supabase: visitante, usuario con sesión, y el interno del servidor (salta RLS; nunca en el cliente).</td></tr>
+    <tr><td><b>Edge Function</b></td><td>Código (Deno) que corre en Supabase, fuera de la base. Aquí, <code>generar_constancias</code>.</td></tr>
+    <tr><td><b>PostgREST</b></td><td>La API que Supabase genera sobre tus tablas y funciones.</td></tr>
+    <tr><td><b>Idempotente</b></td><td>Repetir la operación no cambia el resultado. Clave del modo sin conexión (<code>id_cliente</code>).</td></tr>
+    <tr><td><b>PWA / Service Worker</b></td><td>App web instalable; el Service Worker guarda la app para abrirla sin red.</td></tr>
+    <tr><td><b>pgTAP</b></td><td>Pruebas escritas en SQL para la base (reglas, RLS, privilegios).</td></tr>
+    <tr><td><b>ADR</b></td><td>Registro de una decisión de arquitectura: contexto, decisión, alternativas, consecuencias.</td></tr>
+    <tr><td><b>Migración</b></td><td>Archivo SQL versionado que cambia el esquema. Es la única forma de cambiarlo.</td></tr>
+  </table></div>
+  <p style="color:var(--suave);margin-top:30px">Fuentes: <code>docs/17-arquitectura.md</code>, <code>docs/18-decisiones-arquitectura.md</code>, <code>docs/05-contratos-rpc.md</code>, <code>docs/02-matriz-permisos.md</code>, <code>docs/11-base-de-datos.md</code>, <code>docs/19-despliegue.md</code> y <code>docs/12-bitacora.md</code>.</p>
+</section>
+</main>
+</div>
+
+<script>
+const T=[
+ // Front · Cyntia
+ ['cyn','¿Por qué el front nunca hace un INSERT directo de una inscripción?','Porque la llave anónima es pública: cualquiera puede llamar a la API sin la interfaz. Inscripción, asistencia, constancias, notificaciones, membresías y solicitudes solo existen como RPC SECURITY DEFINER (regla 2, ADR-03). El front solo llama a rpc().','ADR-03'],
+ ['cyn','¿Qué pasa si el escáner no tiene red?','Valida contra la precarga guardada en IndexedDB y encola la lectura con un id_cliente (UUID). Al volver la red se sincroniza en lotes de 50, y el servidor decide: lo que no puede aceptar va a conflictos_asistencia. Exige haber hecho la precarga con conexión.','ADR-07 · docs/06'],
+ ['cyn','¿Cómo se garantiza que no haya colores sueltos y que se vea bien?','Todo color es un token CSS. styles.test.ts comprueba que los tokens coinciden con la documentación, que no hay colores fuera de los bloques de paletas y que las 11 paletas cumplen contraste AA.','ADR-18'],
+ ['cyn','¿Qué es lib/api/ y qué impide ESLint?','Es la única puerta a Supabase: consultas y rpc() con nombre, y errores propios. ESLint prohíbe importar el cliente de Supabase en routes/ y components/, así que las pantallas no pueden saltársela.','docs/20'],
+ ['cyn','¿Qué hora muestra la app y qué guarda la base?','La base guarda timestamptz en UTC. La interfaz siempre muestra America/Merida, sin importar la zona del dispositivo (src/lib/fechas.ts).','ADR-13'],
+ ['cyn','¿Se usa Realtime? ¿Cómo se mantienen frescos los datos?','No. TanStack Query con staleTime de 30 s, se vuelve a pedir al enfocar la app, y el contador de avisos cada minuto.','ADR-14'],
+ ['cyn','¿Por qué el gafete se genera en el navegador y la constancia no?','El gafete es personal y debe poder abrirse sin red: se arma al vuelo con pdf-lib. La constancia se emite en lote, se guarda y se verifica públicamente, así que la hace una Edge Function. Comparten composicion.ts.','ADR-08'],
+ ['cyn','¿Qué cambió en el front tras el fallo de los PDF?','codigoDeFuncion distingue SESION_RECHAZADA (401), FUNCION_NO_DESPLEGADA (404) y HTTP_n, y la pantalla de emisión muestra el motivo en vez de «inténtalo más tarde».','docs/12'],
+ ['cyn','¿Por qué la app abre sin red si se despliega en Netlify?','El Service Worker precachea todas las pantallas. El de /sw.js se sirve sin caché para que el teléfono tome versiones nuevas; /assets lleva huella y se guarda un año.','ADR-17 · netlify.toml'],
+ // Base de datos · Michelle
+ ['mic','¿Cómo se evita sobrevender el aforo cuando dos personas se inscriben a la vez?','inscribirse bloquea con SELECT … FOR UPDATE primero el evento raíz y luego la actividad, siempre en ese orden (evita interbloqueos). Con los bloqueos tomados cuenta los confirmados y valida el aforo de la actividad y el del evento.','ADR-04 · RN-35 · D53'],
+ ['mic','¿Por qué inscripción, credencial y asistencia son tres tablas?','Tienen ciclos de vida distintos: la inscripción es la reserva (consume aforo), la credencial es el QR (una por persona para todos sus eventos) y la asistencia es el acceso (única por persona y evento). Un evento de entrada libre registra asistencias sin inscripción.','ADR-05'],
+ ['mic','¿Qué contiene el QR y por qué?','Únicamente credenciales.codigo: 32 bytes aleatorios en base64url. Sin nombre, correo, id ni firma. Regenerarlo reemplaza el código y el anterior deja de existir; el ADM puede revocarlo pero no lo ve.','ADR-06 · RN-41'],
+ ['mic','¿Cómo se garantiza que la bitácora no se pueda alterar?','La tabla auditoria solo la escribe registrar_auditoria() dentro de la misma transacción que la acción. Un trigger rechaza UPDATE, DELETE y TRUNCATE, incluso para el dueño y service_role. El actor sale de auth.uid(), no de un parámetro.','ADR-09'],
+ ['mic','¿Cómo funciona la suspensión y a quién afecta?','Son columnas (suspendido_en, suspendido_por, motivo) en organizaciones, eventos y perfiles. Se hereda: organización → evento → actividades. Un usuario suspendido puede entrar y leer, pero no escribir: toda RPC de escritura empieza con exigir_usuario_activo().','ADR-10'],
+ ['mic','¿Cómo heredan los roles del evento raíz a sus actividades?','Con las funciones es_miembro y es_miembro_en_arbol, sin copiar filas de membresía. ORG y STAFF del raíz aplican a todas sus actividades; RESP solo a las asignadas. La jerarquía admite un solo nivel (trigger).','ADR-11 · RN-24'],
+ ['mic','¿Qué comprueba la prueba 020_privilegios?','Recorre todo el esquema: anon no escribe en nada, nadie tiene TRUNCATE, las únicas escrituras de tabla completa son las esperadas, toda función SECURITY DEFINER fija search_path y toda llave foránea tiene índice.','ADR-15'],
+ ['mic','¿Por qué el linter marca vistas «SECURITY DEFINER» y no se corrigen?','Es intencional (security_invoker = false). anon no puede leer eventos ni organizaciones, así que la vista expone solo columnas públicas y filtra por rol en su definición. Cambiarlas a invoker rompería el catálogo público.','BD-13'],
+ ['mic','Si service_role salta RLS, ¿por qué falló al escribir constancias.archivo_url?','Saltar RLS no es tener privilegios: en la nube service_role no traía ningún GRANT de tabla (en local sí, por la imagen de Supabase). Hay que concederle el mínimo en una migración: grant select, update on constancias (migración 029).','docs/11 §7'],
+ ['mic','¿Por qué el diccionario de datos no se edita a mano?','Se genera desde el catálogo de Postgres con npm run db:docs (columnas, restricciones, índices, políticas, privilegios, triggers, funciones y diagrama ER). docs/11 guarda el diseño y sus razones; el diccionario nunca se desactualiza.','ADR-20'],
+ // Back y herramientas · Brayan
+ ['nan','¿Qué es el back de Eventia?','Supabase, sin servidor propio: PostgreSQL con RLS como fuente de verdad, PostgREST (API), Auth, Storage y una Edge Function solo donde hace falta una llave privilegiada. El cliente habla directo con Supabase.','ADR-01'],
+ ['nan','¿Qué pasa dentro de una RPC de escritura?','Empieza con exigir_usuario_activo(), valida rol y estado, fija search_path = \'\', toma bloqueos si hace falta, escribe y registra notificación y auditoría en la misma transacción. Si una regla falla lanza un código estable (P0001).','docs/17 §9 · ADR-12'],
+ ['nan','¿Por qué generar_constancias llama a datos_constancias con el JWT del organizador y no con service_role?','Para que RLS y los permisos de la base apliquen: la función no decide quién puede, lo decide la base. service_role se usa solo para leer la plantilla, subir el PDF y fijar archivo_url.','ADR-08'],
+ ['nan','¿Por qué verify_jwt = false no baja la seguridad?','El gateway verificaba con HS256 y rechazaba los tokens de un proyecto con llaves asimétricas. Ahora la función comprueba la sesión con auth.getUser() (401 SIN_SESION) y, además, datos_constancias exige un organizador del evento. Una llamada sin sesión sigue dando 401.','D79'],
+ ['nan','Arreglé el front y subí a GitHub, pero el error persiste. ¿Por qué?','Hay tres canales de despliegue: el front va por GitHub→Netlify; las migraciones por db push (o SQL Editor); la Edge Function y los secretos por el CLI de Supabase. Un problema en Supabase no se arregla con un git push.','ADR-16 · ADR-21'],
+ ['nan','¿Qué se despliega a Netlify y qué no?','Solo el contenido de frontend/, vía el repo de despliegue que genera scripts/publicar-frontend.sh (no se edita a mano). No llevan docs, migraciones ni pruebas de base. Nunca viaja service_role.','ADR-21'],
+ ['nan','¿Cómo evita el offline que una asistencia se duplique?','sincronizar_asistencias es idempotente por id_cliente: si la llamada original sí había llegado, reenviar responde DUPLICADO y no duplica. Lo que el servidor no puede aceptar va a conflictos_asistencia para que lo resuelva el organizador.','ADR-07'],
+ ['nan','¿Qué prueba cada herramienta de testing?','pgTAP: cada regla, la RLS por rol y los privilegios. psql en paralelo: aforo exacto y folios únicos. Vitest: lógica del cliente. Playwright: flujos completos. Lighthouse y carga: rendimiento y accesibilidad. Cada prueba se escribe antes que la funcionalidad.','ADR-19'],
+ ['nan','Si cambia una regla de negocio, ¿qué se hace primero?','Se cambia en docs/01-reglas-de-negocio.md antes que nada. Después la migración, la prueba y la bitácora: sin entrada en docs/12 la tarea no está terminada.','CONTRIBUTING.md · W-1…W-7']
+];
+const KEY='eventia-mapa-sabidas-v1';
+let sab=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+let filtro='todas';
+const cont=document.getElementById('cartas');
+const rot={cyn:'Front',mic:'Base de datos',nan:'Back y herramientas'};
+function guardar(){localStorage.setItem(KEY,JSON.stringify([...sab]))}
+function progreso(){
+  const n=T.length,s=sab.size;
+  document.getElementById('txt-prog').textContent=s+' de '+n+' sabidas';
+  document.getElementById('barra').style.width=(100*s/n)+'%';
+}
+function pintar(){
+  cont.textContent='';
+  T.forEach((t,i)=>{
+    const [a,q,r,ref]=t;
+    const visible=filtro==='todas'||filtro===a||(filtro==='pendientes'&&!sab.has(i));
+    if(!visible) return;
+    const b=document.createElement('button');
+    b.type='button';b.className='carta '+a+(sab.has(i)?' sabida':'');
+    b.setAttribute('aria-expanded','false');
+    const e=document.createElement('span');e.className='pista';e.textContent=rot[a]+(sab.has(i)?' · ✓ sabida':'')+' · toca para ver la respuesta';
+    const qq=document.createElement('span');qq.className='q';qq.textContent=q;
+    const aa=document.createElement('span');aa.className='a';aa.textContent=r+'  ('+ref+')';
+    const m=document.createElement('span');m.className='marca';
+    const ok=document.createElement('span');ok.textContent='✓ La sabía';ok.setAttribute('role','button');ok.tabIndex=0;
+    const no=document.createElement('span');no.textContent='↻ Repasar';no.setAttribute('role','button');no.tabIndex=0;
+    const act=(v,ev)=>{ev.stopPropagation();ev.preventDefault();v?sab.add(i):sab.delete(i);guardar();progreso();pintar()};
+    ok.addEventListener('click',ev=>act(true,ev));no.addEventListener('click',ev=>act(false,ev));
+    [ok,no].forEach((x,k)=>x.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')act(k===0,ev)}));
+    m.append(ok,no);
+    b.append(e,qq,aa,m);
+    b.addEventListener('click',()=>{const abierto=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!abierto))});
+    cont.append(b);
+  });
+  if(!cont.children.length){const p=document.createElement('p');p.textContent='No hay tarjetas con este filtro. ¡Todo repasado!';cont.append(p)}
+}
+document.getElementById('filtros').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-f]');if(!b)return;
+  filtro=b.dataset.f;
+  document.querySelectorAll('#filtros button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  pintar();
+});
+document.getElementById('reiniciar').addEventListener('click',()=>{sab=new Set();guardar();progreso();pintar()});
+progreso();pintar();
+</script>
+</body>
+</html>
