@@ -5,15 +5,19 @@ import { useId, useState } from 'react';
 import { cambiarPaleta, FORMAS, guardarPaleta, leerPaleta, paleta, PALETAS, type IdPaleta } from '../lib/estilo';
 
 export function SelectorPaleta({ compacto = false }: { compacto?: boolean }) {
+  // Agrupa los radios para que solo se pueda elegir uno.
   const nombre = useId();
+  // Arranca con la paleta que la persona guardó la última vez.
   const [actual, setActual] = useState<IdPaleta>(() => leerPaleta());
 
+  // Al elegir: la marca, la guarda y cambia los colores de la app.
   function elegir(id: IdPaleta, origen: Element | null) {
     setActual(id);
     guardarPaleta(id);
     cambiarPaleta(id, origen);
   }
 
+  // Versión compacta (catálogo): lista desplegable.
   if (compacto)
     return (
       <label className="selector-paleta">
@@ -36,6 +40,7 @@ export function SelectorPaleta({ compacto = false }: { compacto?: boolean }) {
       </label>
     );
 
+  // Versión completa (Perfil): rejilla de opciones con su muestra.
   return (
     <fieldset className="selector-estilo">
       <legend className="selector-estilo__titulo">Paleta de colores</legend>
