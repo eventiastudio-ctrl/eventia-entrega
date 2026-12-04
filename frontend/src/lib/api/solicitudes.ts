@@ -7,6 +7,7 @@ import { consulta } from './consulta';
 export const solicitudesPendientes = () =>
   consulta(supabase
     .from('solicitudes_evento')
+    // Trae cada solicitud con el nombre de su organización y de quien la envió.
     .select(
       'id, nombre_evento, estado, creado_en, revisado_en, fecha_inicio_estimada, fecha_fin_estimada, organizaciones(nombre), solicitante:perfiles!solicitudes_evento_solicitante_id_fkey(nombre_completo)',
     )
@@ -25,6 +26,7 @@ export const solicitudDetalle = (id: string) =>
        revisiones_solicitud(numero, observaciones, revisado_en)`,
     )
     .eq('id', id)
+    // Si no existe, devuelve vacío en lugar de lanzar error.
     .maybeSingle());
 
 /** Solicitudes propias (el administrador ve todas por RLS: aquí solo las suyas). */
@@ -36,6 +38,7 @@ export const misSolicitudes = (uid: string) =>
     )
     // El ADM ve todas por RLS: aquí solo las propias.
     .eq('solicitante_id', uid)
+    // Las más recientes primero.
     .order('creado_en', { ascending: false }));
 
 /** Solicitud existente para reenviarla corregida. */
@@ -53,6 +56,7 @@ export const organizacionesDisponibles = (patron: string) =>
   consulta(supabase
     .from('organizaciones_disponibles')
     .select('id, nombre, tipo')
+    // Busca por nombre sin importar mayúsculas.
     .ilike('nombre', patron)
     .order('nombre')
     .limit(8));
