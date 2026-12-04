@@ -1,6 +1,7 @@
 // Traducción de códigos de error de las RPC a texto de UI (05-contratos-rpc.md).
 // Regla: nunca mostrar mensajes crudos de Postgres (10-guia-desarrollo.md §Convenciones).
 
+// Cada código que manda la base de datos tiene aquí su mensaje en español para la persona usuaria.
 export const MENSAJES_ERROR = {
   NO_AUTENTICADO: 'Inicia sesión para continuar.',
   SIN_PERMISO: 'No tienes permiso para esta acción.',
@@ -43,16 +44,20 @@ export const MENSAJES_ERROR = {
   DEMASIADOS_INTENTOS: 'Demasiados intentos. Espera un momento.',
 } as const;
 
+// Un tipo que solo acepta los códigos de la lista de arriba.
 export type CodigoError = keyof typeof MENSAJES_ERROR;
 
+// Mensaje de respaldo cuando el error no es ninguno de los conocidos.
 export const MENSAJE_GENERICO = 'Ocurrió un error. Inténtalo de nuevo.';
 
+// Comprueba si un texto es uno de los códigos de la lista.
 function esCodigo(valor: string): valor is CodigoError {
   return Object.hasOwn(MENSAJES_ERROR, valor);
 }
 
 /** Devuelve el código del contrato contenido en un error de Supabase/PostgREST, o null. */
 export function codigoDeError(error: unknown): CodigoError | null {
+  // El error puede llegar como texto o como objeto con un "message"; aquí se saca ese texto.
   const texto =
     typeof error === 'string'
       ? error
@@ -60,6 +65,7 @@ export function codigoDeError(error: unknown): CodigoError | null {
         ? error.message
         : null;
   if (texto === null) return null;
+  // Quita espacios sobrantes y revisa si es un código conocido.
   const limpio = texto.trim();
   return esCodigo(limpio) ? limpio : null;
 }
@@ -67,5 +73,6 @@ export function codigoDeError(error: unknown): CodigoError | null {
 /** Texto en español para mostrar al usuario. */
 export function traducirError(error: unknown): string {
   const codigo = codigoDeError(error);
+  // Si es un código conocido, su mensaje; si no, el genérico (así nunca se ve texto crudo de Postgres).
   return codigo ? MENSAJES_ERROR[codigo] : MENSAJE_GENERICO;
 }
