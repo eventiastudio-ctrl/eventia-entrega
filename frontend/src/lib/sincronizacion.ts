@@ -15,9 +15,11 @@ import {
 } from './offline';
 import { rpc } from './api/rpc';
 
+// Aviso interno para que las pantallas sepan que la cola cambió y se actualicen.
 export const EVENTO_COLA = 'eventia-cola';
 export const avisarCola = () => window.dispatchEvent(new Event(EVENTO_COLA));
 
+// Deja solo los datos que el servidor necesita de cada registro (omite los campos vacíos).
 const aElemento = (e: ElementoCola) => ({
   id_cliente: e.id_cliente,
   evento_id: e.evento_id,
@@ -31,6 +33,7 @@ const aElemento = (e: ElementoCola) => ({
 
 export type Sincronizacion = { resumen: Resumen; error: string | null; enviadas: number };
 
+// Guarda la sincronización que está corriendo, para no lanzar dos al mismo tiempo.
 let enCurso: Promise<Sincronizacion> | null = null;
 
 /** Sincroniza todo lo pendiente del usuario. Si ya hay una en curso, devuelve esa. */
@@ -44,9 +47,11 @@ export function sincronizar(uid: string): Promise<Sincronizacion> {
 async function ejecutar(uid: string): Promise<Sincronizacion> {
   const todos: ResultadoSync[] = [];
   let error: string | null = null;
+  // Repite lote tras lote hasta que no quede nada por enviar (o falle la conexión).
   for (;;) {
     const lote = loteParaEnviar(await leerCola(), uid);
     if (lote.length === 0) break;
+    // Marca el lote como "en proceso" antes de enviarlo.
     await guardarEnCola(lote.map((e) => ({ ...e, estado_local: 'sincronizando' })));
     avisarCola();
     let data: unknown;
@@ -63,6 +68,7 @@ async function ejecutar(uid: string): Promise<Sincronizacion> {
       error = codigoDeError(fallo) ? traducirError(fallo) : 'No se pudo conectar con el servidor.';
       // RNF21 (06 §Registro de errores): sin red no se manda; queda en el dispositivo.
       if (navigator.onLine) void registrarError(fallo, 'sincronizacion');
+      // Regresa el lote a "pendiente" y programa el siguiente intento con más espera.
       await guardarEnCola(
         lote.map((e) => ({
           ...e,
@@ -74,6 +80,7 @@ async function ejecutar(uid: string): Promise<Sincronizacion> {
       await Promise.all(eventos.map((ev) => actualizarEstadoSync(ev, { ultimo_error: `${ahora} · ${error}` })));
       break;
     }
+    // Si llegó bien, aplica a cada registro lo que el servidor contestó.
     const resultados = data as ResultadoSync[];
     const porId = new Map(resultados.map((r) => [r.id_cliente, r]));
     await guardarEnCola(lote.map((e) => (porId.has(e.id_cliente) ? aplicarResultado(e, porId.get(e.id_cliente)!) : e)));
