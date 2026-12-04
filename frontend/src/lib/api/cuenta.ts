@@ -3,6 +3,7 @@
 import { supabase } from '../supabase';
 
 export async function iniciarSesion(correo: string, contrasena: string): Promise<void> {
+  // Quita espacios y pasa el correo a minúsculas, para que "Ana@Correo.com " y "ana@correo.com" sean lo mismo.
   const { error } = await supabase.auth.signInWithPassword({ email: correo.trim().toLowerCase(), password: contrasena });
   if (error) throw error;
 }
@@ -12,9 +13,11 @@ export async function registrarCuenta(datos: { correo: string; contrasena: strin
   const { data, error } = await supabase.auth.signUp({
     email: datos.correo,
     password: datos.contrasena,
+    // El nombre y el teléfono se guardan junto con la cuenta.
     options: { data: { nombre_completo: datos.nombre, telefono: datos.telefono } },
   });
   if (error) throw error;
+  // Si Supabase ya abrió sesión, la persona entra de una vez; si no, falta que confirme su correo.
   return data.session !== null;
 }
 
@@ -27,11 +30,13 @@ export async function terminarSesion(): Promise<void> {
  * igual para no revelar quién tiene cuenta. Los demás (límite, red) sí se lanzan.
  */
 export async function pedirRecuperacion(correo: string, redirectTo: string): Promise<void> {
+  // "redirectTo" es la dirección a la que lleva el enlace del correo.
   const { error } = await supabase.auth.resetPasswordForEmail(correo, { redirectTo });
   if (error && error.code !== 'user_not_found') throw error;
 }
 
 export async function cambiarContrasena(contrasena: string): Promise<void> {
+  // Cambia la contraseña de la persona que tiene la sesión abierta.
   const { error } = await supabase.auth.updateUser({ password: contrasena });
   if (error) throw error;
 }
