@@ -8,6 +8,7 @@ export const perfilPropio = (uid: string) =>
   consulta(supabase
     .from('perfiles')
     .select('id, nombre_completo, correo, telefono, avatar_url, suspendido_en')
+    // Solo la fila de esta persona; ".single()" espera exactamente una.
     .eq('id', uid)
     .single());
 
@@ -17,12 +18,14 @@ export const actualizarPerfil = (id: string, datos: { nombre_completo: string; t
     .from('perfiles')
     .update(datos)
     .eq('id', id)
+    // Pide de vuelta el id para saber que sí se actualizó una fila.
     .select('id'));
 
 /** Guarda (o borra) la ruta de la foto de perfil. */
 export const guardarRutaAvatar = (id: string, ruta: string | null) =>
   consulta(supabase
     .from('perfiles')
+    // Con null, la foto queda sin ruta, es decir, se borra.
     .update({ avatar_url: ruta })
     .eq('id', id)
     .select('id'));
