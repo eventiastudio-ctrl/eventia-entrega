@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventia · Arquitectura de software · Exposición</title>
+<style>
+/* Paleta Jacaranda (predeterminada del sistema, docs/14-identidad-visual.md y src/styles.css) */
+:root{
+  --fondo:#ece6f6; --riel:#fdf8ef; --texto:#2b2140; --texto-fuerte:#241246;
+  --etiqueta:#584d6c; --acento:#5b2a9e; --acento-2:#241246; --cartulina:#fffaf2;
+  --borde:#5b3e96; --talon-1:#f9c3a0; --talon-2:#cbb8f0; --talon-3:#bfe3d4; --talon-4:#ffe08a;
+  --serie:#a8440a; --exito:#1d6b3a; --aviso:#7d4b00; --error:#a81e17; --neutro:#4f4c45;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--fondo);color:var(--texto);font-family:"Archivo","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+
+/* Escenario 1280x720 que se escala para caber en cualquier pantalla */
+#escena{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#lienzo{position:relative;width:1280px;height:720px;transform-origin:center center;flex:none}
+.dia{position:absolute;inset:0;padding:56px 72px 64px;display:none;flex-direction:column;background:var(--fondo);overflow:hidden}
+.dia.activa{display:flex;animation:entrar .45s ease}
+@keyframes entrar{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dia.activa{animation:none}}
+
+.encabezado{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--etiqueta);font-weight:600;margin-bottom:18px}
+.encabezado .marca{color:var(--acento);font-weight:800}
+h1,h2{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;color:var(--texto-fuerte);text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+h2{font-size:40px;margin-bottom:6px}
+.bajada{font-size:17px;color:var(--etiqueta);margin-bottom:22px;max-width:1000px;line-height:1.45}
+p,li{font-size:16px;line-height:1.5}
+.pie{margin-top:auto;font-size:13px;color:var(--etiqueta);display:flex;justify-content:space-between;padding-top:10px}
+
+.tarjeta{background:var(--cartulina);border:1.5px solid var(--borde);border-radius:10px;padding:18px 20px}
+.tarjeta h3{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:20px;text-transform:uppercase;color:var(--texto-fuerte);margin-bottom:8px}
+.tarjeta p{font-size:14.5px}
+.tarjeta[style*="background"] .etiqueta{color:var(--texto-fuerte)}
+.tarjeta .etiqueta{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--etiqueta);margin-bottom:4px}
+.rejilla{display:grid;gap:14px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}.r4{grid-template-columns:repeat(4,1fr)}
+
+table{width:100%;border-collapse:collapse;background:var(--cartulina);border:1.5px solid var(--borde);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px dashed #c9bada;vertical-align:top;line-height:1.35}
+th{background:var(--acento);color:#fff;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td.id{font-weight:800;color:var(--acento);white-space:nowrap}
+
+.chip{display:inline-block;background:var(--cartulina);border:1.5px solid var(--borde);border-radius:6px;padding:4px 9px;margin:3px 3px 3px 0;font-size:13px;font-weight:600;color:var(--texto-fuerte)}
+.chip.tal1{background:var(--talon-1)}.chip.tal2{background:var(--talon-2)}.chip.tal3{background:var(--talon-3)}.chip.tal4{background:var(--talon-4)}
+.caja{border:1.5px solid var(--borde);border-radius:10px;padding:14px 16px;background:var(--cartulina)}
+.caja h3{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:18px;text-transform:uppercase;color:var(--texto-fuerte);margin-bottom:6px}
+.caja .sub{font-size:13px;color:var(--etiqueta);margin-bottom:8px}
+.flecha{font-size:26px;color:var(--acento);font-weight:900;align-self:center;padding:0 6px}
+.fila{display:flex;align-items:stretch;gap:10px}
+.cuadro-ext{background:var(--riel);border:1.5px dashed var(--borde);border-radius:10px;padding:12px}
+.etq-flecha{font-size:13px;color:var(--etiqueta);text-align:center;margin-top:4px;font-weight:600}
+.banda{margin-top:14px;background:var(--acento-2);color:#fff;border-radius:10px;padding:12px 18px;font-size:15px}
+.banda b{color:var(--talon-4)}
+
+/* Portada */
+.portada{justify-content:center}
+.boleto{display:flex;width:100%;max-width:880px;height:250px;background:var(--cartulina);border:2px solid var(--borde);border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 0 -2px #d9cde9}
+.boleto .cuerpo{flex:1;padding:30px 36px;display:flex;flex-direction:column;justify-content:center}
+.boleto .talon{width:210px;background:var(--talon-1);border-left:3px dashed var(--borde);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.boleto .talon span{font-weight:900;font-stretch:62%;font-size:44px;color:var(--texto-fuerte);font-family:"Archivo",sans-serif;text-transform:uppercase}
+.boleto .talon small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-fuerte);margin-top:6px;font-weight:700}
+.marca-grande{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:88px;color:var(--texto-fuerte);text-transform:uppercase;line-height:.95}
+.subtitulo{font-size:24px;color:var(--acento);font-weight:700;margin:6px 0 16px}
+.equipo{display:flex;gap:14px;margin-top:30px}
+.equipo div{background:var(--cartulina);border:1.5px solid var(--borde);border-radius:8px;padding:10px 16px;font-size:14px}
+.equipo b{display:block;font-size:17px;color:var(--texto-fuerte)}
+.equipo span{color:var(--etiqueta);font-size:12.5px}
+
+/* ASR tarjetas */
+.asr{padding:12px 14px}
+.asr .id{display:inline-block;font-size:13px;font-weight:800;color:var(--texto-fuerte);background:var(--talon-2);border-radius:4px;padding:2px 8px;letter-spacing:.06em}
+.asr h3{font-size:17px;margin:2px 0 6px}
+.asr p{font-size:13px;line-height:1.35}
+
+/* Barras de prioridad */
+.prio{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.prio .n{width:34px;height:34px;border-radius:50%;background:var(--acento);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.prio .nombre{width:300px;font-weight:700;font-size:15px;color:var(--texto-fuerte);flex:none}
+.prio .barra{flex:1;height:26px;background:var(--riel);border:1.5px solid var(--borde);border-radius:6px;overflow:hidden}
+.prio .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--acento),#8a5cc4)}
+.prio .ids{width:210px;font-size:13px;color:var(--etiqueta);flex:none}
+
+.nota{font-size:13px;color:var(--etiqueta);margin-top:10px}
+.ok{color:var(--exito);font-weight:800}
+.ok::before{content:"✓ "}
+.cuadro-chk td:first-child{font-weight:700;color:var(--texto-fuerte)}
+.estado{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:700;background:var(--talon-3);color:var(--texto-fuerte)}
+
+/* Navegación */
+#barra{position:fixed;bottom:0;left:0;right:0;height:6px;background:#d9cde9;z-index:5}
+#progreso{height:100%;width:0;background:var(--acento);transition:width .35s ease}
+#controles{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;align-items:center;z-index:6;font-size:13px;color:var(--etiqueta)}
+#controles button{font:inherit;font-weight:800;background:var(--acento);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;min-width:44px;min-height:40px}
+#controles button:hover{background:var(--acento-2)}
+#controles button:focus-visible{outline:3px solid var(--talon-4);outline-offset:2px}
+#contador{min-width:60px;text-align:center}
+</style>
+</head>
+<body>
+<div id="escena">
+<div id="lienzo">
+
+<!-- 1 · Portada -->
+<section class="dia portada activa">
+  <div class="encabezado"><span class="marca">Eventia</span><span>Proyecto Integrador · UADY · 2026</span></div>
+  <div class="boleto">
+    <div class="cuerpo">
+      <div class="marca-grande">Eventia</div>
+      <div class="subtitulo">Documentación de arquitectura</div>
+      <p>Sistema de gestión de eventos: inscripción con aforo, acceso con QR que funciona sin conexión, constancias y reportes.</p>
+    </div>
+    <div class="talon"><span>ADR</span><small>Arquitectura</small></div>
+  </div>
+  <div class="equipo">
+    <div><b>Cyntia</b><span>Frontend · React, PWA, modo sin conexión</span></div>
+    <div><b>Michelle</b><span>Base de datos · esquema, RLS, pruebas</span></div>
+    <div><b>Brayan</b><span>Back y herramientas · RPC, Edge Function, despliegue</span></div>
+  </div>
+  <div class="pie"><span>Sistema existente · documentación sin construcción</span><span>Documentacion arquitectura/</span></div>
+</section>
+
+<!-- 2 · Qué pide la práctica -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Qué se entrega</span></div>
+  <h2>Lo que pide la práctica</h2>
+  <p class="bajada">La arquitectura se elaboró a partir de los requerimientos del sistema existente. Cada requisito de la práctica tiene su documento.</p>
+  <table class="cuadro-chk">
+    <tr><th>Requisito de la práctica</th><th>Dónde está</th><th>Estado</th></tr>
+    <tr><td>ASRs (requerimientos con impacto arquitectónico)</td><td>02-asr.md · 9 ASR con estímulo, respuesta y medida</td><td><span class="ok">Hecho</span></td></tr>
+    <tr><td>ADRs (decisiones de arquitectura)</td><td>04-decisiones-adr.md · 11 decisiones con alternativas</td><td><span class="ok">Hecho</span></td></tr>
+    <tr><td>Atributos de calidad priorizados</td><td>03-atributos-de-calidad.md · 8 atributos ordenados y escenarios</td><td><span class="ok">Hecho</span></td></tr>
+    <tr><td>Diagramas de módulos</td><td>05-vista-modulos.md · frontend y backend</td><td><span class="ok">Hecho</span></td></tr>
+    <tr><td>Diagramas de componentes</td><td>06-vista-componentes.md · ejecución, despliegue y flujo sin conexión</td><td><span class="ok">Hecho</span></td></tr>
+    <tr><td>Nombres de los integrantes</td><td>Portada, README y encabezado de cada documento</td><td><span class="ok">Hecho</span></td></tr>
+    <tr><td>Sin construir software nuevo</td><td>Solo se documenta el sistema que ya existe</td><td><span class="ok">Hecho</span></td></tr>
+  </table>
+  <div class="pie"><span>Contexto y stakeholders en 01 · Riesgos en 07</span><span>2 / 15</span></div>
+</section>
+
+<!-- 3 · Contexto -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Contexto</span></div>
+  <h2>Quién usa Eventia y con qué habla</h2>
+  <p class="bajada">No hay servidor propio. El navegador habla directamente con Supabase, y las reglas de negocio viven en la base de datos.</p>
+  <div class="fila" style="gap:22px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:10px;width:250px">
+      <div class="caja"><h3>Participante</h3><p>Se inscribe, muestra su QR, descarga constancias</p></div>
+      <div class="caja"><h3>Equipo del evento</h3><p>Organiza, gestiona y escanea en la puerta</p></div>
+      <div class="caja"><h3>Administrador</h3><p>Aprueba solicitudes, suspende, audita</p></div>
+      <div class="caja"><h3>Visitante</h3><p>Ve el catálogo y verifica folios</p></div>
+    </div>
+    <div class="flecha">→</div>
+    <div class="caja" style="flex:1;background:var(--acento-2);border-color:var(--acento-2);color:#fff;padding:26px">
+      <h3 style="color:#fff;font-size:34px">Eventia</h3>
+      <p style="color:#ece6f6">PWA de eventos, inscripciones, acceso con QR y constancias</p>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
+        <span class="chip tal4">React + TypeScript</span><span class="chip tal2">Vite</span><span class="chip tal3">PWA sin conexión</span>
+      </div>
+    </div>
+    <div class="flecha">→</div>
+    <div style="display:flex;flex-direction:column;gap:12px;width:270px">
+      <div class="caja"><h3>Supabase</h3><div class="sub">Nube</div><p>Auth · PostgreSQL con RLS · Storage · Edge Function</p></div>
+      <div class="caja"><h3>Correo SMTP</h3><div class="sub">Externo</div><p>Recuperación de contraseña y cambio de correo</p></div>
+      <div class="caja"><h3>Netlify y GitHub</h3><div class="sub">Externo</div><p>Publican la aplicación desde el repositorio</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Fuente: docs/17-arquitectura.md §1</span><span>3 / 15</span></div>
+</section>
+
+<!-- 4 · Stakeholders y restricciones -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Stakeholders</span></div>
+  <h2>Stakeholders y sus preocupaciones</h2>
+  <p class="bajada">Cada uno pide algo distinto. La preocupación principal de cada grupo decide qué atributo de calidad pesa más.</p>
+  <table>
+    <tr><th>Stakeholder</th><th>Qué necesita</th><th>Preocupación principal</th></tr>
+    <tr><td>Organizador (ORG)</td><td>Crear, configurar y gestionar el evento; emitir constancias</td><td>Datos correctos y solo su equipo actúa en su evento</td></tr>
+    <tr><td>Participante (PART)</td><td>Inscribirse, mostrar su QR, descargar constancias</td><td>Facilidad en el celular y datos protegidos</td></tr>
+    <tr><td>Personal de apoyo (STAFF)</td><td>Escanear QR en la entrada</td><td>Velocidad y que funcione sin señal</td></tr>
+    <tr><td>Responsable de actividad (RESP)</td><td>Ver inscritos y editar su actividad</td><td>Ver solo lo que le corresponde</td></tr>
+    <tr><td>Administrador (ADM)</td><td>Aprobar solicitudes, suspender, revisar bitácora</td><td>Control de la plataforma y trazabilidad</td></tr>
+    <tr><td>Profesor evaluador (UADY)</td><td>Arquitectura documentada y justificada</td><td>Calidad y trazabilidad</td></tr>
+    <tr><td>Equipo de desarrollo</td><td>Construir y mantener en el plazo del curso</td><td>Mantenibilidad y costo cero</td></tr>
+  </table>
+  <div class="banda"><b>Restricciones:</b> plazo académico · costo cero (plan gratuito) · sin app nativa · español y zona <b>America/Merida</b> · pagos fuera de alcance.</div>
+  <div class="pie"><span>Fuente: 01-contexto-y-stakeholders.md</span><span>4 / 15</span></div>
+</section>
+
+<!-- 5 · ASR -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>ASR</span></div>
+  <h2>Nueve requerimientos con impacto arquitectónico</h2>
+  <p class="bajada">Son los que cambian la forma del sistema. Cada uno tiene una medida que se puede comprobar.</p>
+  <div class="rejilla r3" style="gap:10px">
+    <div class="tarjeta asr"><div class="id">ASR-01</div><h3>Aforo exacto</h3><p>500 inscripciones por minuto; nunca se vende un lugar de más. → ADR-04</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-02</div><h3>Acceso sin conexión</h3><p>La entrada no se detiene si cae la red; 0 duplicados al sincronizar. → ADR-07</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-03</div><h3>Acceso por rol</h3><p>La base rechaza lo que la pantalla no muestra. → ADR-03</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-04</div><h3>QR que no revela datos</h3><p>Solo un código aleatorio, revocable al instante. → ADR-06</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-05</div><h3>Validación rápida</h3><p>Menos de 3 s en línea y menos de 1 s con precarga. → ADR-07</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-06</div><h3>Trazabilidad</h3><p>Cada acción sensible queda registrada y no se altera. → ADR-09</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-07</div><h3>Constancias verificables</h3><p>Folio único y verificación pública. → ADR-08</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-08</div><h3>Accesibilidad y celular</h3><p>Contraste AA en las 11 paletas; uso en el celular.</p></div>
+    <div class="tarjeta asr"><div class="id">ASR-09</div><h3>Costo cero</h3><p>Servicios gestionados, sin servidor propio. → ADR-01</p></div>
+  </div>
+  <div class="pie"><span>Detalle completo: 02-asr.md</span><span>5 / 15</span></div>
+</section>
+
+<!-- 6 · Atributos priorizados -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Atributos de calidad</span></div>
+  <h2>Atributos de calidad priorizados</h2>
+  <p class="bajada">Criterio: qué tan grave es fallar y qué tan seguido ocurre el caso. Un fallo el día del evento pesa más que uno en la administración.</p>
+  <div class="prio"><div class="n">1</div><div class="nombre">Integridad de inscripciones y asistencias</div><div class="barra"><i style="width:100%"></i></div><div class="ids">RF08 · RF10 · RF12 · RNF19</div></div>
+  <div class="prio"><div class="n">2</div><div class="nombre">Seguridad y privacidad</div><div class="barra"><i style="width:92%"></i></div><div class="ids">RNF01 · RNF02 · RNF09 · RNF14</div></div>
+  <div class="prio"><div class="n">3</div><div class="nombre">Disponibilidad sin conexión</div><div class="barra"><i style="width:84%"></i></div><div class="ids">RF23 · RNF04 · RNF11 · RNF17</div></div>
+  <div class="prio"><div class="n">4</div><div class="nombre">Rendimiento</div><div class="barra"><i style="width:76%"></i></div><div class="ids">RNF03 · RNF18</div></div>
+  <div class="prio"><div class="n">5</div><div class="nombre">Usabilidad y accesibilidad</div><div class="barra"><i style="width:68%"></i></div><div class="ids">RNF05 · RNF10</div></div>
+  <div class="prio"><div class="n">6</div><div class="nombre">Escalabilidad</div><div class="barra"><i style="width:60%"></i></div><div class="ids">RNF12</div></div>
+  <div class="prio"><div class="n">7</div><div class="nombre">Mantenibilidad y observabilidad</div><div class="barra"><i style="width:52%"></i></div><div class="ids">RNF08 · RNF21</div></div>
+  <div class="prio"><div class="n">8</div><div class="nombre">Costo y operación</div><div class="barra"><i style="width:44%"></i></div><div class="ids">RNF13 · D14</div></div>
+  <div class="pie"><span>Detalle y tácticas: 03-atributos-de-calidad.md</span><span>6 / 15</span></div>
+</section>
+
+<!-- 7 · Escenarios -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Escenarios</span></div>
+  <h2>Tres escenarios de los atributos principales</h2>
+  <p class="bajada">Cada escenario dice quién estimula, qué pasa y cómo se mide.</p>
+  <div class="rejilla r3">
+    <div class="tarjeta" style="background:var(--talon-1)">
+      <div class="etiqueta">1 · Integridad</div><h3>Último lugar</h3>
+      <p><b>Estímulo:</b> cientos piden el último lugar a la vez.</p>
+      <p><b>Respuesta:</b> solo una inscripción gana; las demás reciben «actividad llena».</p>
+      <p><b>Medida:</b> 0 sobreventas (prueba C1 y C2).</p>
+    </div>
+    <div class="tarjeta" style="background:var(--talon-2)">
+      <div class="etiqueta">2 · Seguridad</div><h3>Llamada directa</h3>
+      <p><b>Estímulo:</b> un participante llama a la API para editar un evento ajeno.</p>
+      <p><b>Respuesta:</b> la base rechaza; no cambia nada.</p>
+      <p><b>Medida:</b> 0 cambios aceptados en las pruebas por rol.</p>
+    </div>
+    <div class="tarjeta" style="background:var(--talon-3)">
+      <div class="etiqueta">3 · Disponibilidad</div><h3>Se cae la red</h3>
+      <p><b>Estímulo:</b> falla la red en la puerta durante el acceso.</p>
+      <p><b>Respuesta:</b> el acceso se guarda en el dispositivo y se envía al volver la red.</p>
+      <p><b>Medida:</b> 0 duplicados; la cola sobrevive al cierre.</p>
+    </div>
+  </div>
+  <div class="pie"><span>Escenarios completos con fuente, artefacto y entorno: 03-atributos-de-calidad.md §3</span><span>7 / 15</span></div>
+</section>
+
+<!-- 8 · Tabla de ADR -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>ADR</span></div>
+  <h2>Decisiones de arquitectura</h2>
+  <p class="bajada">Once decisiones en formato ADR. Todas están vigentes; el registro completo tiene 21.</p>
+  <table>
+    <tr><th>ADR</th><th>Decisión</th><th>Costo que acepta el equipo</th></tr>
+    <tr><td class="id">ADR-01</td><td>Supabase como backend, sin servidor propio</td><td>Lógica en PL/pgSQL; dependencia del proveedor</td></tr>
+    <tr><td class="id">ADR-02</td><td>React como PWA instalable</td><td>La cámara exige HTTPS</td></tr>
+    <tr><td class="id">ADR-03</td><td>Reglas de negocio en la base (RLS + funciones)</td><td>Una política mal escrita afecta a todo</td></tr>
+    <tr><td class="id">ADR-04</td><td>Aforo con bloqueo transaccional</td><td>Inscripciones en serie al mismo evento</td></tr>
+    <tr><td class="id">ADR-05</td><td>Inscripción, credencial y asistencia separadas</td><td>Más uniones en los reportes</td></tr>
+    <tr><td class="id">ADR-06</td><td>QR con código aleatorio y revocable</td><td>Sin red, el escáner solo conoce su precarga</td></tr>
+    <tr><td class="id">ADR-07</td><td>Sin conexión: cola idempotente; el servidor decide</td><td>Dos escáneres sin red pueden aceptar a la misma persona</td></tr>
+    <tr><td class="id">ADR-08</td><td>Gafete en el cliente; constancias en Edge Function</td><td>Hay que levantar la función en local</td></tr>
+    <tr><td class="id">ADR-09</td><td>Auditoría inmutable en la misma transacción</td><td>Nuevo tipo de acción exige migración</td></tr>
+    <tr><td class="id">ADR-11</td><td>Jerarquía de un solo nivel con roles heredados</td><td>No hay subactividades anidadas</td></tr>
+    <tr><td class="id">ADR-14</td><td>Sin Realtime: datos frescos por consulta</td><td>Un aviso puede tardar hasta un minuto</td></tr>
+    <tr><td class="id">ADR-16</td><td>Netlify + GitHub + Supabase en la nube</td><td>Depende de los límites del plan gratuito</td></tr>
+  </table>
+  <div class="pie"><span>Formato: contexto · decisión · alternativas · consecuencias (04-decisiones-adr.md)</span><span>8 / 15</span></div>
+</section>
+
+<!-- 9 · Dos ADR clave -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>ADR destacados</span></div>
+  <h2>Dos decisiones clave</h2>
+  <div class="rejilla r2" style="margin-top:14px">
+    <div class="tarjeta">
+      <div class="etiqueta">ADR-03 · Las reglas viven en la base</div>
+      <h3>Seguridad real en el servidor</h3>
+      <p><b>Contexto:</b> la llave anónima es pública; cualquiera puede llamar a la API sin usar la pantalla.</p>
+      <p><b>Decisión:</b> RLS en todas las tablas, privilegios mínimos por columna y escrituras críticas solo por funciones que validan la sesión, el rol y el estado.</p>
+      <p><b>Alternativas descartadas:</b> validar en el cliente (inseguro).</p>
+      <p><b>Consecuencia:</b> <span class="estado">✚ una sola fuente de verdad</span> <span class="estado" style="background:#f4d6d2">✖ un error de política afecta todo</span></p>
+    </div>
+    <div class="tarjeta">
+      <div class="etiqueta">ADR-07 · Sin conexión</div>
+      <h3>La entrada nunca se detiene</h3>
+      <p><b>Contexto:</b> en la puerta puede no haber señal, y el acceso no se puede frenar.</p>
+      <p><b>Decisión:</b> precarga por actividad, cola local con identificador único, envío en lotes de 50 y el servidor como árbitro.</p>
+      <p><b>Alternativas descartadas:</b> bloquear el acceso sin red; base replicada tipo CRDT (demasiado compleja).</p>
+      <p><b>Consecuencia:</b> <span class="estado">✚ sin duplicados</span> <span class="estado" style="background:#f4d6d2">✖ los conflictos los revisa el organizador</span></p>
+    </div>
+  </div>
+  <div class="pie"><span>Completos en 04-decisiones-adr.md</span><span>9 / 15</span></div>
+</section>
+
+<!-- 10 · Módulos -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Vista de módulos</span></div>
+  <h2>Módulos del sistema</h2>
+  <p class="bajada">Las flechas solo bajan: las pantallas usan la capa de datos y el dominio; nunca hablan con Supabase directamente.</p>
+  <div class="fila" style="gap:16px">
+    <div class="cuadro-ext" style="flex:1.25">
+      <div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--acento);text-transform:uppercase;margin-bottom:8px">Frontend · frontend/src</div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:15px">app/ y main.tsx</h3><div class="sub">Navegación por rol, sesión, guardas, arranque</div></div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:15px">routes/ · pantallas</h3><div class="sub">Cuenta, eventos, credencial, organizar, acceso, constancias, admin</div></div>
+      <div class="fila" style="gap:8px;margin-bottom:8px">
+        <div class="caja tal" style="flex:1;background:var(--talon-3)"><h3 style="font-size:14px">lib/api/</h3><div class="sub" style="color:var(--texto-fuerte)">Única puerta a Supabase</div></div>
+        <div class="caja" style="flex:1;background:var(--talon-2)"><h3 style="font-size:14px">lib/ dominio</h3><div class="sub" style="color:var(--texto-fuerte)">Reglas puras, sin red ni React</div></div>
+      </div>
+      <div class="caja" style="background:var(--talon-4)"><h3 style="font-size:14px">lib/ bordes</h3><div class="sub" style="color:var(--texto-fuerte)">IndexedDB · sincronización · registro de errores · cliente Supabase</div></div>
+    </div>
+    <div class="cuadro-ext" style="flex:1">
+      <div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--acento);text-transform:uppercase;margin-bottom:8px">Backend · backend/supabase</div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:15px">migrations/ · 29 archivos</h3><div class="sub">Esquema, RLS y privilegios, funciones RPC, disparadores</div></div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:15px">functions/generar_constancias</h3><div class="sub">Edge Function + código compartido de PDF</div></div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:15px">tests/</h3><div class="sub">pgTAP por regla y rol · concurrencia real (aforo y folios)</div></div>
+      <div class="caja" style="background:var(--talon-1)"><h3 style="font-size:14px">Responsables</h3><div class="sub" style="color:var(--texto-fuerte)">Michelle: esquema, RLS, disparadores · Brayan: RPC, función, despliegue · Cyntia: frontend</div></div>
+    </div>
+  </div>
+  <div class="banda"><b>Regla de dependencia:</b> routes → lib/api → supabase · el dominio no depende de nada, por eso se prueba sin navegador.</div>
+  <div class="pie"><span>Diagramas Mermaid completos: 05-vista-modulos.md</span><span>10 / 15</span></div>
+</section>
+
+<!-- 11 · Componentes -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Vista de componentes</span></div>
+  <h2>Componentes en ejecución</h2>
+  <p class="bajada">Cuatro piezas hablan entre sí. El navegador guarda lo que necesita para trabajar sin red.</p>
+  <div class="fila" style="align-items:center">
+    <div class="cuadro-ext" style="flex:1">
+      <div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--acento);text-transform:uppercase;margin-bottom:8px">Navegador o PWA</div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:16px">Aplicación React</h3><div class="sub">TanStack Query · React Router</div></div>
+      <div class="caja" style="margin-bottom:8px"><h3 style="font-size:16px">Service Worker</h3><div class="sub">La app abre sin red</div></div>
+      <div class="caja" style="background:var(--talon-3)"><h3 style="font-size:16px">IndexedDB</h3><div class="sub" style="color:var(--texto-fuerte)">Credencial · precarga · cola de asistencias</div></div>
+    </div>
+    <div style="width:150px;text-align:center">
+      <div class="flecha" style="font-size:34px">⇄</div>
+      <div class="etq-flecha">HTTPS<br>clave pública + JWT</div>
+    </div>
+    <div class="cuadro-ext" style="flex:1.3;background:var(--cartulina)">
+      <div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--acento);text-transform:uppercase;margin-bottom:8px">Supabase (nube)</div>
+      <div class="fila" style="gap:8px;margin-bottom:8px">
+        <div class="caja" style="flex:1"><h3 style="font-size:15px">Auth</h3><div class="sub">JWT · contraseñas</div></div>
+        <div class="caja" style="flex:1;background:var(--talon-2)"><h3 style="font-size:15px">PostgREST</h3><div class="sub" style="color:var(--texto-fuerte)">Tablas con RLS y /rpc</div></div>
+      </div>
+      <div class="fila" style="gap:8px;margin-bottom:8px">
+        <div class="caja" style="flex:1"><h3 style="font-size:15px">Storage</h3><div class="sub">Portadas, avatares, constancias</div></div>
+        <div class="caja" style="flex:1;background:var(--talon-1)"><h3 style="font-size:15px">Edge Function</h3><div class="sub" style="color:var(--texto-fuerte)">Genera PDF de constancias</div></div>
+      </div>
+      <div class="caja" style="background:var(--acento-2);border-color:var(--acento-2)"><h3 style="font-size:15px;color:#fff">PostgreSQL</h3><div class="sub" style="color:#ece6f6">Tablas · RLS · funciones SECURITY DEFINER · disparadores · auditoría</div></div>
+    </div>
+  </div>
+  <div class="banda"><b>No se usa:</b> backend propio · Realtime · clave privilegiada en el navegador. La Edge Function lee datos <b>como el usuario</b>; la base decide.</div>
+  <div class="pie"><span>Conectores y tabla completa: 06-vista-componentes.md §1</span><span>11 / 15</span></div>
+</section>
+
+<!-- 12 · Despliegue -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Despliegue</span></div>
+  <h2>Cómo llega a las personas</h2>
+  <p class="bajada">El equipo trabaja en local, publica cada cambio por GitHub y Netlify lo sirve. Supabase en la nube guarda los datos.</p>
+  <div class="fila" style="align-items:center;gap:8px">
+    <div class="caja" style="flex:1"><h3>Local</h3><div class="sub">Equipo de desarrollo</div><p>Supabase en Docker · pruebas: pgTAP, Vitest, Playwright</p></div>
+    <div class="flecha">→</div>
+    <div class="caja" style="flex:1"><h3>GitHub</h3><div class="sub">Repositorio</div><p>Cada cambio se revisa antes de unirse a la rama principal</p></div>
+    <div class="flecha">→</div>
+    <div class="caja" style="flex:1;background:var(--talon-3)"><h3>Netlify</h3><div class="sub" style="color:var(--texto-fuerte)">Red de distribución</div><p>Compila, publica y da una vista previa por cada cambio</p></div>
+    <div class="flecha">→</div>
+    <div class="caja" style="flex:1;background:var(--talon-4)"><h3>Personas</h3><div class="sub" style="color:var(--texto-fuerte)">Celular y escritorio</div><p>Instalan la PWA desde el navegador</p></div>
+  </div>
+  <div style="display:flex;justify-content:center;margin:12px 0"><div class="etq-flecha" style="font-size:20px;color:var(--acento)">↓ CLI de Supabase: migraciones y funciones</div></div>
+  <div class="caja" style="background:var(--acento-2);border-color:var(--acento-2)">
+    <h3 style="color:#fff">Supabase en la nube · plan gratuito</h3>
+    <div class="sub" style="color:#ece6f6">Base de datos · Auth con correo SMTP · Storage · Edge Function</div>
+    <p style="color:#ece6f6">La clave pública viaja en la aplicación. La clave privilegiada solo existe en el servidor.</p>
+  </div>
+  <div class="banda" style="background:var(--talon-4);color:var(--texto-fuerte)"><b style="color:var(--texto-fuerte)">Pendiente:</b> configurar el secreto de la URL del sitio y revisar los límites del plan gratuito antes del evento.</div>
+  <div class="pie"><span>ADR-16 · 06-vista-componentes.md §2</span><span>12 / 15</span></div>
+</section>
+
+<!-- 13 · Flujo sin conexión -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Flujo sin conexión</span></div>
+  <h2>Un acceso sin señal</h2>
+  <p class="bajada">Así viaja un escaneo desde la puerta hasta el servidor. El identificador único hace que reenviar nunca duplique.</p>
+  <div class="rejilla r4" style="gap:12px;margin-top:8px">
+    <div class="caja" style="background:var(--talon-1)"><div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--texto-fuerte)">PASO 1 · ANTES</div><h3 style="font-size:16px">Precarga</h3><p style="font-size:13.5px">Con red, se descargan los inscritos y códigos de la actividad. Solo datos mínimos.</p></div>
+    <div class="caja" style="background:var(--talon-2)"><div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--texto-fuerte)">PASO 2 · PUERTA</div><h3 style="font-size:16px">Escaneo</h3><p style="font-size:13.5px">Se valida contra la precarga. Con red, el servidor valida directamente.</p></div>
+    <div class="caja" style="background:var(--talon-3)"><div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--texto-fuerte)">PASO 3 · SIN RED</div><h3 style="font-size:16px">Cola local</h3><p style="font-size:13.5px">Se guarda en IndexedDB con un identificador único. Sobrevive al cierre de la app.</p></div>
+    <div class="caja" style="background:var(--talon-4)"><div class="etiqueta" style="font-size:13px;font-weight:800;color:var(--texto-fuerte)">PASO 4 · AL VOLVER LA RED</div><h3 style="font-size:16px">Sincronizar</h3><p style="font-size:13.5px">Lotes de 50, en orden de escaneo, con reintentos espaciados.</p></div>
+  </div>
+  <div class="tarjeta" style="margin-top:16px;background:#f3eefb">
+    <div class="etiqueta">PASO 5 · EL SERVIDOR DECIDE</div>
+    <p><span class="estado" style="background:#d4ecdc;color:var(--exito)">OK</span> registrada &nbsp; <span class="estado" style="background:#ece6f6">DUPLICADO</span> ya llegó antes, no se vuelve a insertar &nbsp; <span class="estado" style="background:#f7e7c5;color:var(--aviso)">CONFLICTO</span> ya registrada por otro dispositivo o aforo lleno: va a revisión del organizador &nbsp; <span class="estado" style="background:#f4d6d2;color:var(--error)">RECHAZADO</span> código inválido o sin autorización</p>
+  </div>
+  <div class="pie"><span>Secuencia completa: 06-vista-componentes.md §3 · ADR-07</span><span>13 / 15</span></div>
+</section>
+
+<!-- 14 · Riesgos -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Riesgos</span></div>
+  <h2>Riesgos principales</h2>
+  <p class="bajada">Los riesgos que se conocen y lo que falta por hacer. Todos están en 07-riesgos-y-pendientes.md.</p>
+  <table>
+    <tr><th>Riesgo</th><th>Impacto</th><th>Mitigación hoy</th><th>Pendiente</th></tr>
+    <tr><td>Límites del plan gratuito (Supabase y Netlify)</td><td>Alto el día del evento</td><td>Sin Realtime; datos mínimos</td><td>Revisar límites antes del evento</td></tr>
+    <tr><td>Caída de red o del servicio en la puerta</td><td>Alto</td><td>Precarga, cola y registro manual</td><td>Precarga obligatoria; probar el escenario completo</td></tr>
+    <tr><td>Copia de un QR (captura o foto)</td><td>Medio</td><td>Código revocable al instante</td><td>Verificación visual del nombre en la puerta</td></tr>
+    <tr><td>Política de contenido (CSP) sin bloquear</td><td>Medio</td><td>React escapa el texto</td><td>Activarla tras revisar sus avisos</td></tr>
+    <tr><td>Sin segundo factor ni captcha</td><td>Medio</td><td>Límites de intentos de Auth</td><td>Decidir si se agregan con abuso</td></tr>
+    <tr><td>Mediciones solo en local</td><td>Medio</td><td>Cifras de C1 a C3 y Lighthouse</td><td>Repetir las pruebas en producción</td></tr>
+  </table>
+  <div class="pie"><span>Modelo de amenazas completo: docs/26-modelo-de-amenazas.md</span><span>14 / 15</span></div>
+</section>
+
+<!-- 15 · Cierre -->
+<section class="dia">
+  <div class="encabezado"><span class="marca">Eventia · Arquitectura</span><span>Cierre</span></div>
+  <h2>Para qué sirve esta arquitectura</h2>
+  <div class="rejilla r3" style="margin-top:18px">
+    <div class="tarjeta" style="background:var(--talon-1)"><div class="etiqueta">Cumplir la práctica</div><p>Requerimientos con impacto arquitectónico, atributos priorizados, decisiones con alternativas y vistas de módulos y componentes.</p></div>
+    <div class="tarjeta" style="background:var(--talon-2)"><div class="etiqueta">Guiar el trabajo</div><p>Las reglas de dependencia y las decisiones guían cada cambio: qué va en la base, qué va en la pantalla y qué se prueba dónde.</p></div>
+    <div class="tarjeta" style="background:var(--talon-3)"><div class="etiqueta">Explicar los riesgos</div><p>Cada decisión dice qué cuesta. Los riesgos y pendientes quedan a la vista para decidir antes del evento.</p></div>
+  </div>
+  <div class="banda" style="margin-top:22px"><b>Equipo:</b> Cyntia (frontend) · Michelle (base de datos) · Brayan (back y herramientas). Documentos en la carpeta <b>Documentacion arquitectura</b>.</div>
+  <div class="pie"><span>Eventia · UADY · 2026</span><span>15 / 15 · ¿Preguntas?</span></div>
+</section>
+
+</div>
+</div>
+
+<div id="barra"><div id="progreso"></div></div>
+<div id="controles">
+  <button id="ant" aria-label="Diapositiva anterior">←</button>
+  <span id="contador"></span>
+  <button id="sig" aria-label="Diapositiva siguiente">→</button>
+</div>
+
+<script>
+(function(){
+  var dias = Array.prototype.slice.call(document.querySelectorAll('.dia'));
+  var lienzo = document.getElementById('lienzo');
+  var total = dias.length, actual = 0;
+  var progreso = document.getElementById('progreso');
+  var contador = document.getElementById('contador');
+
+  function ajustar(){
+    var s = Math.min(window.innerWidth / 1280, (window.innerHeight - 40) / 720);
+    lienzo.style.transform = 'scale(' + s + ')';
+  }
+  function ir(n){
+    if (n < 0 || n >= total) return;
+    dias[actual].classList.remove('activa');
+    actual = n;
+    dias[actual].classList.add('activa');
+    progreso.style.width = ((actual + 1) / total * 100) + '%';
+    contador.textContent = (actual + 1) + ' / ' + total;
+    history.replaceState(null, '', '#' + (actual + 1));
+  }
+  document.getElementById('ant').onclick = function(){ ir(actual - 1); };
+  document.getElementById('sig').onclick = function(){ ir(actual + 1); };
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); ir(actual + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); ir(actual - 1); }
+    if (e.key === 'Home') ir(0);
+    if (e.key === 'End') ir(total - 1);
+  });
+  var tactil = null;
+  document.addEventListener('touchstart', function(e){ tactil = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (tactil === null) return;
+    var dx = e.changedTouches[0].clientX - tactil;
+    if (Math.abs(dx) > 50) ir(dx < 0 ? actual + 1 : actual - 1);
+    tactil = null;
+  });
+  window.addEventListener('resize', ajustar);
+  var inicio = parseInt(location.hash.slice(1), 10);
+  ajustar();
+  ir(inicio >= 1 && inicio <= total ? inicio - 1 : 0);
+  // Asegura que la primera diapositiva quede marcada como activa aunque el hash cambie
+  dias.forEach(function(d, i){ if (i !== actual) d.classList.remove('activa'); });
+  dias[actual].classList.add('activa');
+  progreso.style.width = ((actual + 1) / total * 100) + '%';
+  contador.textContent = (actual + 1) + ' / ' + total;
+})();
+</script>
+</body>
+</html>
